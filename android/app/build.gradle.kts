@@ -15,8 +15,8 @@ plugins {
 // ─── Version de l'application ───────────────────────────────────────────────
 // À incrémenter ICI uniquement avant chaque nouvelle publication sur Google Play.
 // (le champ « version » de pubspec.yaml est ignoré pour Android)
-val appVersionCode = 5       // doit être supérieur au dernier versionCode publié
-val appVersionName = "5.0"   // version visible par les utilisateurs
+val appVersionCode = 7       // doit être supérieur au dernier versionCode publié
+val appVersionName = "7.0"   // version visible par les utilisateurs
 
 // Signature release : android/key.properties (storePassword, keyPassword, keyAlias, storeFile)
 val keystoreProperties = Properties()
