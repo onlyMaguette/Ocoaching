@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:twilio_flutter/twilio_flutter.dart';
 
 class SMSService {
@@ -12,9 +13,9 @@ class SMSService {
         toNumber: phone,
         messageBody: 'Votre rendez-vous est confirmé pour le $date à $time.',
       );
-      print('SMS confirmation sent to $phone for $date at $time');
+      debugPrint('SMS confirmation sent to $phone for $date at $time');
     } catch (e) {
-      print('Error sending confirmation SMS: $e');
+      debugPrint('Error sending confirmation SMS: $e');
     }
   }
 }

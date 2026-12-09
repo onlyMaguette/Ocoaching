@@ -8,11 +8,10 @@ class ListOfCategory extends StatelessWidget {
   final Function(int index) onCategoryChange;
 
   const ListOfCategory(
-      {Key? key,
+      {super.key,
       required this.categories,
       required this.selectedCategoryIndex,
-      required this.onCategoryChange})
-      : super(key: key);
+      required this.onCategoryChange});
 
   @override
   Widget build(BuildContext context) {

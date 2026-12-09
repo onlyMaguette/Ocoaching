@@ -99,18 +99,18 @@ class RegistrationScreenController extends GetxController {
           ElevatedButton(
             onPressed: () async {
               // Sélectionner un fichier
-              final result = await FilePicker.platform.pickFiles();
+              final files = await FilePicker.pickFiles();
 
               // Vérifier si un fichier a été sélectionné
-              if (result != null) {
+              if (files.isNotEmpty) {
                 // Récupérer le fichier sélectionné
-                final file = result.files.single;
+                final file = files.first;
 
                 // Faire quelque chose avec le fichier, comme l'afficher
-                print('Chemin du fichier : ${file.path}');
+                debugPrint('Chemin du fichier : ${file.path}');
               } else {
                 // Aucun fichier sélectionné
-                print(S.current.noFileSelected);
+                debugPrint(S.current.noFileSelected);
               }
             },
             child: Text(S.current.selectFile),
@@ -230,7 +230,7 @@ class RegistrationScreenController extends GetxController {
               positive: false,
               message: S.current.pleaseVerifiedYourEmail);
         }
-        print('Nom de l\'utilisateur: ${fullNameController.text.trim()}');
+        debugPrint('Nom de l\'utilisateur: ${fullNameController.text.trim()}');
         // Si l'e-mail est vérifié, continuer avec le processus d'enregistrement
         registrationApi();
       }
@@ -261,7 +261,7 @@ class RegistrationScreenController extends GetxController {
             deviceType: Platform.isAndroid ? 1 : 2,
             loginType: 1)
         .then((value) async {
-      print('Réponse de l\'API : $value');
+      debugPrint('Réponse de l\'API : $value');
       if (value.status == true) {
         PrefService.userId = value.data?.id ?? -1;
         PrefService.identity = value.data?.identity ?? '';

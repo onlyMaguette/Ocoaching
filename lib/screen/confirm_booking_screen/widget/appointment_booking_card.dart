@@ -20,12 +20,12 @@ class AppointmentBookingCard extends StatelessWidget {
   final ConfirmBookingScreenController? controller;
 
   const AppointmentBookingCard({
-    Key? key,
+    super.key,
     this.isApplyCouponVisible = true,
     this.coupons,
     this.detail,
     this.controller,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

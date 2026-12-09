@@ -9,8 +9,8 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 
 class MedicalPrescriptionScreen extends StatelessWidget {
   const MedicalPrescriptionScreen({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +65,7 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                         height: 3,
                                       ),
                                       Text(
-                                        data?.schedule == 0
+                                        data?.schedule?.toString() == '0'
                                             ? S.current.afterMeal
                                             : S.current.beforeMeal,
                                         style: MyTextStyle.montserratSemiBold(

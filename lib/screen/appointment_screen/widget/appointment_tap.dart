@@ -13,7 +13,7 @@ class AppointmentTab extends StatelessWidget {
   final VoidCallback onTap;
 
   const AppointmentTab({
-    Key? key,
+    super.key,
     this.color = ColorRes.whiteSmoke,
     required this.title,
     required this.onTap,
@@ -22,7 +22,7 @@ class AppointmentTab extends StatelessWidget {
     this.topLeft = 0,
     this.bottomLeft = 0,
     this.titleColor = ColorRes.white,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -7,8 +7,8 @@ import 'package:video_player/video_player.dart';
 
 class VideoPreviewScreen extends StatelessWidget {
   const VideoPreviewScreen({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +43,7 @@ class VideoPreviewScreen extends StatelessWidget {
                     height: 38,
                     margin: const EdgeInsets.only(left: 20, top: 10),
                     decoration: BoxDecoration(
-                      color: ColorRes.havelockBlue.withOpacity(0.5),
+                      color: ColorRes.havelockBlue.withValues(alpha: 0.5),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(

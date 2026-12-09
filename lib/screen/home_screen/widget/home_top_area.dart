@@ -11,7 +11,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class HomeTopArea extends StatelessWidget {
   final RegistrationData? userData;
 
-  const HomeTopArea({Key? key, this.userData}) : super(key: key);
+  const HomeTopArea({super.key, this.userData});
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +70,7 @@ class HomeTopArea extends StatelessWidget {
                     height: 45,
                     width: 45,
                     decoration: BoxDecoration(
-                      color: ColorRes.white.withOpacity(0.10),
+                      color: ColorRes.white.withValues(alpha: 0.10),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -94,6 +94,7 @@ class HomeTopArea extends StatelessWidget {
                     });
                   } else {
                     // Si la localisation n'est pas autorisée, afficher un message
+                    if (!context.mounted) return;
                     showDialog(
                       context: context,
                       builder: (context) => AlertDialog(
@@ -116,10 +117,10 @@ class HomeTopArea extends StatelessWidget {
                 height: 50,
                 padding: const EdgeInsets.symmetric(horizontal: 15),
                 decoration: BoxDecoration(
-                  color: ColorRes.white.withOpacity(0.20),
+                  color: ColorRes.white.withValues(alpha: 0.20),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: ColorRes.white.withOpacity(0.30),
+                    color: ColorRes.white.withValues(alpha: 0.30),
                     width: 2.5,
                   ),
                 ),
@@ -127,7 +128,7 @@ class HomeTopArea extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.search_rounded,
-                      color: ColorRes.white.withOpacity(0.75),
+                      color: ColorRes.white.withValues(alpha: 0.75),
                     ),
                     const SizedBox(width: 15),
                     Expanded(
@@ -135,7 +136,7 @@ class HomeTopArea extends StatelessWidget {
                         S.current.searchForDoctorEtc,
                         style: MyTextStyle.montserratSemiBold(
                           size: 15,
-                          color: ColorRes.white.withOpacity(0.75),
+                          color: ColorRes.white.withValues(alpha: 0.75),
                         ),
                       ),
                     )

@@ -17,7 +17,7 @@ const bottomSheetStyle = TextStyle(fontSize: 12);
 class DashboardScreen extends StatelessWidget {
   final Position? userLocation; // Modifier le type de Position à Position?
 
-  const DashboardScreen({Key? key, this.userLocation}) : super(key: key);
+  const DashboardScreen({super.key, this.userLocation});
 
   @override
   Widget build(BuildContext context) {

@@ -6,8 +6,7 @@ import 'package:patient_flutter/utils/color_res.dart';
 class PopUpMenuCustom extends StatelessWidget {
   final Function(int value) onSelectedChange;
 
-  const PopUpMenuCustom({Key? key, required this.onSelectedChange})
-      : super(key: key);
+  const PopUpMenuCustom({super.key, required this.onSelectedChange});
 
   @override
   Widget build(BuildContext context) {

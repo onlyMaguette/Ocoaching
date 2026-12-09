@@ -9,12 +9,11 @@ class ProfileCard extends StatelessWidget {
   final VoidCallback onTap;
 
   const ProfileCard(
-      {Key? key,
+      {super.key,
       required this.title,
       this.cardColor = ColorRes.whiteSmoke,
       this.textColor = ColorRes.davyGrey,
-      required this.onTap})
-      : super(key: key);
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {

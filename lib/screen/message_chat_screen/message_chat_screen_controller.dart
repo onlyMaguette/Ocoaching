@@ -18,7 +18,7 @@ import 'package:patient_flutter/services/api_service.dart';
 import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/firebase_res.dart';
 import 'package:patient_flutter/utils/update_res.dart';
-import 'package:video_thumbnail/video_thumbnail.dart';
+import 'package:get_thumbnail_video/video_thumbnail.dart';
 
 class MessageChatScreenController extends GetxController {
   TextEditingController msgController = TextEditingController();
@@ -119,7 +119,7 @@ class MessageChatScreenController extends GetxController {
     }
   }
 
-  onScrollToFetchData() {
+  void onScrollToFetchData() {
     scrollController.addListener(() {
       if (scrollController.offset ==
           scrollController.position.maxScrollExtent) {
@@ -276,7 +276,7 @@ class MessageChatScreenController extends GetxController {
   }
 
   void onImageTap({required ImageSource source}) async {
-    print('object');
+    debugPrint('object');
     key.currentState?.animate();
 
     final XFile? galleryImage = await _picker.pickImage(
@@ -306,7 +306,7 @@ class MessageChatScreenController extends GetxController {
   }
 
   void onVideoTap() async {
-    print('Video Object');
+    debugPrint('Video Object');
     key.currentState?.animate();
     final XFile? video = await _picker.pickVideo(source: ImageSource.gallery);
     if (video != null) {
@@ -319,18 +319,19 @@ class MessageChatScreenController extends GetxController {
         ApiService.instance.uploadFileGivePath(File(video.path)).then((value) {
           videoUrl = value.path;
         });
-        VideoThumbnail.thumbnailFile(video: video.path).then((value) {
+        VideoThumbnail.thumbnailFile(video: video.path).then((thumbnail) {
+          final String value = thumbnail.path;
           ApiService.instance
-              .uploadFileGivePath(File(value ?? ''))
+              .uploadFileGivePath(File(value))
               .then((value) {
             imageUrl = value.path;
           });
           Get.back();
           Get.bottomSheet(
                   ImageSendSheet(
-                    image: value ?? '',
+                    image: value,
                     onSendMediaTap: (String image) => onSendMediaTap(
-                        image: value ?? '', type: 1, video: videoFile.path),
+                        image: value, type: 1, video: videoFile.path),
                     sendMediaController: sendMediaController,
                   ),
                   isScrollControlled: true)

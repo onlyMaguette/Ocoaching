@@ -11,7 +11,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 import 'package:patient_flutter/utils/update_res.dart';
 
 class ManagePatientScreen extends StatelessWidget {
-  const ManagePatientScreen({Key? key}) : super(key: key);
+  const ManagePatientScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

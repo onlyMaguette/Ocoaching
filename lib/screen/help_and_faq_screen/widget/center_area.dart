@@ -7,9 +7,9 @@ class CenterArea extends StatelessWidget {
   final List<Faqs> faqs;
 
   const CenterArea({
-    Key? key,
+    super.key,
     required this.faqs,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

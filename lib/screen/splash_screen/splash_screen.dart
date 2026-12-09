@@ -8,7 +8,7 @@ import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
 class SplashScreen extends StatelessWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

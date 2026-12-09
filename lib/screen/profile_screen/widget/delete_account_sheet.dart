@@ -11,11 +11,10 @@ class DeleteAccountSheet extends StatelessWidget {
   final String description;
 
   const DeleteAccountSheet(
-      {Key? key,
+      {super.key,
       required this.onDeleteContinueTap,
       required this.title,
-      required this.description})
-      : super(key: key);
+      required this.description});
 
   @override
   Widget build(BuildContext context) {

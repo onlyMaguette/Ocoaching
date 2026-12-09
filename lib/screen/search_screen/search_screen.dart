@@ -11,7 +11,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class SearchScreen extends StatelessWidget {
   final Position userLocation; // Déclarez userLocation ici
 
-  const SearchScreen({Key? key, required this.userLocation}) : super(key: key);
+  const SearchScreen({super.key, required this.userLocation});
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +164,7 @@ class SearchScreen extends StatelessWidget {
       height: 38,
       margin: const EdgeInsets.only(left: 10, top: 2, bottom: 2),
       decoration: BoxDecoration(
-          color: ColorRes.havelockBlue.withOpacity(0.10),
+          color: ColorRes.havelockBlue.withValues(alpha: 0.10),
           borderRadius: BorderRadius.circular(30)),
       padding: const EdgeInsets.only(left: 10, right: 5),
       child: Row(
@@ -185,7 +185,7 @@ class SearchScreen extends StatelessWidget {
               width: 25,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: ColorRes.crystalBlue.withOpacity(0.20),
+                color: ColorRes.crystalBlue.withValues(alpha: 0.20),
               ),
               child: const Icon(
                 Icons.close_rounded,

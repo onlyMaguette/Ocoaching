@@ -103,7 +103,7 @@ class VideoCallScreenController extends GetxController {
     }
   }
 
-  channelLeave(bool value) {
+  void channelLeave(bool value) {
     if (Get.isDialogOpen == true) {
       Get.back();
     }

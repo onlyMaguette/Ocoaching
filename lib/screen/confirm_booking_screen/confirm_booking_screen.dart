@@ -9,7 +9,7 @@ import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
 class ConfirmBookingScreen extends StatelessWidget {
-  const ConfirmBookingScreen({Key? key}) : super(key: key);
+  const ConfirmBookingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

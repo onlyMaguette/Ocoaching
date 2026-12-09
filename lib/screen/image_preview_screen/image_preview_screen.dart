@@ -8,8 +8,7 @@ import 'package:photo_view/photo_view.dart';
 class ImagePreviewScreen extends StatelessWidget {
   final String? imageUrl;
 
-  const ImagePreviewScreen({Key? key, required this.imageUrl})
-      : super(key: key);
+  const ImagePreviewScreen({super.key, required this.imageUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +28,7 @@ class ImagePreviewScreen extends StatelessWidget {
                 height: 38,
                 margin: const EdgeInsets.only(left: 20, top: 10),
                 decoration: BoxDecoration(
-                  color: ColorRes.havelockBlue.withOpacity(0.5),
+                  color: ColorRes.havelockBlue.withValues(alpha: 0.5),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(

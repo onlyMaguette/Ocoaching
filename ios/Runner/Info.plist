@@ -14,7 +14,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Patient Flutter</string>
+	<string>Ocoaching</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -22,7 +22,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Patient Flutter</string>
+	<string>Ocoaching</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -55,11 +55,13 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Patient app requires access to your phone’s camera.</string>
+	<string>Ocoaching requires access to your phone’s camera.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Ocoaching uses your location to show relevant information near you.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Patient app requires access to your phone’s microphone.</string>
+	<string>Ocoaching requires access to your phone’s microphone.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Patient app requires access to the photo library.</string>
+	<string>Ocoaching requires access to the photo library.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>

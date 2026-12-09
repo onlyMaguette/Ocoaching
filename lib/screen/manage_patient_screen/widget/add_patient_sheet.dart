@@ -18,11 +18,10 @@ class AddPatientSheet extends StatelessWidget {
   final int screenType;
 
   const AddPatientSheet(
-      {Key? key,
+      {super.key,
       required this.controller,
       required this.onContinueTap,
-      required this.screenType})
-      : super(key: key);
+      required this.screenType});
 
   @override
   Widget build(BuildContext context) {
@@ -63,11 +62,12 @@ class AddPatientSheet extends StatelessWidget {
                       height: 120,
                       width: 120,
                       child: DottedBorder(
-                        borderType: BorderType.RRect,
-                        radius: const Radius.circular(30),
-                        strokeWidth: 2,
-                        dashPattern: const [5, 3],
-                        color: ColorRes.nobel,
+                        options: RoundedRectDottedBorderOptions(
+                          radius: const Radius.circular(30),
+                          strokeWidth: 2,
+                          dashPattern: const [5, 3],
+                          color: ColorRes.nobel,
+                        ),
                         child: ClipRRect(
                           borderRadius: const BorderRadius.all(
                             Radius.circular(30),

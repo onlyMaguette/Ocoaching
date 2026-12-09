@@ -11,10 +11,10 @@ class CategoryCard extends StatelessWidget {
   final VoidCallback onTap;
 
   const CategoryCard({
-    Key? key,
+    super.key,
     this.categories,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class CategoryCard extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(15),
-            color: ColorRes.silver.withOpacity(0.2),
+            color: ColorRes.silver.withValues(alpha: 0.2),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

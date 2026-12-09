@@ -11,14 +11,13 @@ class TextButtonCustom extends StatelessWidget {
   final bool bottomSafeArea;
 
   const TextButtonCustom(
-      {Key? key,
+      {super.key,
       required this.onPressed,
       required this.title,
       required this.titleColor,
       required this.backgroundColor,
       this.bottomMargin = 0,
-      this.bottomSafeArea = true})
-      : super(key: key);
+      this.bottomSafeArea = true});
 
   @override
   Widget build(BuildContext context) {

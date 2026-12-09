@@ -15,7 +15,7 @@ class MessageChatTopBar extends StatelessWidget {
   final Conversation? conversation;
   final MessageChatScreenController controller;
 
-  const MessageChatTopBar({Key? key, required this.conversation, required this.controller}) : super(key: key);
+  const MessageChatTopBar({super.key, required this.conversation, required this.controller});
 
   @override
   Widget build(BuildContext context) {

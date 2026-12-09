@@ -17,7 +17,7 @@ import 'package:patient_flutter/services/api_service.dart';
 import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/firebase_res.dart';
 import 'package:patient_flutter/utils/update_res.dart';
-import 'package:video_thumbnail/video_thumbnail.dart';
+import 'package:get_thumbnail_video/video_thumbnail.dart';
 
 class AppointmentChatScreenController extends GetxController {
   TextEditingController msgController = TextEditingController();
@@ -171,18 +171,19 @@ class AppointmentChatScreenController extends GetxController {
         ApiService.instance.uploadFileGivePath(File(video.path)).then((value) {
           videoUrl = value.path;
         });
-        VideoThumbnail.thumbnailFile(video: video.path).then((value) {
+        VideoThumbnail.thumbnailFile(video: video.path).then((thumbnail) {
+          final String value = thumbnail.path;
           ApiService.instance
-              .uploadFileGivePath(File(value ?? ''))
+              .uploadFileGivePath(File(value))
               .then((value) {
             imageUrl = value.path;
           });
           Get.back();
           Get.bottomSheet(
                   ImageSendSheet(
-                    image: value ?? '',
+                    image: value,
                     onSendMediaTap: (String image) => onSendMediaTap(
-                        image: value ?? '', type: 1, video: videoFile.path),
+                        image: value, type: 1, video: videoFile.path),
                     sendMediaController: sendMediaController,
                   ),
                   isScrollControlled: true)
@@ -252,7 +253,7 @@ class AppointmentChatScreenController extends GetxController {
     }
   }
 
-  onJoinMeeting(AppointmentChat data) {
+  void onJoinMeeting(AppointmentChat data) {
     if (data.videoCall?.isStarted == true) {
       DateTime date1 = DateTime.fromMillisecondsSinceEpoch(
           int.parse(data.videoCall?.time ?? ''));
@@ -298,7 +299,7 @@ class AppointmentChatScreenController extends GetxController {
     }
   }
 
-  endVideoStatusUpdate(
+  void endVideoStatusUpdate(
       {VideoCall? call, required bool value, required AppointmentChat data}) {
     if (value == false) {
       call?.token = '';

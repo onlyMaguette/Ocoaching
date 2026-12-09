@@ -7,11 +7,10 @@ class MsgTextCard extends StatelessWidget {
   final Color textColor;
 
   const MsgTextCard(
-      {Key? key,
+      {super.key,
       required this.msg,
       required this.cardColor,
-      required this.textColor})
-      : super(key: key);
+      required this.textColor});
 
   @override
   Widget build(BuildContext context) {

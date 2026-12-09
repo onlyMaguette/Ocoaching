@@ -9,8 +9,8 @@ import 'package:patient_flutter/utils/color_res.dart';
 
 class SpecialistsDetailScreen extends StatelessWidget {
   const SpecialistsDetailScreen({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

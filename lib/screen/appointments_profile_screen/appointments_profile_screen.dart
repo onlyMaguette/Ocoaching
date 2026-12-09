@@ -7,7 +7,7 @@ import 'package:patient_flutter/screen/appointment_screen/widget/appointments.da
 import 'package:patient_flutter/utils/color_res.dart';
 
 class AppointmentsProfileScreen extends StatelessWidget {
-  const AppointmentsProfileScreen({Key? key}) : super(key: key);
+  const AppointmentsProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

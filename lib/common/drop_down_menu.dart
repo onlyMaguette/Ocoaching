@@ -11,14 +11,13 @@ class DropDownMenu extends StatelessWidget {
   final Function(String? onChange) onChange;
 
   const DropDownMenu(
-      {Key? key,
+      {super.key,
       required this.items,
       required this.initialValue,
       required this.onChange,
       this.radius = 10,
       this.iconColor = ColorRes.charcoalGrey,
-      this.textColor = ColorRes.charcoalGrey})
-      : super(key: key);
+      this.textColor = ColorRes.charcoalGrey});
 
   @override
   Widget build(BuildContext context) {

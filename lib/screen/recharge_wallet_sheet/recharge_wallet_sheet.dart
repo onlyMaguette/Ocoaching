@@ -11,8 +11,7 @@ import 'package:patient_flutter/utils/update_res.dart';
 class RechargeWalletSheet extends StatelessWidget {
   final int screenType;
 
-  const RechargeWalletSheet({Key? key, required this.screenType})
-      : super(key: key);
+  const RechargeWalletSheet({super.key, required this.screenType});
 
   @override
   Widget build(BuildContext context) {

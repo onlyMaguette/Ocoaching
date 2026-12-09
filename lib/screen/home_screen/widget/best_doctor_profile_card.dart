@@ -13,8 +13,7 @@ class BestDoctorProfileCard extends StatelessWidget {
   final Function(Doctor? doctor) onDoctorCardTap;
 
   const BestDoctorProfileCard(
-      {Key? key, this.doctor, required this.onDoctorCardTap})
-      : super(key: key);
+      {super.key, this.doctor, required this.onDoctorCardTap});
 
   @override
   Widget build(BuildContext context) {

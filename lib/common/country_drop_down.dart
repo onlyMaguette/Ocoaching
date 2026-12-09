@@ -12,14 +12,14 @@ class CountryDropDown extends StatelessWidget {
   final Function(Country? contry) onChange;
 
   const CountryDropDown({
-    Key? key,
+    super.key,
     required this.countries,
     required this.initialValue,
     required this.onChange,
     this.fontFamily = FontRes.bold,
     this.textColor = ColorRes.charcoalGrey,
     this.radius = 10,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

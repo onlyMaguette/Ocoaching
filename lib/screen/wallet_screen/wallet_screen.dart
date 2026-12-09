@@ -12,7 +12,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 import 'package:patient_flutter/utils/update_res.dart';
 
 class WalletScreen extends StatelessWidget {
-  const WalletScreen({Key? key}) : super(key: key);
+  const WalletScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +62,7 @@ class WalletScreen extends StatelessWidget {
                       onTap: controller.onAddBtnClick,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: ColorRes.white.withOpacity(0.2),
+                          color: ColorRes.white.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(7),
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -84,7 +84,7 @@ class WalletScreen extends StatelessWidget {
                           controller.onWithdrawTap(controller.userData),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: ColorRes.white.withOpacity(0.2),
+                          color: ColorRes.white.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(7),
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -140,8 +140,8 @@ class WalletScreen extends StatelessWidget {
                             padding: const EdgeInsets.all(10),
                             margin: const EdgeInsets.symmetric(vertical: 1),
                             color: data?.crOrDr == 1
-                                ? ColorRes.mediumGreen.withOpacity(0.08)
-                                : ColorRes.bittersweet.withOpacity(0.08),
+                                ? ColorRes.mediumGreen.withValues(alpha: 0.08)
+                                : ColorRes.bittersweet.withValues(alpha: 0.08),
                             child: Row(
                               children: [
                                 Container(

@@ -6,8 +6,7 @@ import 'package:patient_flutter/utils/color_res.dart';
 class SplashTopBar extends StatelessWidget {
   final bool isBackArrowVisible;
 
-  const SplashTopBar({Key? key, this.isBackArrowVisible = false})
-      : super(key: key);
+  const SplashTopBar({super.key, this.isBackArrowVisible = false});
 
   @override
   Widget build(BuildContext context) {

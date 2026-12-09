@@ -13,12 +13,11 @@ import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
 class RegistrationScreen extends StatelessWidget {
-  const RegistrationScreen({Key? key}) : super(key: key);
+  const RegistrationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller =
-        Get.put(RegistrationScreenController()); // Use Get.put instead of new
+    Get.put(RegistrationScreenController()); // Use Get.put instead of new
 
     return Scaffold(
       body: Column(
@@ -63,7 +62,7 @@ class RegistrationScreen extends StatelessWidget {
                             style: MyTextStyle.montserratRegular(
                                 color: ColorRes.black),
                           ),
-                          value: controller.isMentalCoach.value ?? false,
+                          value: controller.isMentalCoach.value,
                           onChanged: (newValue) {
                             controller.toggleMentalCoach(newValue ?? false);
                             if (newValue != null) {
@@ -81,7 +80,7 @@ class RegistrationScreen extends StatelessWidget {
                             style: MyTextStyle.montserratRegular(
                                 color: ColorRes.black),
                           ),
-                          value: controller.isHypnotherapist.value ?? false,
+                          value: controller.isHypnotherapist.value,
                           onChanged: (newValue) {
                             controller.toggleHypnotherapist(newValue ?? false);
                             if (newValue != null) {
@@ -190,7 +189,7 @@ class RegistrationScreen extends StatelessWidget {
             S.of(context).iCertifyThatIHoldACertification,
             style: MyTextStyle.montserratRegular(color: ColorRes.black),
           ),
-          value: controller.isCertified ?? false,
+          value: controller.isCertified,
           onChanged: (newValue) {
             controller.toggleCertification(newValue ?? false);
           },
@@ -200,7 +199,7 @@ class RegistrationScreen extends StatelessWidget {
             S.of(context).iHaveReadAndAgreeToTheOcoachingCode,
             style: MyTextStyle.montserratRegular(color: ColorRes.black),
           ),
-          value: controller.isCodeApproved ?? false,
+          value: controller.isCodeApproved,
           onChanged: (newValue) {
             controller.toggleCodeApproval(newValue ?? false);
           },
@@ -211,7 +210,7 @@ class RegistrationScreen extends StatelessWidget {
           },
           title: S.of(context).uploadRNCPDocument,
           titleColor: ColorRes.darkSkyBlue,
-          backgroundColor: ColorRes.darkSkyBlue.withOpacity(0.2),
+          backgroundColor: ColorRes.darkSkyBlue.withValues(alpha: 0.2),
         ),
       ],
     );
@@ -239,12 +238,12 @@ void updateUserStatus(String field, bool value) async {
         await userDoc.set({field: value});
       }
 
-      print('User status updated successfully!');
+      debugPrint('User status updated successfully!');
     } else {
-      print('No user authenticated');
+      debugPrint('No user authenticated');
     }
   } catch (e) {
-    print('Error updating user status: $e');
+    debugPrint('Error updating user status: $e');
     // Gérer l'erreur
   }
 }

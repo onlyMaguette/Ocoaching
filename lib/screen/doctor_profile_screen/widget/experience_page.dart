@@ -7,7 +7,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class ExperiencePage extends StatelessWidget {
   final DoctorProfileScreenController controller;
 
-  const ExperiencePage({Key? key, required this.controller}) : super(key: key);
+  const ExperiencePage({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {

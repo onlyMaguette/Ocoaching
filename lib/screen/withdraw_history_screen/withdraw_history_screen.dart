@@ -11,7 +11,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 import 'package:patient_flutter/utils/update_res.dart';
 
 class WithdrawHistoryScreen extends StatelessWidget {
-  const WithdrawHistoryScreen({Key? key}) : super(key: key);
+  const WithdrawHistoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +98,7 @@ class WithdrawHistoryScreen extends StatelessWidget {
                                                     : data?.status == 1
                                                         ? ColorRes.irishGreen
                                                         : ColorRes.lightRed)
-                                                .withOpacity(0.2),
+                                                .withValues(alpha: 0.2),
                                             borderRadius:
                                                 BorderRadius.circular(5)),
                                         child: Text(

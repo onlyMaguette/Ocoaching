@@ -19,7 +19,7 @@ class DoctorCard extends StatelessWidget {
   final Function(int? doctorId) onBookMarkTap;
 
   const DoctorCard({
-    Key? key,
+    super.key,
     required this.index,
     this.isBookMarkVisible = true,
     this.color = ColorRes.whiteSmoke,
@@ -27,7 +27,7 @@ class DoctorCard extends StatelessWidget {
     this.doctors,
     required this.onBookMarkTap,
     this.isBookMark = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +83,7 @@ class DoctorCard extends StatelessWidget {
                                 horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(30),
-                                color: ColorRes.pastelOrange.withOpacity(0.1)),
+                                color: ColorRes.pastelOrange.withValues(alpha: 0.1)),
                             child: Row(
                               children: [
                                 Text(

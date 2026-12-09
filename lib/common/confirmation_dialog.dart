@@ -14,7 +14,7 @@ class ConfirmationDialog extends StatelessWidget {
   final String? negativeText;
 
   const ConfirmationDialog({
-    Key? key,
+    super.key,
     required this.onPositiveBtn,
     required this.title,
     required this.positiveText,
@@ -22,7 +22,7 @@ class ConfirmationDialog extends StatelessWidget {
     this.positiveTextColor = ColorRes.havelockBlue,
     this.negativeText,
     this.title2,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

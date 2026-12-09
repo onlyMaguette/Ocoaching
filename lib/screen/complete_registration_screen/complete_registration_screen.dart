@@ -14,8 +14,7 @@ import 'package:patient_flutter/utils/update_res.dart';
 class CompleteRegistrationScreen extends StatelessWidget {
   final int screenType;
 
-  const CompleteRegistrationScreen({Key? key, required this.screenType})
-      : super(key: key);
+  const CompleteRegistrationScreen({super.key, required this.screenType});
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +71,7 @@ class CompleteRegistrationScreen extends StatelessWidget {
 class CenterArea extends StatelessWidget {
   final CompleteRegistrationScreenController controller;
 
-  const CenterArea({Key? key, required this.controller}) : super(key: key);
+  const CenterArea({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +95,7 @@ class CenterArea extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  color: ColorRes.silverChalice.withOpacity(0.2),
+                  color: ColorRes.silverChalice.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Stack(
@@ -144,7 +143,7 @@ class CenterArea extends StatelessWidget {
                         contentPadding: const EdgeInsets.only(left: 5),
                         hintText: S.current.enterMobileNumber,
                         hintStyle: MyTextStyle.montserratMedium(
-                            color: ColorRes.battleshipGrey.withOpacity(0.5),
+                            color: ColorRes.battleshipGrey.withValues(alpha: 0.5),
                             size: 14),
                         isCollapsed: false,
                         counterText: "",

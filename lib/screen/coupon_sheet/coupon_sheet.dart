@@ -14,9 +14,9 @@ class CouponSheet extends StatelessWidget {
   final Function(CouponData? coupon) onCouponTap;
 
   const CouponSheet({
-    Key? key,
+    super.key,
     required this.onCouponTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -73,11 +73,12 @@ class CouponSheet extends StatelessWidget {
                                 alignment: Alignment.center,
                                 children: [
                                   DottedBorder(
-                                    color: ColorRes.darkSkyBlue,
-                                    radius: const Radius.circular(7),
-                                    strokeWidth: 2,
-                                    dashPattern: const [5, 3],
-                                    borderType: BorderType.RRect,
+                                    options: RoundedRectDottedBorderOptions(
+                                      color: ColorRes.darkSkyBlue,
+                                      radius: const Radius.circular(7),
+                                      strokeWidth: 2,
+                                      dashPattern: const [5, 3],
+                                    ),
                                     child: Container(
                                       width: double.infinity,
                                       padding: const EdgeInsets.symmetric(
@@ -149,10 +150,11 @@ class CouponSheet extends StatelessWidget {
                                   Positioned(
                                     left: -15,
                                     child: DottedBorder(
-                                      strokeWidth: 1,
-                                      dashPattern: const [5, 2],
-                                      borderType: BorderType.Circle,
-                                      color: ColorRes.darkSkyBlue,
+                                      options: CircularDottedBorderOptions(
+                                        strokeWidth: 1,
+                                        dashPattern: const [5, 2],
+                                        color: ColorRes.darkSkyBlue,
+                                      ),
                                       child: Container(
                                         height: 50,
                                         width: 30,
@@ -165,10 +167,11 @@ class CouponSheet extends StatelessWidget {
                                   Positioned(
                                     right: -15,
                                     child: DottedBorder(
-                                      strokeWidth: 1,
-                                      dashPattern: const [5, 2],
-                                      borderType: BorderType.Circle,
-                                      color: ColorRes.darkSkyBlue,
+                                      options: CircularDottedBorderOptions(
+                                        strokeWidth: 1,
+                                        dashPattern: const [5, 2],
+                                        color: ColorRes.darkSkyBlue,
+                                      ),
                                       child: Container(
                                         height: 50,
                                         width: 30,

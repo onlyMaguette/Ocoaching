@@ -9,11 +9,11 @@ class ListOfCategory extends StatelessWidget {
   final int selectedCategory;
 
   const ListOfCategory({
-    Key? key,
+    super.key,
     required this.faqs,
     required this.onCategoryChange,
     required this.selectedCategory,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

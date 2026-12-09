@@ -1,6 +1,6 @@
 class ConstRes {
   ///------------------------ Backend urls and key ------------------------///
-  static const String base = 'http://141.94.251.34/';
+  static const String base = 'http://172.20.10.3/doctorio/';
   static const String itemBaseURL = '${base}public/storage/';
 
   //static const String privacyPolicy = '${base}privacypolicy';
@@ -14,7 +14,7 @@ class ConstRes {
   static const String subscribeTopic = 'patient';
 
   ///------------------------ Agora app Id ------------------------///
-  static const String agoraAppId = "e69aaf128a364743970c0ec31f5f56a0";
+  static const String agoraAppId = "75384e216cba40979b1796816cc3fe1c";
 
   ///------------------------ Image quality ------------------------///
   static const int imageQuality = 40;

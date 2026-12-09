@@ -7,7 +7,7 @@ import 'package:patient_flutter/utils/update_res.dart';
 class ChatDateFormat extends StatelessWidget {
   final String? time;
 
-  const ChatDateFormat({Key? key, required this.time}) : super(key: key);
+  const ChatDateFormat({super.key, required this.time});
 
   @override
   Widget build(BuildContext context) {

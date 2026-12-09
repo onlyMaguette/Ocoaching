@@ -10,8 +10,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class CategoryFilterList extends StatelessWidget {
   final SpecialistsDetailScreenController controller;
 
-  const CategoryFilterList({Key? key, required this.controller})
-      : super(key: key);
+  const CategoryFilterList({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {

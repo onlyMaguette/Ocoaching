@@ -4,7 +4,7 @@ import 'package:patient_flutter/utils/font_res.dart';
 
 class CustomAnimatedBottomBar extends StatelessWidget {
   const CustomAnimatedBottomBar({
-    Key? key,
+    super.key,
     this.selectedIndex = 0,
     this.showElevation = true,
     this.backgroundColor,
@@ -14,8 +14,7 @@ class CustomAnimatedBottomBar extends StatelessWidget {
     required this.items,
     required this.onItemSelected,
     this.curve = Curves.linear,
-  })  : assert(items.length >= 2 && items.length <= 5),
-        super(key: key);
+  })  : assert(items.length >= 2 && items.length <= 5);
 
   final int selectedIndex;
   final Color? backgroundColor;
@@ -77,13 +76,12 @@ class _ItemWidget extends StatelessWidget {
   final Curve curve;
 
   const _ItemWidget({
-    Key? key,
     required this.isSelected,
     required this.item,
     required this.backgroundColor,
     required this.animationDuration,
     this.curve = Curves.linear,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

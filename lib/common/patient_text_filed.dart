@@ -18,7 +18,7 @@ class PatientTextField extends StatelessWidget {
   final Color errorColor;
 
   const PatientTextField(
-      {Key? key,
+      {super.key,
       this.textFieldHeight = 50,
       required this.title,
       required this.exampleTitle,
@@ -31,8 +31,7 @@ class PatientTextField extends StatelessWidget {
       this.focusNode,
       required this.titleTextStyle,
       this.isValid = false,
-      this.errorColor = ColorRes.whiteSmoke})
-      : super(key: key);
+      this.errorColor = ColorRes.whiteSmoke});
 
   @override
   Widget build(BuildContext context) {

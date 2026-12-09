@@ -11,12 +11,11 @@ class CountrySheet extends StatelessWidget {
   final Function(Country countryName) onCountryTap;
 
   const CountrySheet(
-      {Key? key,
+      {super.key,
       required this.country,
       required this.onCountryChange,
       required this.onCountryTap,
-      required this.controller})
-      : super(key: key);
+      required this.controller});
 
   @override
   Widget build(BuildContext context) {

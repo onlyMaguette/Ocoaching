@@ -108,7 +108,7 @@ class SpecialistsDetailScreenController extends GetxController {
     update();
   }
 
-  onDoctorCardTap(Doctor doctorData) {
+  void onDoctorCardTap(Doctor doctorData) {
     Get.to(() => const DoctorProfileScreen(), arguments: doctorData);
   }
 

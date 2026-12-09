@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -584,7 +585,7 @@ class ApiService {
     return faqs;
   }
 
-  createPaymentIntent(
+  Future<dynamic> createPaymentIntent(
       {required String amount,
       required String currency,
       required String authKey}) async {
@@ -610,7 +611,7 @@ class ApiService {
     }
   }
 
-  calculateAmount(String amount) {
+  String calculateAmount(String amount) {
     final calculateAmount = (int.parse(amount)) * 100;
     return calculateAmount.toString();
   }
@@ -664,7 +665,7 @@ class ApiService {
       }),
     )
         .then((value) {
-      print(value.body);
+      debugPrint(value.body);
     });
   }
 

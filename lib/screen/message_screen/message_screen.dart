@@ -6,7 +6,7 @@ import 'package:patient_flutter/screen/message_screen/message_screen_controller.
 import 'package:patient_flutter/screen/message_screen/widget/message_card.dart';
 
 class MessageScreen extends StatelessWidget {
-  const MessageScreen({Key? key}) : super(key: key);
+  const MessageScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

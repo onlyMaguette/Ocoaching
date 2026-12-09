@@ -11,8 +11,7 @@ import 'package:patient_flutter/utils/font_res.dart';
 class AppointmentDetailList extends StatelessWidget {
   final AppointmentData? appointmentData;
 
-  const AppointmentDetailList({Key? key, this.appointmentData})
-      : super(key: key);
+  const AppointmentDetailList({super.key, this.appointmentData});
 
   @override
   Widget build(BuildContext context) {

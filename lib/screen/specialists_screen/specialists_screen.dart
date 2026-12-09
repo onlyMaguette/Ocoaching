@@ -10,7 +10,7 @@ import 'package:patient_flutter/screen/specialists_screen/specialists_screen_con
 class SpecialistsScreen extends StatelessWidget {
   final Position? userLocation;
 
-  const SpecialistsScreen({Key? key, this.userLocation}) : super(key: key);
+  const SpecialistsScreen({super.key, this.userLocation});
 
   @override
   Widget build(BuildContext context) {

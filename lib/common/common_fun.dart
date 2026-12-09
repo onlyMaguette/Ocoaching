@@ -4,7 +4,7 @@ import 'package:patient_flutter/utils/update_res.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CommonFun {
-  static calculateAge(String? birthDate) {
+  static int calculateAge(String? birthDate) {
     DateTime currentDate = DateTime.now();
     DateTime parseDate = DateFormat(yyyyMmDd, 'en').parse(birthDate ?? '');
     int age = currentDate.year - parseDate.year;

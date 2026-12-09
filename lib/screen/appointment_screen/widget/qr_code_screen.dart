@@ -9,7 +9,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 class QrCodeSheet extends StatelessWidget {
   final int? appointmentId;
 
-  const QrCodeSheet({Key? key, this.appointmentId}) : super(key: key);
+  const QrCodeSheet({super.key, this.appointmentId});
 
   @override
   Widget build(BuildContext context) {

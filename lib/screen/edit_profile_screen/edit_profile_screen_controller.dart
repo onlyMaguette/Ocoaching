@@ -129,7 +129,7 @@ class EditProfileScreenController extends GetxController {
       }
     }).catchError((error) {
       // Gérer les erreurs éventuelles
-      print('Erreur lors de la mise à jour du profil: $error');
+      debugPrint('Erreur lors de la mise à jour du profil: $error');
       // Afficher un message d'erreur générique
       CustomUi.snackBar(
         iconData: Icons.error_outline,

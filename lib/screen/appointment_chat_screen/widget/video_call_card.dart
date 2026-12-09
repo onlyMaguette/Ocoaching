@@ -11,10 +11,10 @@ class VideoCallCard extends StatelessWidget {
   final Function(AppointmentChat data) onJoinMeeting;
 
   const VideoCallCard({
-    Key? key,
+    super.key,
     required this.data,
     required this.onJoinMeeting,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +78,7 @@ class VideoCallCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: data.videoCall?.isStarted == true
                     ? ColorRes.davyGrey
-                    : ColorRes.davyGrey.withOpacity(0.3),
+                    : ColorRes.davyGrey.withValues(alpha: 0.3),
                 borderRadius: const BorderRadius.vertical(
                   bottom: Radius.circular(15),
                 ),

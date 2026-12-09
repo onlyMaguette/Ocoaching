@@ -15,11 +15,11 @@ class RatingSheet extends StatelessWidget {
   final Function(double rating) onRatingTap;
 
   const RatingSheet({
-    Key? key,
+    super.key,
     required this.controller,
     required this.onRatingSubmit,
     required this.onRatingTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

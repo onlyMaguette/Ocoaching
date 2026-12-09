@@ -16,13 +16,13 @@ class DoctorProfileCard extends StatelessWidget {
   final bool cardColor;
 
   const DoctorProfileCard({
-    Key? key,
+    super.key,
     this.isDividerVisible = true,
     this.doctor,
     this.imageHeight = 100,
     this.nameSize = 19,
     this.cardColor = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -43,11 +43,12 @@ class SearchScreenController extends GetxController {
   void getCurrentLocation() async {
     try {
       Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
+          locationSettings:
+              const LocationSettings(accuracy: LocationAccuracy.high));
       userLocation = position;
       searchApiCall();
     } catch (e) {
-      print('Erreur lors de la récupération de la position: $e');
+      debugPrint('Erreur lors de la récupération de la position: $e');
     }
   }
 
@@ -173,7 +174,7 @@ class SearchScreenController extends GetxController {
     update();
   }
 
-  onDoctorCardTap(Doctor doctor) {
+  void onDoctorCardTap(Doctor doctor) {
     Get.to(
       () => const DoctorProfileScreen(),
       arguments: doctor,

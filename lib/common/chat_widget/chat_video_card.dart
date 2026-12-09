@@ -16,15 +16,14 @@ class ChatVideoCard extends StatelessWidget {
   final Color imageTextColor;
 
   const ChatVideoCard(
-      {Key? key,
+      {super.key,
       this.imageUrl,
       this.time,
       this.msg,
       this.videoUrl,
       required this.margin,
       required this.imageCardColor,
-      required this.imageTextColor})
-      : super(key: key);
+      required this.imageTextColor});
 
   @override
   Widget build(BuildContext context) {

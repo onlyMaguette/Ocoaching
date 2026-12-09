@@ -16,7 +16,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class VideoCallScreen extends StatelessWidget {
   final AppointmentChat appointmentChat;
 
-  const VideoCallScreen({Key? key, required this.appointmentChat}) : super(key: key);
+  const VideoCallScreen({super.key, required this.appointmentChat});
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +164,7 @@ class BlurImageTextCard extends StatelessWidget {
     return Container(
       height: 100,
       width: 100,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: ColorRes.grey.withOpacity(0.5)),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: ColorRes.grey.withValues(alpha: 0.5)),
       alignment: Alignment.center,
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
@@ -188,7 +188,7 @@ class BlurTextCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-        decoration: BoxDecoration(color: ColorRes.grey.withOpacity(0.5)),
+        decoration: BoxDecoration(color: ColorRes.grey.withValues(alpha: 0.5)),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
           child: Text(

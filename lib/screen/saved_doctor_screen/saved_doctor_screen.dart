@@ -9,7 +9,7 @@ import 'package:patient_flutter/screen/saved_doctor_screen/widget/appointment_sh
 import 'package:patient_flutter/screen/saved_doctor_screen/widget/doctor_card.dart';
 
 class SavedDoctorScreen extends StatelessWidget {
-  const SavedDoctorScreen({Key? key}) : super(key: key);
+  const SavedDoctorScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

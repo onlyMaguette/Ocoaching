@@ -42,11 +42,11 @@ class HomeScreenController extends GetxController {
     });
   }
 
-  onSpecialistsDetailScreenNavigate(Categories? categories) {
+  void onSpecialistsDetailScreenNavigate(Categories? categories) {
     Get.to(() => const SpecialistsDetailScreen(), arguments: categories);
   }
 
-  onDoctorCardTap(Doctor? d) {
+  void onDoctorCardTap(Doctor? d) {
     Get.to(() => const DoctorProfileScreen(), arguments: d);
   }
 }

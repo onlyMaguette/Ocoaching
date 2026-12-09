@@ -18,13 +18,12 @@ class MessageCenterArea extends StatelessWidget {
   final List<String> timeStamp;
 
   const MessageCenterArea(
-      {Key? key,
+      {super.key,
       required this.scrollController,
       required this.chatData,
       required this.userData,
       required this.onLongPress,
-      required this.timeStamp})
-      : super(key: key);
+      required this.timeStamp});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +41,7 @@ class MessageCenterArea extends StatelessWidget {
     );
   }
 
-  _yourMsg(ChatMessage data, bool isMe) {
+  GestureDetector _yourMsg(ChatMessage data, bool isMe) {
     bool selected = timeStamp.contains('${data.id}');
     return GestureDetector(
       onLongPress: () {
@@ -53,7 +52,7 @@ class MessageCenterArea extends StatelessWidget {
       },
       child: Container(
         foregroundDecoration:
-            BoxDecoration(color: selected ? ColorRes.iceberg.withOpacity(0.5) : ColorRes.transparent),
+            BoxDecoration(color: selected ? ColorRes.iceberg.withValues(alpha: 0.5) : ColorRes.transparent),
         padding: const EdgeInsets.only(left: 10, right: 10, bottom: 2),
         child: Column(
           crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,

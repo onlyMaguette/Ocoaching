@@ -8,11 +8,11 @@ class ChatBottomTextFiled extends StatelessWidget {
   final VoidCallback onTextFiledTap;
 
   const ChatBottomTextFiled({
-    Key? key,
+    super.key,
     required this.msgController,
     required this.onSendTap,
     required this.onTextFiledTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

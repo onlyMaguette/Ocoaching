@@ -102,7 +102,7 @@ class AppointmentDetailScreenController extends GetxController {
     });
   }
 
-  onCancelBtnClick(AppointmentData? data) {
+  void onCancelBtnClick(AppointmentData? data) {
     Get.dialog(ConfirmationDialog(
       onPositiveBtn: () {
         Get.back();

@@ -15,7 +15,7 @@ class MessageChatScreen extends StatelessWidget {
   final Conversation? conversation;
   final RegistrationData? userData;
 
-  const MessageChatScreen({Key? key, required this.conversation, required this.userData}) : super(key: key);
+  const MessageChatScreen({super.key, required this.conversation, required this.userData});
 
   @override
   Widget build(BuildContext context) {

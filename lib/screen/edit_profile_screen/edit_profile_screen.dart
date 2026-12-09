@@ -14,7 +14,7 @@ import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
 class EditProfileScreen extends StatelessWidget {
-  const EditProfileScreen({Key? key}) : super(key: key);
+  const EditProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +118,7 @@ class EditProfileScreen extends StatelessWidget {
                       return Container(
                         height: 50,
                         decoration: BoxDecoration(
-                          color: ColorRes.silverChalice.withOpacity(0.2),
+                          color: ColorRes.silverChalice.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         margin: const EdgeInsets.symmetric(horizontal: 15),
@@ -190,7 +190,7 @@ class EditProfileScreen extends StatelessWidget {
                                 height: 50,
                                 decoration: BoxDecoration(
                                   color:
-                                      ColorRes.silverChalice.withOpacity(0.2),
+                                      ColorRes.silverChalice.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 margin:

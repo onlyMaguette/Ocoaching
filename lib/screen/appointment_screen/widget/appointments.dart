@@ -9,7 +9,7 @@ import 'package:patient_flutter/screen/appointment_screen/widget/appointment_car
 class Appointments extends StatelessWidget {
   final AppointmentScreenController controller;
 
-  const Appointments({Key? key, required this.controller}) : super(key: key);
+  const Appointments({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {

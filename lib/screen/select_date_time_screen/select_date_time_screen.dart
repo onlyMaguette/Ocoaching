@@ -26,8 +26,7 @@ import 'package:table_calendar/table_calendar.dart';
 class SelectDateTimeScreen extends StatelessWidget {
   final int addAppointment;
 
-  const SelectDateTimeScreen({Key? key, required this.addAppointment})
-      : super(key: key);
+  const SelectDateTimeScreen({super.key, required this.addAppointment});
 
   @override
   Widget build(BuildContext context) {
@@ -413,7 +412,7 @@ class SelectDateTimeScreen extends StatelessWidget {
                                 hintText: S.current.enterHere,
                                 hintStyle: MyTextStyle.montserratMedium(
                                   size: 15,
-                                  color: ColorRes.grey.withOpacity(0.7),
+                                  color: ColorRes.grey.withValues(alpha: 0.7),
                                 ),
                               ),
                               cursorColor: ColorRes.battleshipGrey,

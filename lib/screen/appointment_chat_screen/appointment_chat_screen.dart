@@ -10,7 +10,7 @@ import 'package:patient_flutter/screen/appointment_chat_screen/widget/center_are
 import 'package:patient_flutter/utils/color_res.dart';
 
 class AppointmentChatScreen extends StatelessWidget {
-  const AppointmentChatScreen({Key? key}) : super(key: key);
+  const AppointmentChatScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

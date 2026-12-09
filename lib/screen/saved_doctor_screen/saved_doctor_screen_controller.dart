@@ -62,7 +62,7 @@ class SavedDoctorScreenController extends GetxController {
     });
   }
 
-  onNavigateDoctor(Doctor? doc) {
+  void onNavigateDoctor(Doctor? doc) {
     Get.to(() => const DoctorProfileScreen(), arguments: doc)?.then((value) {
       if (value == true) {
         onBookMarkTap(doc?.id);

@@ -8,7 +8,7 @@ import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
 class NotificationScreen extends StatelessWidget {
-  const NotificationScreen({Key? key}) : super(key: key);
+  const NotificationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +74,7 @@ class NotificationScreen extends StatelessWidget {
                                       if (notification != null) {
                                         // Appeler la méthode du contrôleur pour confirmer le rendez-vous
                                         controller
-                                            .confirmAppointment(notification!);
+                                            .confirmAppointment(notification);
                                       }
                                     },
                                     child: Text(

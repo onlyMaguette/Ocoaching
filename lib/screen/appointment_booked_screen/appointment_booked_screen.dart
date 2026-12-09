@@ -8,7 +8,7 @@ import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
 class AppointmentBookedScreen extends StatelessWidget {
-  const AppointmentBookedScreen({Key? key}) : super(key: key);
+  const AppointmentBookedScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class AppointmentBookedScreen extends StatelessWidget {
             height: Get.height / 2.6,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: ColorRes.havelockBlue.withOpacity(0.1),
+              color: ColorRes.havelockBlue.withValues(alpha: 0.1),
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(25)),
             ),

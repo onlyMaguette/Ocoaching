@@ -116,7 +116,7 @@ class LoginScreenController extends GetxController {
           userLocation = await Geolocator.getCurrentPosition();
         } catch (e) {
           // Gérer les erreurs de géolocalisation ici, si nécessaire
-          print('Erreur lors de : $e');
+          debugPrint('Erreur lors de : $e');
         }
       });
     } else {

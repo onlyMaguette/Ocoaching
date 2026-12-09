@@ -13,7 +13,7 @@ import 'package:patient_flutter/utils/update_res.dart';
 class ReviewPage extends StatelessWidget {
   final DoctorProfileScreenController controller;
 
-  const ReviewPage({Key? key, required this.controller}) : super(key: key);
+  const ReviewPage({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {

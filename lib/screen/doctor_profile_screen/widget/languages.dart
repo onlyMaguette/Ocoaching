@@ -7,7 +7,7 @@ import 'package:patient_flutter/utils/font_res.dart';
 class Languages extends StatelessWidget {
   final Doctor? doctorData;
 
-  const Languages({Key? key, this.doctorData}) : super(key: key);
+  const Languages({super.key, this.doctorData});
 
   @override
   Widget build(BuildContext context) {

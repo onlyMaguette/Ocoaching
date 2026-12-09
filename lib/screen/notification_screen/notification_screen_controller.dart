@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app_badger/flutter_app_badger.dart';
+import 'package:app_badge_plus/app_badge_plus.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/model/notification/notification.dart';
 import 'package:patient_flutter/services/api_service.dart';
@@ -18,7 +18,7 @@ class NotificationScreenController extends GetxController {
     // ApiService.instance.confirmAppointment(notification.id).then((response) {
     //   // Gérez la réponse de l'API en conséquence
     // });
-    print('Appointment confirmed for ${notification.title}');
+    debugPrint('Appointment confirmed for ${notification.title}');
   }
 
   @override
@@ -42,7 +42,7 @@ class NotificationScreenController extends GetxController {
     });
   }
 
-  fetchScrollData() {
+  void fetchScrollData() {
     scrollController.addListener(
       () {
         if (scrollController.offset ==
@@ -57,7 +57,7 @@ class NotificationScreenController extends GetxController {
 
   @override
   void onClose() {
-    FlutterAppBadger.removeBadge();
+    AppBadgePlus.updateBadge(0);
     super.onClose();
   }
 }

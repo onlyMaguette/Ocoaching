@@ -58,6 +58,6 @@ class _AnimatedExpansionState extends State<AnimatedExpansion>
   @override
   Widget build(BuildContext context) {
     return SizeTransition(
-        axisAlignment: 1.0, sizeFactor: animation!, child: widget.child);
+        alignment: const AlignmentDirectional(-1.0, 1.0), sizeFactor: animation!, child: widget.child);
   }
 }

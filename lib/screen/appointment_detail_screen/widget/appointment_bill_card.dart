@@ -21,11 +21,10 @@ class AppointmentBillCard extends StatelessWidget {
   final bool isExpand;
 
   const AppointmentBillCard(
-      {Key? key,
+      {super.key,
       required this.appointmentData,
       required this.isExpand,
-      required this.onExpandTap})
-      : super(key: key);
+      required this.onExpandTap});
 
   @override
   Widget build(BuildContext context) {

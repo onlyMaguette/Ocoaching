@@ -17,7 +17,7 @@ class AppointmentPaymentFiled extends StatelessWidget {
   final Color discountColor;
 
   const AppointmentPaymentFiled(
-      {Key? key,
+      {super.key,
       required this.title,
       required this.amount,
       this.couponCode,
@@ -26,8 +26,7 @@ class AppointmentPaymentFiled extends StatelessWidget {
       required this.onCancelCoupon,
       this.color = ColorRes.aquaHaze,
       this.titleColor = ColorRes.davyGrey,
-      this.discountColor = ColorRes.tuftsBlue})
-      : super(key: key);
+      this.discountColor = ColorRes.tuftsBlue});
 
   @override
   Widget build(BuildContext context) {

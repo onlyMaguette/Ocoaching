@@ -4,7 +4,7 @@ import 'package:patient_flutter/screen/shimmer_screen/shimmer_screen.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 
 class AppointmentShimmer extends StatelessWidget {
-  const AppointmentShimmer({Key? key}) : super(key: key);
+  const AppointmentShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

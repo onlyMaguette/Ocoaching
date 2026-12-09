@@ -1,4 +1,5 @@
 ///------------------------ GetX ------------------------///
+library;
 
 const String kChangeDate = 'changeDate';
 const String kSelectTime = 'selectTime';

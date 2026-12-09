@@ -14,14 +14,13 @@ class ChatImageCard extends StatelessWidget {
   final Color imageTextColor;
 
   const ChatImageCard(
-      {Key? key,
+      {super.key,
       this.imageUrl,
       this.time,
       this.msg,
       required this.margin,
       required this.imageCardColor,
-      required this.imageTextColor})
-      : super(key: key);
+      required this.imageTextColor});
 
   @override
   Widget build(BuildContext context) {

@@ -10,8 +10,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class MedicalPrescriptionCard extends StatelessWidget {
   final AppointmentData? appointmentData;
 
-  const MedicalPrescriptionCard({Key? key, required this.appointmentData})
-      : super(key: key);
+  const MedicalPrescriptionCard({super.key, required this.appointmentData});
 
   @override
   Widget build(BuildContext context) {

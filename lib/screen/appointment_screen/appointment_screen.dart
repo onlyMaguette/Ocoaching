@@ -7,13 +7,14 @@ import 'package:patient_flutter/screen/appointment_screen/appointment_screen_con
 import 'package:patient_flutter/screen/appointment_screen/widget/appointments.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:twilio_flutter/twilio_flutter.dart';
+import 'package:patient_flutter/utils/secrets.dart';
 
 import 'coach.dart';
 import 'email_service.dart'; // Import the email service
 import 'sms_service.dart'; // Import the SMS service
 
 class AppointmentScreen extends StatelessWidget {
-  const AppointmentScreen({Key? key}) : super(key: key);
+  const AppointmentScreen({super.key});
 
   // Convertir TimeOfDay en DateTime
   DateTime convertTimeOfDayToDateTime(TimeOfDay timeOfDay, DateTime date) {
@@ -32,9 +33,9 @@ class AppointmentScreen extends StatelessWidget {
         'appointmentDateTime': appointmentDate.toUtc(),
         // Date et heure du rendez-vous
       });
-      print('Appointment reminder scheduled successfully');
+      debugPrint('Appointment reminder scheduled successfully');
     } catch (e) {
-      print('Error scheduling appointment reminder: $e');
+      debugPrint('Error scheduling appointment reminder: $e');
     }
   }
 
@@ -63,7 +64,7 @@ class AppointmentScreen extends StatelessWidget {
       return false;
     } catch (e) {
       // Gérer les erreurs éventuelles
-      print('Error checking user coach status: $e');
+      debugPrint('Error checking user coach status: $e');
       return false; // Retourner false en cas d'erreur
     }
   }
@@ -110,12 +111,12 @@ class AppointmentScreen extends StatelessWidget {
         }
       } catch (e) {
         // Gérer les erreurs éventuelles
-        print('Error getting current coach client: $e');
+        debugPrint('Error getting current coach client: $e');
         throw Exception('Error getting current coach client: $e');
       }
     }
 
-    void _showClientDossierModal(BuildContext context) async {
+    void showClientDossierModal(BuildContext context) async {
       try {
         // Vérifier si l'utilisateur est authentifié et s'il a les autorisations nécessaires
         if (await isAuthenticatedAsCoach()) {
@@ -123,6 +124,7 @@ class AppointmentScreen extends StatelessWidget {
           Client client = await getCurrentCoachClient();
 
           // Afficher le dossier client du coach actuel
+          if (!context.mounted) return;
           showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -131,6 +133,7 @@ class AppointmentScreen extends StatelessWidget {
           );
         } else {
           // Si l'utilisateur n'est pas authentifié ou n'a pas les autorisations nécessaires, afficher un message d'erreur ou rediriger vers la page de connexion
+          if (!context.mounted) return;
           showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -150,32 +153,30 @@ class AppointmentScreen extends StatelessWidget {
           );
         }
       } catch (e) {
-        print('Error showing client dossier modal: $e');
+        debugPrint('Error showing client dossier modal: $e');
         // Handle error
       }
     }
 
     // Configuration des services
     // Configuration des services
-    final emailService = EmailService(
-        '9d13cbc8255b4e0ff77b35374cf6f56c-55df32f1-9d99-47e0-9e76-4aa9b49bfc3a',
-        'https://2v551m.api.infobip.com'); // Replace with your Infobip API key and base URL
+    // Les clés sont dans lib/utils/secrets.dart (fichier exclu de git).
+    final emailService =
+        EmailService(Secrets.infobipApiKey, Secrets.infobipBaseUrl);
     final smsService = SMSService(TwilioFlutter(
-      accountSid: 'AC12580efaae9541b160fc0c9d00e14516',
-      // Replace with your Twilio Account SID
-      authToken: '2b37e9c62f08e415036c139e58ea0f5e',
-      // Replace with your Twilio Auth Token
-      twilioNumber: '+13365027839', // Replace with your Twilio phone number
+      accountSid: Secrets.twilioAccountSid,
+      authToken: Secrets.twilioAuthToken,
+      twilioNumber: Secrets.twilioPhoneNumber,
     ));
 
     // Function to send confirmation email
-    Future<void> _sendConfirmationEmail(
+    Future<void> sendConfirmationEmail(
         String email, String date, String time) async {
       await emailService.sendConfirmationEmail(email, date, time);
     }
 
     // Function to send confirmation SMS
-    Future<void> _sendConfirmationSMS(
+    Future<void> sendConfirmationSMS(
         String phone, String date, String time) async {
       await smsService.sendConfirmationSMS(phone, date, time);
     }
@@ -194,7 +195,7 @@ class AppointmentScreen extends StatelessWidget {
         // If any appointments found, there is a conflict
         return appointmentsSnapshot.docs.isNotEmpty;
       } catch (e) {
-        print('Error checking appointment conflict: $e');
+        debugPrint('Error checking appointment conflict: $e');
         return true; // Treat error as a conflict to prevent accidental overlapping appointments
       }
     }
@@ -215,6 +216,7 @@ class AppointmentScreen extends StatelessWidget {
 
         if (!isConflict) {
           // Display error message if slot is not available
+          if (!context.mounted) return;
           showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -238,6 +240,7 @@ class AppointmentScreen extends StatelessWidget {
         // La durée de rendez-vous est fixe à 15 minutes
         Duration appointmentDuration = controller.getAppointmentDuration();
         if (appointmentDuration != Duration(minutes: 15)) {
+          if (!context.mounted) return;
           showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -268,11 +271,11 @@ class AppointmentScreen extends StatelessWidget {
         });
 
         // Send confirmation email
-        _sendConfirmationEmail(
+        sendConfirmationEmail(
             selectedCoach.email, formattedDate, formattedTime);
 
         // Send confirmation SMS
-        _sendConfirmationSMS(selectedCoach.phone, formattedDate, formattedTime);
+        sendConfirmationSMS(selectedCoach.phone, formattedDate, formattedTime);
 
         // Convertir TimeOfDay en DateTime
         DateTime appointmentDateTime =
@@ -283,6 +286,7 @@ class AppointmentScreen extends StatelessWidget {
             selectedCoach.phone, appointmentDateTime, appointmentDate);
 
         // Show confirmation dialog
+        if (!context.mounted) return;
         showDialog(
           context: context,
           builder: (BuildContext context) {
@@ -301,7 +305,7 @@ class AppointmentScreen extends StatelessWidget {
                 IconButton(
                   icon: const Icon(Icons.folder),
                   onPressed: () {
-                    _showClientDossierModal(context);
+                    showClientDossierModal(context);
                   },
                 ),
               ],
@@ -309,7 +313,7 @@ class AppointmentScreen extends StatelessWidget {
           },
         );
       } catch (e) {
-        print('Error booking appointment: $e');
+        debugPrint('Error booking appointment: $e');
         // Handle error
       }
     }
@@ -396,7 +400,7 @@ class AppointmentScreen extends StatelessWidget {
                     child: IconButton(
                       icon: Icon(Icons.folder),
                       onPressed: () {
-                        _showClientDossierModal(context);
+                        showClientDossierModal(context);
                       },
                     ),
                   );
@@ -412,6 +416,8 @@ class AppointmentScreen extends StatelessWidget {
 
 // Placeholder for client dossier screen
 class ClientDossierScreen extends StatelessWidget {
+  const ClientDossierScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     // Add authentication/authorization logic here if needed
@@ -430,6 +436,8 @@ class ClientDossierScreen extends StatelessWidget {
 
 // Classe pour afficher la fenêtre modale des détails du dossier client
 class ClientDossierDialog extends StatelessWidget {
+  const ClientDossierDialog({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Dialog(
@@ -465,7 +473,7 @@ class CoachDossierScreen extends StatelessWidget {
   final TextEditingController entryController =
       TextEditingController(); // Déclaration de entryController
 
-  CoachDossierScreen({required this.client});
+  CoachDossierScreen({super.key, required this.client});
 
   // Méthode pour gérer l'ajout d'une nouvelle entrée au dossier client
   void _ajouterNouvelleEntree(BuildContext context) {
@@ -618,9 +626,9 @@ class Client {
         throw Exception('No user authenticated');
       }
 
-      print('Client added successfully!');
+      debugPrint('Client added successfully!');
     } catch (e) {
-      print('Error adding client: $e');
+      debugPrint('Error adding client: $e');
     }
   }
 
@@ -640,9 +648,9 @@ class Client {
         throw Exception('No user authenticated');
       }
 
-      print('Client updated successfully!');
+      debugPrint('Client updated successfully!');
     } catch (e) {
-      print('Error updating client: $e');
+      debugPrint('Error updating client: $e');
     }
   }
 }

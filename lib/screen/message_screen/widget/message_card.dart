@@ -17,8 +17,7 @@ class MessageCard extends StatelessWidget {
   final RegistrationData? userData;
   final Function(Conversation? user) onLongPress;
 
-  const MessageCard({Key? key, required this.conversation, this.userData, required this.onLongPress})
-      : super(key: key);
+  const MessageCard({super.key, required this.conversation, this.userData, required this.onLongPress});
 
   @override
   Widget build(BuildContext context) {

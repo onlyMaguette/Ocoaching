@@ -11,14 +11,13 @@ class SwitchCard extends StatelessWidget {
   final VoidCallback onNotificationTap;
 
   const SwitchCard(
-      {Key? key,
+      {super.key,
       required this.title,
       required this.title2,
       required this.alignment,
       required this.enable,
       required this.onTap,
-      required this.onNotificationTap})
-      : super(key: key);
+      required this.onNotificationTap});
 
   @override
   Widget build(BuildContext context) {

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -29,12 +30,12 @@ class EmailService {
     try {
       final response = await http.post(url, headers: headers, body: body);
       if (response.statusCode == 200 || response.statusCode == 201) {
-        print('Email confirmation sent to $to for $date at $time');
+        debugPrint('Email confirmation sent to $to for $date at $time');
       } else {
-        print('Failed to send email: ${response.body}');
+        debugPrint('Failed to send email: ${response.body}');
       }
     } catch (e) {
-      print('Error sending confirmation email: $e');
+      debugPrint('Error sending confirmation email: $e');
     }
   }
 }

@@ -5,7 +5,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class DashboardTopBarTitle extends StatelessWidget {
   final String title;
 
-  const DashboardTopBarTitle({Key? key, required this.title}) : super(key: key);
+  const DashboardTopBarTitle({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {

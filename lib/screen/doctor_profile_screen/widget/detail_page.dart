@@ -12,7 +12,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 class DetailPage extends StatelessWidget {
   final DoctorProfileScreenController controller;
 
-  const DetailPage({Key? key, required this.controller}) : super(key: key);
+  const DetailPage({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +58,7 @@ class DetailPage extends StatelessWidget {
 class AboutDr extends StatelessWidget {
   final Doctor? doctorData;
 
-  const AboutDr({Key? key, this.doctorData}) : super(key: key);
+  const AboutDr({super.key, this.doctorData});
 
   @override
   Widget build(BuildContext context) {
@@ -100,13 +100,13 @@ class Expertise extends StatelessWidget {
   final String noData;
 
   const Expertise({
-    Key? key,
+    super.key,
     required this.title,
     required this.showMore,
     required this.onTap,
     this.services,
     required this.noData,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

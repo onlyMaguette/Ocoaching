@@ -13,13 +13,12 @@ class DateBuilder extends StatelessWidget {
   final double elevation;
 
   const DateBuilder(
-      {Key? key,
+      {super.key,
       required this.controller,
       required this.day,
       this.containerColor = ColorRes.softPeach,
       this.elevation = 0,
-      required this.onTap})
-      : super(key: key);
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +29,7 @@ class DateBuilder extends StatelessWidget {
       child: Card(
         margin: const EdgeInsets.symmetric(horizontal: 1, vertical: 3),
         elevation: elevation,
-        shadowColor: ColorRes.black.withOpacity(0.50),
+        shadowColor: ColorRes.black.withValues(alpha: 0.50),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         child: Container(
           decoration: BoxDecoration(

@@ -10,7 +10,7 @@ import 'package:patient_flutter/utils/my_text_style.dart';
 import 'package:patient_flutter/utils/update_res.dart';
 
 class WithdrawRequestScreen extends StatelessWidget {
-  const WithdrawRequestScreen({Key? key}) : super(key: key);
+  const WithdrawRequestScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +59,7 @@ class WithdrawRequestScreen extends StatelessWidget {
                           color: ColorRes.charcoalGrey,
                         ),
                         errorColor: controller.isBankName
-                            ? ColorRes.bittersweet.withOpacity(0.2)
+                            ? ColorRes.bittersweet.withValues(alpha: 0.2)
                             : ColorRes.whiteSmoke,
                       ),
                       PatientTextField(
@@ -70,7 +70,7 @@ class WithdrawRequestScreen extends StatelessWidget {
                         titleTextStyle: MyTextStyle.montserratSemiBold(
                             size: 15, color: ColorRes.charcoalGrey),
                         errorColor: controller.isAccountNumber
-                            ? ColorRes.bittersweet.withOpacity(0.2)
+                            ? ColorRes.bittersweet.withValues(alpha: 0.2)
                             : ColorRes.whiteSmoke,
                         textInputType: TextInputType.number,
                       ),
@@ -82,7 +82,7 @@ class WithdrawRequestScreen extends StatelessWidget {
                         titleTextStyle: MyTextStyle.montserratSemiBold(
                             size: 15, color: ColorRes.charcoalGrey),
                         errorColor: controller.isReAccountNumber
-                            ? ColorRes.bittersweet.withOpacity(0.2)
+                            ? ColorRes.bittersweet.withValues(alpha: 0.2)
                             : ColorRes.whiteSmoke,
                         textInputType: TextInputType.number,
                       ),
@@ -94,7 +94,7 @@ class WithdrawRequestScreen extends StatelessWidget {
                         titleTextStyle: MyTextStyle.montserratSemiBold(
                             size: 15, color: ColorRes.charcoalGrey),
                         errorColor: controller.isHolderName
-                            ? ColorRes.bittersweet.withOpacity(0.2)
+                            ? ColorRes.bittersweet.withValues(alpha: 0.2)
                             : ColorRes.whiteSmoke,
                       ),
                       PatientTextField(
@@ -105,7 +105,7 @@ class WithdrawRequestScreen extends StatelessWidget {
                         titleTextStyle: MyTextStyle.montserratSemiBold(
                             size: 15, color: ColorRes.charcoalGrey),
                         errorColor: controller.isSwiftCode
-                            ? ColorRes.bittersweet.withOpacity(0.2)
+                            ? ColorRes.bittersweet.withValues(alpha: 0.2)
                             : ColorRes.whiteSmoke,
                       ),
                     ],

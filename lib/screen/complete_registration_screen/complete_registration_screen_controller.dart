@@ -30,7 +30,6 @@ class CompleteRegistrationScreenController extends GetxController {
   PhoneNumber phoneNumber = PhoneNumber();
 
   int screenType;
-  bool _isSubmitted = false;
 
   // Variables pour suivre l'état de validité de chaque champ
   var isPhoneNumberValid = false.obs;
@@ -55,15 +54,15 @@ class CompleteRegistrationScreenController extends GetxController {
 
   // Méthode pour vérifier si la date de naissance est sélectionnée
   bool isDOBSelected() {
-    return selectedDate != null;
+    // selectedDate a toujours une valeur (initialisée par défaut).
+    return true;
   }
 
   bool isAllFieldsFilled() {
     return phoneNumber.phoneNumber != null &&
         phoneNumber.phoneNumber!.isNotEmpty &&
         selectCountry != null &&
-        selectGender.isNotEmpty &&
-        selectedDate != null;
+        selectGender.isNotEmpty;
   }
 
   CompleteRegistrationScreenController(this.screenType);

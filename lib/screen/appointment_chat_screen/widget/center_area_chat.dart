@@ -17,12 +17,11 @@ class CenterAreaChat extends StatelessWidget {
   final Function(AppointmentChat data) onJoinMeeting;
 
   const CenterAreaChat(
-      {Key? key,
+      {super.key,
       required this.scrollController,
       required this.chatData,
       this.user,
-      required this.onJoinMeeting})
-      : super(key: key);
+      required this.onJoinMeeting});
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +53,7 @@ class CenterAreaChat extends StatelessWidget {
     );
   }
 
-  _yourMsg(AppointmentChat data) {
+  Column _yourMsg(AppointmentChat data) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -88,7 +87,7 @@ class CenterAreaChat extends StatelessWidget {
     );
   }
 
-  _otherMsg(
+  Column _otherMsg(
     AppointmentChat data,
   ) {
     return Column(

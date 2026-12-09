@@ -11,7 +11,7 @@ import 'package:patient_flutter/utils/const_res.dart';
 class AttachmentCard extends StatelessWidget {
   final List<Documents>? doc;
 
-  const AttachmentCard({Key? key, this.doc}) : super(key: key);
+  const AttachmentCard({super.key, this.doc});
 
   @override
   Widget build(BuildContext context) {

@@ -214,7 +214,7 @@ class SelectDateTimeScreenController extends GetxController {
     }
   }
 
-  onImageDelete(File? imageFileList) {
+  void onImageDelete(File? imageFileList) {
     this.imageFileList?.remove(imageFileList);
     update([kAttachDocument]);
   }

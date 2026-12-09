@@ -48,7 +48,7 @@ class SplashScreenController extends GetxController {
   Future<void> navigateRoot() async {
     try {
       final globalSettings = await ApiService.instance.fetchGlobalSettings();
-      print(globalSettings.status);
+      debugPrint(globalSettings.status.toString());
       if (globalSettings.status == true) {
         dollar = globalSettings.data?.currency ?? '\$';
         if (PrefService.userId == -1) {
@@ -77,7 +77,7 @@ class SplashScreenController extends GetxController {
             iconData: Icons.error, message: S.current.somethingWentWrong);
       }
     } catch (error) {
-      print('Error: $error');
+      debugPrint('Error: $error');
       // Handle the error here, e.g., show an error message to the user
     } finally {
       // Stop the loading spinner when navigation is finished (whether successful or not)

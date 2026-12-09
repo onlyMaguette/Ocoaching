@@ -2,8 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_paypal/flutter_paypal.dart';
-import 'package:flutter_paystack/flutter_paystack.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutterwave_standard/flutterwave.dart';
 import 'package:get/get.dart';
@@ -15,6 +13,7 @@ import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:uuid/uuid.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 String email = 'test@gmail.com';
 String address = 'Test Location';
@@ -106,13 +105,16 @@ class RazorPayPayment {
   }
 }
 
-calculateAmount(String amount) {
+String calculateAmount(String amount) {
   final calculateAmount = (int.parse(amount)) * 100;
   return calculateAmount.toString();
 }
 
 class PaystackPayment {
-  var plugin = PaystackPlugin();
+  /// URL Paystack vers laquelle la page de paiement est redirigée une fois
+  /// la transaction terminée. Elle est interceptée par la WebView pour fermer
+  /// la page de paiement et vérifier la transaction.
+  static const String _callbackUrl = 'https://standard.paystack.co/close';
 
   void makePayment(
       {required String amount,
@@ -121,51 +123,51 @@ class PaystackPayment {
       required String currency,
       required String authKey,
       required Function(String response) onSuccess}) async {
-    await plugin.initialize(publicKey: publicKey);
-    _getAccessCodeFrmInitialization(authKey: authKey, amount: amount).then(
-      (value) async {
-        Charge charge = Charge()
-          ..amount = int.parse(calculateAmount(amount))
-          ..accessCode = value?.data?.accessCode
-          ..email = email
-          ..currency = currency;
+    final PaystackResponse? init = await _getAccessCodeFrmInitialization(
+        authKey: authKey, amount: amount, currency: currency);
+    final String? authorizationUrl = init?.data?.authorizationUrl;
+    final String? reference = init?.data?.reference;
+    if (init?.status != true ||
+        authorizationUrl == null ||
+        authorizationUrl.isEmpty ||
+        reference == null) {
+      onSuccess(jsonEncode({'status': false, 'message': init?.message}));
+      return;
+    }
 
-        await plugin
-            .checkout(
-          Get.context!,
-          method: CheckoutMethod.selectable,
+    await Get.to(() => _PaystackCheckoutPage(
+          authorizationUrl: authorizationUrl,
+          callbackUrl: _callbackUrl,
+        ));
 
-          // Defaults to CheckoutMethod.selectable
-          charge: charge,
-          fullscreen: true,
-          hideEmail: true,
-          logo: Text(S.current.doctorIo),
-        )
-            .then(
-          (value) async {
-            await http.get(
-              Uri.parse(
-                  'https://api.paystack.co/transaction/verify/${value.reference}'),
-              headers: {'Authorization': 'Bearer $authKey'},
-            ).then(
-              (value) {
-                onSuccess(value.body);
-              },
-            );
-          },
-        );
-      },
+    final http.Response verify = await http.get(
+      Uri.parse('https://api.paystack.co/transaction/verify/$reference'),
+      headers: {'Authorization': 'Bearer $authKey'},
     );
+    final dynamic body = jsonDecode(verify.body);
+    if (body is Map &&
+        body['status'] == true &&
+        body['data'] is Map &&
+        body['data']['status'] == 'success') {
+      onSuccess(verify.body);
+    } else {
+      onSuccess(jsonEncode({'status': false}));
+    }
   }
 
   Future<PaystackResponse?> _getAccessCodeFrmInitialization(
-      {required String authKey, required String amount}) async {
+      {required String authKey,
+      required String amount,
+      required String currency}) async {
     http.Response response = await http.post(
       Uri.parse('https://api.paystack.co/transaction/initialize'),
       headers: {'Authorization': 'Bearer $authKey'},
       body: {
         "email": email,
-        "amount": amount,
+        // Paystack attend le montant dans la plus petite unité (kobo, pesewas…)
+        "amount": calculateAmount(amount),
+        if (currency.isNotEmpty) "currency": currency,
+        "callback_url": _callbackUrl,
       },
     );
     return PaystackResponse.fromJson(jsonDecode(response.body));
@@ -183,6 +185,7 @@ class PaypalPayment {
     required Function(dynamic error) onError,
     required Function(dynamic param) onCancel,
   }) {
+    /*
     Get.to(
       () => UsePaypal(
         sandboxMode: true,
@@ -231,6 +234,7 @@ class PaypalPayment {
         onCancel: onCancel,
       ),
     );
+    */
   }
 }
 
@@ -249,7 +253,6 @@ class FlutterwavePayment {
         phoneNumber: user?.identity ?? '');
 
     final Flutterwave flutterwave = Flutterwave(
-      context: Get.context!,
       publicKey: publishKey,
       currency: currency,
       redirectUrl: 'https://facebook.com',
@@ -259,18 +262,8 @@ class FlutterwavePayment {
       paymentOptions: "card, payattitude, barter, bank transfer, ussd",
       customization: Customization(title: "Wallet Payment"),
       isTestMode: true,
-      style: FlutterwaveStyle(
-        buttonColor: ColorRes.tuftsBlue,
-        buttonTextStyle:
-            MyTextStyle.montserratMedium(color: ColorRes.white, size: 15),
-        appBarColor: ColorRes.whiteSmoke,
-        appBarTitleTextStyle: MyTextStyle.montserratBold(
-          size: 17,
-          color: ColorRes.charcoalGrey,
-        ),
-      ),
     );
-    flutterwave.charge().then((value) {
+    flutterwave.charge(Get.context!).then((value) {
       if (value.success == true) {
         onSuccess(value);
       } else {
@@ -375,5 +368,81 @@ class Data {
     map['access_code'] = _accessCode;
     map['reference'] = _reference;
     return map;
+  }
+}
+
+/// Page de paiement Paystack (Standard Checkout) affichée dans une WebView.
+/// Elle remplace l'ancien plugin `flutter_paystack`, abandonné et incompatible
+/// avec les versions actuelles de Flutter / Android.
+class _PaystackCheckoutPage extends StatefulWidget {
+  const _PaystackCheckoutPage(
+      {required this.authorizationUrl, required this.callbackUrl});
+
+  final String authorizationUrl;
+  final String callbackUrl;
+
+  @override
+  State<_PaystackCheckoutPage> createState() => _PaystackCheckoutPageState();
+}
+
+class _PaystackCheckoutPageState extends State<_PaystackCheckoutPage> {
+  late final WebViewController _controller;
+  int _progress = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onProgress: (progress) {
+            if (mounted) setState(() => _progress = progress);
+          },
+          onNavigationRequest: (request) {
+            final String url = request.url;
+            if (url.startsWith(widget.callbackUrl) ||
+                url.contains('paystack.co/close')) {
+              Get.back();
+              return NavigationDecision.prevent;
+            }
+            return NavigationDecision.navigate;
+          },
+        ),
+      )
+      ..loadRequest(Uri.parse(widget.authorizationUrl));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: ColorRes.white,
+      appBar: AppBar(
+        backgroundColor: ColorRes.whiteSmoke,
+        elevation: 0,
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.close_rounded, color: ColorRes.charcoalGrey),
+          onPressed: () => Get.back(),
+        ),
+        title: Text(
+          'Paystack',
+          style: MyTextStyle.montserratBold(
+              size: 17, color: ColorRes.charcoalGrey),
+        ),
+        bottom: _progress < 100
+            ? PreferredSize(
+                preferredSize: const Size.fromHeight(2),
+                child: LinearProgressIndicator(
+                  value: _progress / 100,
+                  minHeight: 2,
+                  color: ColorRes.tuftsBlue,
+                  backgroundColor: ColorRes.whiteSmoke,
+                ),
+              )
+            : null,
+      ),
+      body: SafeArea(child: WebViewWidget(controller: _controller)),
+    );
   }
 }

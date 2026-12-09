@@ -8,7 +8,7 @@ import 'package:patient_flutter/screen/help_and_faq_screen/widget/center_area.da
 import 'package:patient_flutter/screen/help_and_faq_screen/widget/list_of_category.dart';
 
 class HelpAndFaqScreen extends StatelessWidget {
-  const HelpAndFaqScreen({Key? key}) : super(key: key);
+  const HelpAndFaqScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
