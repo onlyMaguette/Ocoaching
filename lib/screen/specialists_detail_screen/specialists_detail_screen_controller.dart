@@ -11,7 +11,7 @@ class SpecialistsDetailScreenController extends GetxController {
   List<String> sortByList = [
     S.current.feesLow,
     S.current.feesHigh,
-    S.current.rating
+    S.current.rating,
   ];
   List<String> genderList = [S.current.female, S.current.male, S.current.both];
   int? selectedSortBy;
@@ -51,39 +51,34 @@ class SpecialistsDetailScreenController extends GetxController {
     isLoading = true;
     ApiService.instance
         .searchDoctor(
-            categoryId: categories?.id,
-            gender: selectedGender == 2 ? null : selectedGender,
-            sortType: selectedSortBy == null ? null : (selectedSortBy! + 1),
-            start: doctorData.length)
+          categoryId: categories?.id,
+          gender: selectedGender == 2 ? null : selectedGender,
+          sortType: selectedSortBy == null ? null : (selectedSortBy! + 1),
+          start: doctorData.length,
+        )
         .then((value) {
-      doctorData.addAll(value.data!);
-      isLoading = false;
-      update();
-    });
+          doctorData.addAll(value.data!);
+          isLoading = false;
+          update();
+        });
   }
 
   void onFilterTap({required SpecialistsDetailScreenController controller}) {
-    Get.bottomSheet(
-      CategoryFilterList(controller: controller),
-    ).then(
-      (value) {
-        doctorData = [];
-        searchApiCall();
-      },
-    );
+    Get.bottomSheet(CategoryFilterList(controller: controller)).then((value) {
+      doctorData = [];
+      searchApiCall();
+    });
   }
 
   void fetchScrollData() {
-    scrollController.addListener(
-      () {
-        if (scrollController.offset ==
-            scrollController.position.maxScrollExtent) {
-          if (!isLoading) {
-            searchApiCall();
-          }
+    scrollController.addListener(() {
+      if (scrollController.offset ==
+          scrollController.position.maxScrollExtent) {
+        if (!isLoading) {
+          searchApiCall();
         }
-      },
-    );
+      }
+    });
   }
 
   void onClearAllTap() {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/common/top_bar_area.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/notification/notification.dart';
@@ -25,11 +26,9 @@ class NotificationScreen extends StatelessWidget {
               if (controller.notifications?.isEmpty ?? true) {
                 // Afficher un message si la liste des notifications est vide
                 return Expanded(
-                  child: Center(
-                    child: Text(
-                      S.current.noNotification,
-                      style: TextStyle(fontSize: 16, color: Colors.black54),
-                    ),
+                  child: CustomUi.noData(
+                    title: S.current.noNotification,
+                    icon: Icons.notifications_none_rounded,
                   ),
                 );
               } else {
@@ -48,8 +47,9 @@ class NotificationScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 10),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -73,13 +73,12 @@ class NotificationScreen extends StatelessWidget {
                                     onPressed: () {
                                       if (notification != null) {
                                         // Appeler la méthode du contrôleur pour confirmer le rendez-vous
-                                        controller
-                                            .confirmAppointment(notification);
+                                        controller.confirmAppointment(
+                                          notification,
+                                        );
                                       }
                                     },
-                                    child: Text(
-                                      S.current.confirm,
-                                    ),
+                                    child: Text(S.current.confirm),
                                   ),
                                 ],
                               ),

@@ -20,9 +20,7 @@ class CategoryFilterList extends StatelessWidget {
           padding: const EdgeInsets.only(top: 20, bottom: 10),
           decoration: const BoxDecoration(
             color: ColorRes.white,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(25),
-            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,16 +33,16 @@ class CategoryFilterList extends StatelessWidget {
                       child: Text(
                         S.current.applySearchFilters,
                         style: MyTextStyle.montserratExtraBold(
-                            size: 20, color: ColorRes.charcoalGrey),
+                          size: 20,
+                          color: ColorRes.charcoalGrey,
+                        ),
                       ),
                     ),
-                    const CloseButtonCustom()
+                    const CloseButtonCustom(),
                   ],
                 ),
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 15.0),
                 child: Column(
@@ -53,11 +51,11 @@ class CategoryFilterList extends StatelessWidget {
                     Text(
                       S.current.gender,
                       style: MyTextStyle.montserratRegular(
-                          size: 15, color: ColorRes.battleshipGrey),
+                        size: 15,
+                        color: ColorRes.battleshipGrey,
+                      ),
                     ),
-                    const SizedBox(
-                      height: 10,
-                    ),
+                    const SizedBox(height: 10),
                     GetBuilder(
                       init: controller,
                       builder: (controller) {
@@ -77,11 +75,14 @@ class CategoryFilterList extends StatelessWidget {
                                       ? ColorRes.havelockBlue
                                       : ColorRes.softPeach,
                                   shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(30)),
+                                    borderRadius: BorderRadius.circular(30),
+                                  ),
                                   child: Container(
                                     padding: const EdgeInsets.all(5),
                                     margin: const EdgeInsets.symmetric(
-                                        horizontal: 20, vertical: 8),
+                                      horizontal: 20,
+                                      vertical: 8,
+                                    ),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(30),
                                     ),
@@ -89,13 +90,12 @@ class CategoryFilterList extends StatelessWidget {
                                       controller.genderList[index]
                                           .toUpperCase(),
                                       style: MyTextStyle.montserratSemiBold(
-                                              size: 12,
-                                              color:
-                                                  controller.selectedGender ==
-                                                          index
-                                                      ? ColorRes.white
-                                                      : ColorRes.charcoalGrey)
-                                          .copyWith(letterSpacing: 0.5),
+                                        size: 12,
+                                        color:
+                                            controller.selectedGender == index
+                                            ? ColorRes.white
+                                            : ColorRes.charcoalGrey,
+                                      ).copyWith(letterSpacing: 0.5),
                                     ),
                                   ),
                                 ),
@@ -104,19 +104,19 @@ class CategoryFilterList extends StatelessWidget {
                           ),
                         );
                       },
-                    )
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.all(15.0),
                 child: Text(
                   S.current.sortBy,
                   style: MyTextStyle.montserratRegular(
-                      size: 15, color: ColorRes.battleshipGrey),
+                    size: 15,
+                    color: ColorRes.battleshipGrey,
+                  ),
                 ),
               ),
               ListView.builder(
@@ -127,7 +127,9 @@ class CategoryFilterList extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return Container(
                     padding: const EdgeInsets.symmetric(
-                        vertical: 10, horizontal: 15),
+                      vertical: 10,
+                      horizontal: 15,
+                    ),
                     margin: const EdgeInsets.symmetric(vertical: 1),
                     color: ColorRes.whiteSmoke,
                     child: Row(
@@ -166,7 +168,7 @@ class CategoryFilterList extends StatelessWidget {
                               },
                             );
                           },
-                        )
+                        ),
                       ],
                     ),
                   );
@@ -174,7 +176,7 @@ class CategoryFilterList extends StatelessWidget {
               ),
             ],
           ),
-        )
+        ),
       ],
     );
   }

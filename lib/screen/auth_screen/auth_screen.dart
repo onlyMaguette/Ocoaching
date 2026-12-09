@@ -7,7 +7,6 @@ import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/login_screen/login_screen.dart';
 import 'package:patient_flutter/screen/registration_screen/registration_screen.dart';
 import 'package:patient_flutter/utils/app_theme.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
@@ -25,7 +24,7 @@ class AuthScreen extends StatelessWidget {
         backgroundColor: ColorRes.white,
         body: Column(
           children: [
-            AuthHeroImage(image: AssetRes.doctor4, height: Get.height / 2.05),
+            AuthHeroImage(height: Get.height / 2.05),
             Expanded(
               child: SafeArea(
                 top: false,

@@ -26,28 +26,28 @@ class SavedDoctorScreen extends StatelessWidget {
                 return controller.isLoading
                     ? const AppointmentShimmer()
                     : controller.favDoctor == null ||
-                            controller.favDoctor!.isEmpty
-                        ? CustomUi.noData()
-                        : ListView.builder(
-                            padding: EdgeInsets.zero,
-                            itemCount: controller.favDoctor?.length ?? 0,
-                            itemBuilder: (context, index) {
-                              Doctor? doc = controller.favDoctor?[index];
-                              return DoctorCard(
-                                index: index,
-                                onTap: () => controller.onNavigateDoctor(doc),
-                                doctors: doc,
-                                isBookMarkVisible: true,
-                                isBookMark: controller.isSaved,
-                                onBookMarkTap: (doctorId) {
-                                  controller.onBookMarkTap(doctorId);
-                                },
-                              );
+                          controller.favDoctor!.isEmpty
+                    ? CustomUi.noData(icon: Icons.bookmark_border_rounded)
+                    : ListView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: controller.favDoctor?.length ?? 0,
+                        itemBuilder: (context, index) {
+                          Doctor? doc = controller.favDoctor?[index];
+                          return DoctorCard(
+                            index: index,
+                            onTap: () => controller.onNavigateDoctor(doc),
+                            doctors: doc,
+                            isBookMarkVisible: true,
+                            isBookMark: controller.isSaved,
+                            onBookMarkTap: (doctorId) {
+                              controller.onBookMarkTap(doctorId);
                             },
                           );
+                        },
+                      );
               },
             ),
-          )
+          ),
         ],
       ),
     );

@@ -34,7 +34,7 @@ class MessageScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
-                          Icons.forum_outlined,
+                          Icons.chat_bubble_outline_rounded,
                           size: 34,
                           color: ColorRes.tuftsBlue100,
                         ),

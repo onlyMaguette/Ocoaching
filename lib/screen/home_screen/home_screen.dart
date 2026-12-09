@@ -124,7 +124,7 @@ class HomeScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 6),
                                 SizedBox(
-                                  height: Get.width / 1.55,
+                                  height: 196,
                                   width: double.infinity,
                                   child: ListView.builder(
                                     scrollDirection: Axis.horizontal,

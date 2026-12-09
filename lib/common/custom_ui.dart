@@ -3,7 +3,6 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:patient_flutter/generated/l10n.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 import 'package:patient_flutter/utils/update_res.dart';
@@ -96,17 +95,30 @@ class CustomUi {
   }
 
   static Widget userPlaceHolder({int gender = 0, double height = 100}) {
+    return _avatarPlaceholder(height: height, radius: height * 0.3);
+  }
+
+  /// Avatar par défaut vectoriel (aucune photo ni silhouette décorative).
+  static Widget _avatarPlaceholder({
+    required double height,
+    required double radius,
+  }) {
     return Container(
       height: height,
       width: height,
-      padding: EdgeInsets.all(height * 0.18),
+      alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: ColorRes.iceberg,
-        borderRadius: BorderRadius.circular(height * 0.3),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [ColorRes.iceberg, Color(0xffD9E0FB)],
+        ),
+        borderRadius: BorderRadius.circular(radius),
       ),
-      child: Image.asset(
-        gender == 0 ? AssetRes.female : AssetRes.male,
-        color: ColorRes.tuftsBlue100.withValues(alpha: 0.55),
+      child: Icon(
+        Icons.person_rounded,
+        size: height * 0.52,
+        color: ColorRes.tuftsBlue100.withValues(alpha: 0.45),
       ),
     );
   }
@@ -134,20 +146,7 @@ class CustomUi {
     double height = 100,
     double radius = 10,
   }) {
-    return Container(
-      height: height,
-      width: height,
-      padding: EdgeInsets.only(top: height * 0.12),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: ColorRes.iceberg,
-        borderRadius: BorderRadius.circular(radius),
-      ),
-      child: Image.asset(
-        gender == 0 ? AssetRes.dFemale : AssetRes.dMale,
-        color: ColorRes.tuftsBlue100.withValues(alpha: 0.45),
-      ),
-    );
+    return _avatarPlaceholder(height: height, radius: radius);
   }
 
   static String convert24HoursInto12Hours(String? value) {
@@ -169,7 +168,11 @@ class CustomUi {
     return outputDate;
   }
 
-  static Widget noData({String? title, bool compact = false}) {
+  static Widget noData({
+    String? title,
+    bool compact = false,
+    IconData icon = Icons.inbox_outlined,
+  }) {
     if (compact) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
@@ -189,17 +192,18 @@ class CustomUi {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              height: 72,
-              width: 72,
-              decoration: const BoxDecoration(
+              height: 84,
+              width: 84,
+              decoration: BoxDecoration(
                 color: ColorRes.iceberg,
                 shape: BoxShape.circle,
+                border: Border.all(
+                  color: ColorRes.iceberg.withValues(alpha: 0.5),
+                  width: 10,
+                  strokeAlign: BorderSide.strokeAlignOutside,
+                ),
               ),
-              child: const Icon(
-                Icons.inbox_outlined,
-                size: 32,
-                color: ColorRes.tuftsBlue100,
-              ),
+              child: Icon(icon, size: 32, color: ColorRes.tuftsBlue100),
             ),
             const SizedBox(height: 14),
             Text(

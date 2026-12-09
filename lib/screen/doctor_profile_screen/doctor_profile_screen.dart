@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:patient_flutter/common/brand_mark.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/common/pressable.dart';
 import 'package:patient_flutter/generated/l10n.dart';
@@ -13,7 +14,6 @@ import 'package:patient_flutter/screen/doctor_profile_screen/widget/experience_p
 import 'package:patient_flutter/screen/doctor_profile_screen/widget/list_of_category.dart';
 import 'package:patient_flutter/screen/doctor_profile_screen/widget/review_page.dart';
 import 'package:patient_flutter/screen/select_date_time_screen/select_date_time_screen.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/extention.dart';
@@ -218,22 +218,60 @@ class DoctorProfileScreen extends StatelessWidget {
                     ],
                   ),
                   stretchModes: const [StretchMode.zoomBackground],
-                  background: controller.doctorData?.image != null
-                      ? CachedNetworkImage(
-                          imageUrl:
-                              '${ConstRes.itemBaseURL}${controller.doctorData?.image}',
-                          fit: BoxFit.cover,
-                          errorWidget: (context, error, stackTrace) {
-                            return CustomUi.doctorPlaceHolder(
-                              gender: controller.doctorData?.gender,
-                              radius: 0,
-                            );
-                          },
-                        )
-                      : CustomUi.doctorPlaceHolder(
-                          gender: controller.doctorData?.gender,
-                          radius: 0,
+                  background: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: MyTextStyle.linearTopGradient,
                         ),
+                      ),
+                      const BrandRingsBackground(),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 56, top: 24),
+                        child: Center(
+                          child: Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: ColorRes.white.withValues(alpha: 0.18),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: ColorRes.black.withValues(alpha: 0.25),
+                                  blurRadius: 30,
+                                  offset: const Offset(0, 12),
+                                ),
+                              ],
+                            ),
+                            child: ClipOval(
+                              child: controller.doctorData?.image != null
+                                  ? CachedNetworkImage(
+                                      imageUrl:
+                                          '${ConstRes.itemBaseURL}${controller.doctorData?.image}',
+                                      width: 116,
+                                      height: 116,
+                                      fit: BoxFit.cover,
+                                      errorWidget:
+                                          (context, error, stackTrace) {
+                                            return CustomUi.doctorPlaceHolder(
+                                              gender:
+                                                  controller.doctorData?.gender,
+                                              height: 116,
+                                              radius: 58,
+                                            );
+                                          },
+                                    )
+                                  : CustomUi.doctorPlaceHolder(
+                                      gender: controller.doctorData?.gender,
+                                      height: 116,
+                                      radius: 58,
+                                    ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
@@ -312,9 +350,9 @@ class DoctorProfileScreen extends StatelessWidget {
                 ),
                 _SquareAction(
                   onTap: controller.onChatBtnTap,
-                  child: Image.asset(
-                    AssetRes.icChat,
-                    width: 22,
+                  child: const Icon(
+                    Icons.chat_bubble_outline_rounded,
+                    size: 22,
                     color: ColorRes.crystalBlue,
                   ),
                 ),

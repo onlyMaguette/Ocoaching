@@ -9,7 +9,6 @@ import 'package:patient_flutter/model/appointment/fetch_appointment.dart';
 import 'package:patient_flutter/model/custom/order_summary.dart';
 import 'package:patient_flutter/model/global/taxes.dart';
 import 'package:patient_flutter/screen/confirm_booking_screen/widget/booking_top_card.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/extention.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
@@ -180,11 +179,10 @@ class AppointmentBillCard extends StatelessWidget {
                     maintainState: false,
                     onExpansionChanged: onExpandTap,
                     title: Center(
-                      child: Image.asset(
-                        AssetRes.icMore,
-                        width: 20,
-                        height: 20,
-                        alignment: Alignment.center,
+                      child: const Icon(
+                        Icons.more_horiz_rounded,
+                        size: 22,
+                        color: ColorRes.davyGrey,
                       ),
                     ),
                     tilePadding: EdgeInsets.zero,

@@ -7,7 +7,6 @@ import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/login_screen/login_screen_controller.dart';
 import 'package:patient_flutter/screen/registration_screen/registration_screen.dart';
 import 'package:patient_flutter/utils/app_theme.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
@@ -30,9 +29,9 @@ class LoginScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AuthHeroImage(
-                image: AssetRes.doctor5,
-                height: Get.height / 2.9,
+                height: Get.height / 3.1,
                 showBack: true,
+                compact: true,
               ),
               const SizedBox(height: 26),
               Padding(

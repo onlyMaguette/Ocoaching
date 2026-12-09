@@ -8,7 +8,6 @@ import 'package:patient_flutter/common/text_button_custom.dart';
 import 'package:patient_flutter/common/top_bar_area.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/edit_profile_screen/edit_profile_screen_controller.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
@@ -89,8 +88,10 @@ class EditProfileScreen extends StatelessWidget {
                                     ),
                                     child: Container(
                                       padding: const EdgeInsets.all(7),
-                                      child: Image.asset(
-                                        AssetRes.messageEditBox,
+                                      child: const Icon(
+                                        Icons.photo_camera_outlined,
+                                        color: ColorRes.white,
+                                        size: 20,
                                       ),
                                     ),
                                   ),

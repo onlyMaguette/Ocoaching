@@ -6,7 +6,6 @@ import 'package:patient_flutter/common/text_button_custom.dart';
 import 'package:patient_flutter/common/top_bar_area.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/screen/complete_registration_screen/complete_registration_screen_controller.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 import 'package:patient_flutter/utils/update_res.dart';
@@ -255,7 +254,11 @@ class CenterArea extends StatelessWidget {
                           );
                         },
                       ),
-                      Image.asset(AssetRes.calender, width: 20),
+                      const Icon(
+                        Icons.calendar_month_rounded,
+                        size: 20,
+                        color: ColorRes.crystalBlue,
+                      ),
                     ],
                   ),
                 ),

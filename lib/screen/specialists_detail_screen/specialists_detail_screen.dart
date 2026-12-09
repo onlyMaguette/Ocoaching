@@ -4,7 +4,8 @@ import 'package:patient_flutter/screen/saved_doctor_screen/widget/doctor_card.da
 import 'package:patient_flutter/screen/specialists_detail_screen/specialists_detail_screen_controller.dart';
 import 'package:patient_flutter/screen/specialists_detail_screen/widget/specialists_filter_list.dart';
 import 'package:patient_flutter/screen/specialists_detail_screen/widget/specialists_top_bar.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
+import 'package:patient_flutter/common/custom_ui.dart';
+import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 
 class SpecialistsDetailScreen extends StatelessWidget {
@@ -33,14 +34,9 @@ class SpecialistsDetailScreen extends StatelessWidget {
               ),
               Expanded(
                 child: controller.doctorData.isEmpty
-                    ? Center(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(24),
-                          child: Image.asset(
-                            AssetRes.noDoctorFound,
-                            width: Get.width / 1.5,
-                          ),
-                        ),
+                    ? CustomUi.noData(
+                        title: S.current.noAvailableCoaches,
+                        icon: Icons.person_search_outlined,
                       )
                     : ListView.builder(
                         controller: controller.scrollController,

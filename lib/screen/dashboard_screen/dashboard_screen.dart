@@ -9,7 +9,6 @@ import 'package:patient_flutter/screen/home_screen/home_screen.dart';
 import 'package:patient_flutter/screen/message_screen/message_screen.dart';
 import 'package:patient_flutter/screen/profile_screen/profile_screen.dart';
 import 'package:patient_flutter/screen/specialists_screen/specialists_screen.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 
 const bottomSheetStyle = TextStyle(fontSize: 12.5);
@@ -128,9 +127,8 @@ class DashboardScreen extends StatelessWidget {
           title: Text(S.current.appointments, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
-          image: Image.asset(
-            AssetRes.icQuote,
-            width: 21,
+          image: Icon(
+            Icons.forum_rounded,
             color: controller.currentIndex == 3
                 ? ColorRes.white
                 : ColorRes.grey,

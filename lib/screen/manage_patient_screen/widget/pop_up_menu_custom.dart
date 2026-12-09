@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/generated/l10n.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 
 class PopUpMenuCustom extends StatelessWidget {
@@ -24,7 +23,11 @@ class PopUpMenuCustom extends StatelessWidget {
         PopupMenuItem(value: 0, child: Text(S.current.edit)),
         PopupMenuItem(value: 1, child: Text(S.current.delete)),
       ],
-      child: Image.asset(AssetRes.icMore, width: 18, color: ColorRes.tuftsBlue),
+      child: const Icon(
+        Icons.more_vert_rounded,
+        size: 22,
+        color: ColorRes.davyGrey,
+      ),
     );
   }
 }

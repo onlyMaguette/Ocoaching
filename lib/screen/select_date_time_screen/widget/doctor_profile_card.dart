@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/doctor/fetch_doctor.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
@@ -72,10 +71,10 @@ class DoctorProfileCard extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Image.asset(
-                          AssetRes.stethoscope,
-                          width: (nameSize),
-                          height: (nameSize),
+                        Icon(
+                          Icons.workspace_premium_outlined,
+                          size: nameSize,
+                          color: ColorRes.crystalBlue,
                         ),
                         const SizedBox(width: 5),
                         Expanded(

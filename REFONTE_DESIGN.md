@@ -20,6 +20,27 @@ applicationId `com.ocoaching`, permissions retirées) sont conservées.
 - **Thème global** : `lib/utils/app_theme.dart` (Material 3, boutons, cartes,
   feuilles modales, dialogues, transitions de pages, barre d'état).
 
+## Visuels : aucune photo décorative
+
+- Les photos de personnes (splash, accueil, connexion, page « aucun coach »)
+  sont remplacées par une **illustration vectorielle animée** aux couleurs du
+  logo : anneaux concentriques, monogramme central et pastilles métier
+  (coaching, agenda, échange, visio). Elle respecte le réglage « réduire les
+  animations » du téléphone.
+- Les 11 pictogrammes PNG hétérogènes sont remplacés par **un seul jeu
+  d'icônes vectorielles arrondies** (navigation, chat, récompenses, coupon,
+  menu, calendrier, appareil photo…).
+- Les silhouettes par défaut sont remplacées par un **avatar vectoriel**
+  sobre. Les photos réelles des coachs (fournies par l'API) restent, car elles
+  servent à les identifier, mais en petits avatars arrondis : la page profil
+  d'un coach affiche un en-tête marine avec avatar rond au lieu d'une photo
+  plein écran, et les cartes de l'accueil mettent l'information en avant.
+- Chaque **état vide** a son pictogramme (rendez-vous, messages,
+  notifications, portefeuille, retraits, favoris, coachs).
+- Les photos, GIF et PNG devenus inutiles sont **supprimés du projet**
+  (environ 9 Mo de moins dans l'application) ; `assets/image/` et
+  `assets/icon/` n'existent plus.
+
 ## Composants revus
 
 En-têtes (retour arrondi, grand titre des onglets), bouton principal avec
@@ -42,8 +63,9 @@ nouvelle palette, de la police, des rayons et des en-têtes.
 1. Fermer Android Studio / VS Code.
 2. Remplacer le contenu du dossier du projet par celui du zip, **en gardant
    votre `lib/utils/secrets.dart` et `android/key.properties` locaux**.
-3. Les anciennes polices Roboto ont été supprimées : vérifier qu'il ne reste
-   pas de `assets/fonts/Roboto-*.ttf` dans le dossier.
+3. Supprimer les anciens fichiers devenus inutiles s'ils restent dans le
+   dossier : `assets/fonts/Roboto-*.ttf`, et les dossiers `assets/image/` et
+   `assets/icon/` entiers.
 4. `flutter clean` puis `flutter pub get`.
 5. `flutter analyze` (seuls les 2 avertissements `getToken` déjà présents
    restent) et `flutter test`.

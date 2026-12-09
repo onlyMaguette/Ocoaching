@@ -81,44 +81,49 @@ class LoginScreenController extends GetxController {
     if (user.user?.emailVerified == true) {
       ApiService()
           .registration(
-              identity: emailController.text.trim(),
-              deviceToken: deviceToken,
-              deviceType: Platform.isAndroid ? 1 : 2,
-              loginType: 1,
-              name: 'as')
+            identity: emailController.text.trim(),
+            deviceToken: deviceToken,
+            deviceType: Platform.isAndroid ? 1 : 2,
+            loginType: 1,
+            name: 'as',
+          )
           .then((value) async {
-        if (value.status == true) {
-          PrefService.userId = value.data?.id ?? -1;
-          PrefService.identity = value.data?.identity ?? '';
-          await prefService.setLogin(key: kLogin, value: true);
-          await prefService.saveString(
-              key: kPassword, value: passwordController.text);
-          await prefService.saveString(
-              key: kRegistrationUser, value: jsonEncode(value.data?.toJson()));
+            if (value.status == true) {
+              PrefService.userId = value.data?.id ?? -1;
+              PrefService.identity = value.data?.identity ?? '';
+              await prefService.setLogin(key: kLogin, value: true);
+              await prefService.saveString(
+                key: kPassword,
+                value: passwordController.text,
+              );
+              await prefService.saveString(
+                key: kRegistrationUser,
+                value: jsonEncode(value.data?.toJson()),
+              );
 
-          // Redirection uniquement si les informations de connexion sont correctes
-          if (value.data?.phoneNumber == null ||
-              value.data!.phoneNumber!.isEmpty) {
-            // Redirection vers la page d'inscription complète
-            Get.off(() => const CompleteRegistrationScreen(screenType: 1));
-          } else {
-            // Redirection vers le tableau de bord avec la position de l'utilisateur
-            Get.off(() => DashboardScreen(userLocation: userLocation));
-          }
-        } else {
-          CustomUi.snackBar(
-            message: value.message.toString(),
-            iconData: Icons.login,
-          );
-        }
-        // Obtenir la position de l'utilisateur
-        try {
-          userLocation = await Geolocator.getCurrentPosition();
-        } catch (e) {
-          // Gérer les erreurs de géolocalisation ici, si nécessaire
-          debugPrint('Erreur lors de : $e');
-        }
-      });
+              // Redirection uniquement si les informations de connexion sont correctes
+              if (value.data?.phoneNumber == null ||
+                  value.data!.phoneNumber!.isEmpty) {
+                // Redirection vers la page d'inscription complète
+                Get.off(() => const CompleteRegistrationScreen(screenType: 1));
+              } else {
+                // Redirection vers le tableau de bord avec la position de l'utilisateur
+                Get.off(() => DashboardScreen(userLocation: userLocation));
+              }
+            } else {
+              CustomUi.snackBar(
+                message: value.message.toString(),
+                iconData: Icons.login,
+              );
+            }
+            // Obtenir la position de l'utilisateur
+            try {
+              userLocation = await Geolocator.getCurrentPosition();
+            } catch (e) {
+              // Gérer les erreurs de géolocalisation ici, si nécessaire
+              debugPrint('Erreur lors de : $e');
+            }
+          });
     } else {
       // Afficher un message si l'e-mail de l'utilisateur n'est pas vérifié
       CustomUi.snackBar(
@@ -131,19 +136,27 @@ class LoginScreenController extends GetxController {
   }
 
   ///-------------- SIGN IN METHOD --------------///
-  Future<UserCredential?> signIn(
-      {required String email, required String password}) async {
+  Future<UserCredential?> signIn({
+    required String email,
+    required String password,
+  }) async {
     try {
-      return await FirebaseAuth.instance
-          .signInWithEmailAndPassword(email: email, password: password);
+      return await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
     } on FirebaseAuthException catch (e) {
       //Get.back();
       if (e.code == 'user-not-found') {
         CustomUi.snackBar(
-            iconData: Icons.email, message: S.current.noUserFoundForThisEmail);
+          iconData: Icons.email,
+          message: S.current.noUserFoundForThisEmail,
+        );
       } else if (e.code == 'wrong-password') {
         CustomUi.snackBar(
-            message: S.current.passwordDoesntMatch, iconData: Icons.password);
+          message: S.current.passwordDoesntMatch,
+          iconData: Icons.password,
+        );
       }
     }
     return null;
@@ -159,18 +172,22 @@ class LoginScreenController extends GetxController {
         onPressed: () async {
           if (forgotController.text.isEmpty) {
             CustomUi.snackBar(
-                message: S.current.pleaseEnterMail, iconData: Icons.mail);
+              message: S.current.pleaseEnterMail,
+              iconData: Icons.mail,
+            );
             return;
           }
           try {
-            await FirebaseAuth.instance
-                .sendPasswordResetEmail(email: forgotController.text.trim());
+            await FirebaseAuth.instance.sendPasswordResetEmail(
+              email: forgotController.text.trim(),
+            );
             Get.back();
             forgotController.clear();
             CustomUi.snackBar(
-                message: S.current.emailSentSuccessfullySentYourMail,
-                iconData: Icons.email,
-                positive: true);
+              message: S.current.emailSentSuccessfullySentYourMail,
+              iconData: Icons.email,
+              positive: true,
+            );
           } on FirebaseAuthException catch (e) {
             CustomUi.snackBar(message: "${e.message}", iconData: Icons.mail);
           }
@@ -181,8 +198,9 @@ class LoginScreenController extends GetxController {
   }
 
   void redirectToredirectCompleteRegistrationScreen() {
-    Get.off(() => CompleteRegistrationScreen(
-        screenType: 0)); // Valeur par défaut pour screenType
+    Get.off(
+      () => CompleteRegistrationScreen(screenType: 0),
+    ); // Valeur par défaut pour screenType
   }
 
   void onChangePassword() {

@@ -7,7 +7,6 @@ import 'package:patient_flutter/model/custom/categories.dart';
 import 'package:patient_flutter/model/global/taxes.dart';
 import 'package:patient_flutter/screen/confirm_booking_screen/confirm_booking_screen_controller.dart';
 import 'package:patient_flutter/screen/confirm_booking_screen/widget/booking_top_card.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/extention.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
@@ -165,7 +164,11 @@ class AppointmentBookingCard extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Image.asset(AssetRes.icVoucher, width: 20),
+                    const Icon(
+                      Icons.local_offer_outlined,
+                      size: 20,
+                      color: ColorRes.havelockBlue,
+                    ),
                     const SizedBox(width: 10),
                     Text(
                       S.current.applyCoupon,

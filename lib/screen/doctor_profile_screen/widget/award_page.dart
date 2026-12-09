@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/model/doctor/fetch_doctor.dart';
 import 'package:patient_flutter/screen/doctor_profile_screen/doctor_profile_screen_controller.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
@@ -26,7 +25,11 @@ class AwardPage extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Image.asset(AssetRes.icAward, width: 15, height: 20),
+              const Icon(
+                Icons.emoji_events_outlined,
+                size: 20,
+                color: ColorRes.star,
+              ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

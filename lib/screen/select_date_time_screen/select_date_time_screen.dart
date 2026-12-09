@@ -16,7 +16,6 @@ import 'package:patient_flutter/screen/select_date_time_screen/widget/date_build
 import 'package:patient_flutter/screen/select_date_time_screen/widget/doctor_profile_card.dart';
 import 'package:patient_flutter/screen/select_date_time_screen/widget/select_month_dialog.dart';
 import 'package:patient_flutter/services/pref_service.dart';
-import 'package:patient_flutter/utils/asset_res.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/font_res.dart';
@@ -467,14 +466,15 @@ class SelectDateTimeScreen extends StatelessWidget {
                               margin: const EdgeInsets.symmetric(
                                 horizontal: 10,
                               ),
-                              padding: const EdgeInsets.all(40),
+                              padding: const EdgeInsets.all(30),
                               decoration: BoxDecoration(
                                 color: ColorRes.whiteSmoke,
                                 borderRadius: BorderRadius.circular(14),
                               ),
-                              child: Image.asset(
-                                AssetRes.messageAddBox,
-                                color: ColorRes.darkJungleGreen,
+                              child: const Icon(
+                                Icons.note_add_outlined,
+                                size: 30,
+                                color: ColorRes.tuftsBlue100,
                               ),
                             ),
                           ),
