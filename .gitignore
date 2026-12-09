@@ -50,3 +50,6 @@ app.*.map.json
 /android/build/
 /ios/build/
 .fvm/flutter_sdk
+
+.fvm/
+.flutter-plugins

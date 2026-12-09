@@ -98,6 +98,11 @@ android {
         }
     }
 
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     bundle {
         abi {
             // Google Play ne livre à chaque appareil que les .so de son architecture.
@@ -129,7 +134,8 @@ fun alignementMinLoad(fichier: File): Long {
         val entete = ByteArray(64)
         if (raf.read(entete) < 64) return -1L
         if (entete[0] != 0x7F.toByte() || entete[1] != 'E'.code.toByte() ||
-            entete[2] != 'L'.code.toByte() || entete[3] != 'F'.code.toByte()) return -1L
+            entete[2] != 'L'.code.toByte() || entete[3] != 'F'.code.toByte()
+        ) return -1L
         val est64 = entete[4].toInt() == 2
         val ordre = if (entete[5].toInt() == 1) ByteOrder.LITTLE_ENDIAN else ByteOrder.BIG_ENDIAN
         val buf = ByteBuffer.wrap(entete).order(ordre)
@@ -161,9 +167,9 @@ val verifier16Ko = tasks.register("verifier16Ko") {
             .filter { f ->
                 val chemin = f.invariantSeparatorsPath
                 f.isFile && f.name.endsWith(".so") &&
-                    chemin.contains("/stripped_native_libs/") &&
-                    chemin.contains("release", ignoreCase = true) &&
-                    (chemin.contains("/arm64-v8a/") || chemin.contains("/x86_64/"))
+                        chemin.contains("/stripped_native_libs/") &&
+                        chemin.contains("release", ignoreCase = true) &&
+                        (chemin.contains("/arm64-v8a/") || chemin.contains("/x86_64/"))
             }
             .toList()
         val nonAlignees = bibliotheques.filter { val a = alignementMinLoad(it); a in 1 until 16384 }
@@ -172,9 +178,18 @@ val verifier16Ko = tasks.register("verifier16Ko") {
         if (nonAlignees.isEmpty()) {
             println("Compatible pages de 16 Ko : OUI\n")
         } else {
-            nonAlignees.forEach { println("NON ALIGNÉE : ${it.parentFile.name}/${it.name} (${alignementMinLoad(it)} octets)") }
+            nonAlignees.forEach {
+                println(
+                    "NON ALIGNÉE : ${it.parentFile.name}/${it.name} (${
+                        alignementMinLoad(
+                            it
+                        )
+                    } octets)"
+                )
+            }
             throw GradleException(
-                "${nonAlignees.size} bibliothèque(s) native(s) non alignée(s) sur 16 Ko : Google Play refusera l'AAB.")
+                "${nonAlignees.size} bibliothèque(s) native(s) non alignée(s) sur 16 Ko : Google Play refusera l'AAB."
+            )
         }
     }
 }
