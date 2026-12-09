@@ -26,14 +26,16 @@ class RatingSheet extends StatelessWidget {
     return Wrap(
       children: [
         Container(
-          padding:
-              const EdgeInsets.only(top: 30, left: 15, right: 15, bottom: 10),
+          padding: const EdgeInsets.only(
+            top: 30,
+            left: 15,
+            right: 15,
+            bottom: 10,
+          ),
           margin: EdgeInsets.only(top: AppBar().preferredSize.height * 2),
           decoration: const BoxDecoration(
             color: ColorRes.white,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(25),
-            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,17 +49,21 @@ class RatingSheet extends StatelessWidget {
                         Text(
                           S.current.addRatings,
                           style: MyTextStyle.montserratExtraBold(
-                              size: 20, color: ColorRes.charcoalGrey),
+                            size: 20,
+                            color: ColorRes.charcoalGrey,
+                          ),
                         ),
                         Text(
                           S.current.shareYourExperienceEtc,
                           style: MyTextStyle.montserratLight(
-                              size: 16, color: ColorRes.davyGrey),
+                            size: 16,
+                            color: ColorRes.davyGrey,
+                          ),
                         ),
                       ],
                     ),
                   ),
-                  const CloseButtonCustom()
+                  const CloseButtonCustom(),
                 ],
               ),
               RatingBar.builder(
@@ -69,24 +75,31 @@ class RatingSheet extends StatelessWidget {
                 unratedColor: ColorRes.silverChalice,
                 glowColor: Colors.transparent,
                 itemPadding: const EdgeInsets.only(
-                    left: 1, top: 50, right: 1, bottom: 15),
-                itemBuilder: (context, _) => const Icon(
-                  Icons.star,
-                  color: ColorRes.mangoOrange,
+                  left: 1,
+                  top: 50,
+                  right: 1,
+                  bottom: 15,
                 ),
+                itemBuilder: (context, _) =>
+                    const Icon(Icons.star, color: ColorRes.mangoOrange),
                 onRatingUpdate: onRatingTap,
               ),
               Container(
                 margin: const EdgeInsets.only(
-                    left: 10, right: 10, top: 10, bottom: 20),
+                  left: 10,
+                  right: 10,
+                  top: 10,
+                  bottom: 20,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Container(
                       height: 120,
                       decoration: BoxDecoration(
-                          color: ColorRes.snowDrift,
-                          borderRadius: BorderRadius.circular(10)),
+                        color: ColorRes.snowDrift,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                       child: TextField(
                         controller: controller.ratingController,
                         expands: true,
@@ -95,43 +108,45 @@ class RatingSheet extends StatelessWidget {
                         maxLength: 200,
                         onChanged: controller.onRatingChange,
                         decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            contentPadding: EdgeInsets.all(15),
-                            isDense: true,
-                            counterText: ''),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.all(15),
+                          isDense: true,
+                          counterText: '',
+                        ),
                         style: MyTextStyle.montserratMedium(
-                            size: 15, color: ColorRes.battleshipGrey),
+                          size: 15,
+                          color: ColorRes.battleshipGrey,
+                        ),
                         cursorColor: ColorRes.battleshipGrey,
                         cursorHeight: 15,
                       ),
                     ),
-                    const SizedBox(
-                      height: 10,
-                    ),
+                    const SizedBox(height: 10),
                     GetBuilder(
                       init: controller,
                       builder: (context) {
                         return Text(
                           '${controller.ratingController.text.length}/$ratingLength',
                           style: MyTextStyle.montserratRegular(
-                              size: 17, color: ColorRes.davyGrey),
+                            size: 17,
+                            color: ColorRes.davyGrey,
+                          ),
                         );
                       },
-                    )
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(
-                height: 30,
-              ),
+              const SizedBox(height: 30),
               SafeArea(
                 top: false,
                 child: TextButtonCustom(
-                    onPressed: onRatingSubmit,
-                    title: S.current.submit,
-                    titleColor: ColorRes.white,
-                    backgroundColor: ColorRes.darkSkyBlue),
-              )
+                  onPressed: onRatingSubmit,
+                  title: S.current.submit,
+                  titleColor: ColorRes.white,
+                  backgroundColor: ColorRes.darkSkyBlue,
+                ),
+              ),
             ],
           ),
         ),

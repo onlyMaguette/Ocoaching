@@ -5,6 +5,7 @@ import 'package:patient_flutter/common/custom_ui.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/doctor/doctor_review.dart';
 import 'package:patient_flutter/screen/doctor_profile_screen/doctor_profile_screen_controller.dart';
+import 'package:patient_flutter/utils/app_theme.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/const_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
@@ -20,7 +21,9 @@ class ReviewPage extends StatelessWidget {
     return Column(
       children: [
         Container(
-          color: ColorRes.snowDrift,
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: AppDecor.card(radius: 20),
+          clipBehavior: Clip.antiAlias,
           width: double.infinity,
           padding: const EdgeInsets.all(15),
           child: Column(
@@ -28,27 +31,27 @@ class ReviewPage extends StatelessWidget {
               Text(
                 '${controller.doctorData?.rating.toString().replaceAll('0.0', '0') ?? 0}',
                 style: MyTextStyle.montserratLight(
-                    size: 29, color: ColorRes.davyGrey),
+                  size: 29,
+                  color: ColorRes.davyGrey,
+                ),
               ),
-              const SizedBox(
-                height: 5,
-              ),
+              const SizedBox(height: 5),
               CustomUi.ratingIndicator(
-                  rating: controller.doctorData?.rating ?? 0, ratingSize: 25),
-              const SizedBox(
-                height: 5,
+                rating: controller.doctorData?.rating ?? 0,
+                ratingSize: 25,
               ),
+              const SizedBox(height: 5),
               Text(
                 '${controller.review?.length ?? 0} ${S.current.ratings}',
                 style: MyTextStyle.montserratLight(
-                    size: 14, color: ColorRes.smokeyGrey),
+                  size: 14,
+                  color: ColorRes.smokeyGrey,
+                ),
               ),
             ],
           ),
         ),
-        const SizedBox(
-          height: 10,
-        ),
+        const SizedBox(height: 10),
         ListView.builder(
           primary: false,
           shrinkWrap: true,
@@ -72,14 +75,13 @@ class ReviewPage extends StatelessWidget {
                           fit: BoxFit.cover,
                           errorWidget: (context, error, stackTrace) {
                             return CustomUi.doctorPlaceHolder(
-                                height: 55,
-                                gender: controller.doctorData?.gender);
+                              height: 55,
+                              gender: controller.doctorData?.gender,
+                            );
                           },
                         ),
                       ),
-                      const SizedBox(
-                        width: 10,
-                      ),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,43 +100,43 @@ class ReviewPage extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  CommonFun.timeAgo(DateTime.parse(
-                                      review?.createdAt ?? createdDate)),
+                                  CommonFun.timeAgo(
+                                    DateTime.parse(
+                                      review?.createdAt ?? createdDate,
+                                    ),
+                                  ),
                                   style: MyTextStyle.montserratMedium(
-                                      size: 13, color: ColorRes.silverChalice),
-                                )
+                                    size: 13,
+                                    color: ColorRes.silverChalice,
+                                  ),
+                                ),
                               ],
                             ),
-                            const SizedBox(
-                              height: 2,
-                            ),
+                            const SizedBox(height: 2),
                             CustomUi.ratingIndicator(
-                                rating: review?.rating?.toDouble() ?? 0,
-                                ratingSize: 20),
-                            const SizedBox(
-                              height: 3,
+                              rating: review?.rating?.toDouble() ?? 0,
+                              ratingSize: 20,
                             ),
+                            const SizedBox(height: 3),
                             Text(
                               review?.comment ?? '',
                               style: MyTextStyle.montserratRegular(
-                                  size: 14, color: ColorRes.battleshipGrey),
-                            )
+                                size: 14,
+                                color: ColorRes.battleshipGrey,
+                              ),
+                            ),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  const Divider(
-                    thickness: 1,
-                  )
+                  const SizedBox(height: 10),
+                  const Divider(thickness: 1),
                 ],
               ),
             );
           },
-        )
+        ),
       ],
     );
   }

@@ -26,6 +26,8 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// Même raison que « lint » dans app/build.gradle.kts : les tâches lintVital des plugins
+// (stripe_android) tentent de résoudre play-services-tapandpay, introuvable publiquement.
 subprojects {
     tasks.matching { it.name.startsWith("lintVital") }.configureEach {
         enabled = false

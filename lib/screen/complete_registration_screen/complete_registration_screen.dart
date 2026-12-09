@@ -18,8 +18,9 @@ class CompleteRegistrationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller =
-        Get.put(CompleteRegistrationScreenController(screenType));
+    final controller = Get.put(
+      CompleteRegistrationScreenController(screenType),
+    );
     return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,20 +37,28 @@ class CompleteRegistrationScreen extends StatelessWidget {
                 } else {
                   // Afficher les messages d'erreur sous chaque champ correspondant
                   if (!controller.isMobileNumberValid()) {
-                    Get.snackbar(S.of(context).mobileNumber,
-                        S.of(context).mobileNumberError);
+                    Get.snackbar(
+                      S.of(context).mobileNumber,
+                      S.of(context).mobileNumberError,
+                    );
                   }
                   if (!controller.isCountrySelected()) {
-                    Get.snackbar(S.of(context).selectCountry,
-                        S.of(context).countryError);
+                    Get.snackbar(
+                      S.of(context).selectCountry,
+                      S.of(context).countryError,
+                    );
                   }
                   if (!controller.isGenderSelected()) {
                     Get.snackbar(
-                        S.of(context).selectGender, S.of(context).genderError);
+                      S.of(context).selectGender,
+                      S.of(context).genderError,
+                    );
                   }
                   if (!controller.isDOBSelected()) {
                     Get.snackbar(
-                        S.of(context).dateOfBirth, S.of(context).dobError);
+                      S.of(context).dateOfBirth,
+                      S.of(context).dobError,
+                    );
                   }
                 }
               },
@@ -59,9 +68,7 @@ class CompleteRegistrationScreen extends StatelessWidget {
               bottomSafeArea: false,
             ),
           ),
-          SizedBox(
-            height: AppBar().preferredSize.height,
-          )
+          SizedBox(height: AppBar().preferredSize.height),
         ],
       ),
     );
@@ -82,21 +89,19 @@ class CenterArea extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(
-                height: 15,
-              ),
+              const SizedBox(height: 15),
               Text(
                 S.of(context).mobileNumber,
-                style:
-                    MyTextStyle.montserratBold(size: 15, color: ColorRes.black),
+                style: MyTextStyle.montserratBold(
+                  size: 15,
+                  color: ColorRes.black,
+                ),
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               Container(
                 decoration: BoxDecoration(
                   color: ColorRes.silverChalice.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: Stack(
                   children: [
@@ -106,8 +111,8 @@ class CenterArea extends StatelessWidget {
                       decoration: const BoxDecoration(
                         color: ColorRes.charcoalGrey,
                         borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(10),
-                          bottomLeft: Radius.circular(10),
+                          topLeft: Radius.circular(14),
+                          bottomLeft: Radius.circular(14),
                         ),
                       ),
                     ),
@@ -124,10 +129,9 @@ class CenterArea extends StatelessWidget {
                         useEmoji: true,
                       ),
                       selectorTextStyle: MyTextStyle.montserratSemiBold(
-                              color: ColorRes.white, size: 18)
-                          .copyWith(
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                        color: ColorRes.white,
+                        size: 18,
+                      ).copyWith(overflow: TextOverflow.ellipsis),
                       textStyle: MyTextStyle.montserratBold(
                         color: ColorRes.charcoalGrey,
                       ),
@@ -135,16 +139,18 @@ class CenterArea extends StatelessWidget {
                       keyboardAction: TextInputAction.done,
                       initialValue: PhoneNumber(isoCode: "FR"),
                       formatInput: true,
-                      keyboardType:
-                          const TextInputType.numberWithOptions(signed: false),
+                      keyboardType: const TextInputType.numberWithOptions(
+                        signed: false,
+                      ),
                       inputDecoration: InputDecoration(
                         border: InputBorder.none,
                         isDense: true,
                         contentPadding: const EdgeInsets.only(left: 5),
                         hintText: S.current.enterMobileNumber,
                         hintStyle: MyTextStyle.montserratMedium(
-                            color: ColorRes.battleshipGrey.withValues(alpha: 0.5),
-                            size: 14),
+                          color: ColorRes.battleshipGrey.withValues(alpha: 0.5),
+                          size: 14,
+                        ),
                         isCollapsed: false,
                         counterText: "",
                       ),
@@ -152,17 +158,15 @@ class CenterArea extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(
-                height: 25,
-              ),
+              const SizedBox(height: 25),
               Text(
                 S.current.selectCountry,
-                style:
-                    MyTextStyle.montserratBold(size: 15, color: ColorRes.black),
+                style: MyTextStyle.montserratBold(
+                  size: 15,
+                  color: ColorRes.black,
+                ),
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               GetBuilder(
                 init: controller,
                 builder: (context) {
@@ -175,48 +179,47 @@ class CenterArea extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       decoration: BoxDecoration(
                         color: ColorRes.whiteSmoke,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                       child: Row(
                         children: [
                           Text(
                             controller.countryName,
                             style: MyTextStyle.montserratBold(
-                                size: 15, color: ColorRes.charcoalGrey),
+                              size: 15,
+                              color: ColorRes.charcoalGrey,
+                            ),
                           ),
                           const Spacer(),
                           const Icon(
                             Icons.arrow_drop_down,
                             color: ColorRes.charcoalGrey,
                             size: 30,
-                          )
+                          ),
                         ],
                       ),
                     ),
                   );
                 },
               ),
-              const SizedBox(
-                height: 25,
-              ),
+              const SizedBox(height: 25),
               Text(
                 S.current.selectGender,
-                style:
-                    MyTextStyle.montserratBold(size: 15, color: ColorRes.black),
+                style: MyTextStyle.montserratBold(
+                  size: 15,
+                  color: ColorRes.black,
+                ),
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               GetBuilder(
                 init: controller,
                 builder: (controller) => DropDownMenu(
-                    items: controller.genders,
-                    initialValue: controller.selectGender,
-                    onChange: controller.onGenderChange),
+                  items: controller.genders,
+                  initialValue: controller.selectGender,
+                  onChange: controller.onGenderChange,
+                ),
               ),
-              const SizedBox(
-                height: 25,
-              ),
+              const SizedBox(height: 25),
               Text(
                 S.current.dateOfBirth,
                 style: MyTextStyle.montserratBold(
@@ -224,9 +227,7 @@ class CenterArea extends StatelessWidget {
                   color: ColorRes.black,
                 ),
               ),
-              const SizedBox(
-                height: 10,
-              ),
+              const SizedBox(height: 10),
               InkWell(
                 onTap: () => controller.selectDate(Get.context!),
                 child: Container(
@@ -234,33 +235,32 @@ class CenterArea extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
-                      color: ColorRes.whiteSmoke,
-                      borderRadius: BorderRadius.circular(10)),
+                    color: ColorRes.whiteSmoke,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                   child: Row(
                     children: [
                       GetBuilder(
-                          id: kChangeDate,
-                          init: controller,
-                          builder: (context) {
-                            return Expanded(
-                              child: Text(
-                                controller.dateController.text,
-                                style: MyTextStyle.montserratBold(
-                                    size: 17, color: ColorRes.charcoalGrey),
+                        id: kChangeDate,
+                        init: controller,
+                        builder: (context) {
+                          return Expanded(
+                            child: Text(
+                              controller.dateController.text,
+                              style: MyTextStyle.montserratBold(
+                                size: 17,
+                                color: ColorRes.charcoalGrey,
                               ),
-                            );
-                          }),
-                      Image.asset(
-                        AssetRes.calender,
-                        width: 20,
-                      )
+                            ),
+                          );
+                        },
+                      ),
+                      Image.asset(AssetRes.calender, width: 20),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
             ],
           ),
         ),

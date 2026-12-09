@@ -6,27 +6,23 @@ class MsgTextCard extends StatelessWidget {
   final Color cardColor;
   final Color textColor;
 
-  const MsgTextCard(
-      {super.key,
-      required this.msg,
-      required this.cardColor,
-      required this.textColor});
+  const MsgTextCard({
+    super.key,
+    required this.msg,
+    required this.cardColor,
+    required this.textColor,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(
-        maxWidth: Get.width / 1.3,
-      ),
+      constraints: BoxConstraints(maxWidth: Get.width / 1.3),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: cardColor,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(18),
       ),
-      child: Text(
-        msg,
-        style: TextStyle(color: textColor, fontSize: 14),
-      ),
+      child: Text(msg, style: TextStyle(color: textColor, fontSize: 14)),
     );
   }
 }

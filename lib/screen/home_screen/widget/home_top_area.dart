@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:patient_flutter/common/brand_mark.dart';
+import 'package:patient_flutter/common/pressable.dart';
+import 'package:patient_flutter/common/top_bar_area.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/user/registration.dart';
 import 'package:patient_flutter/screen/notification_screen/notification_screen.dart';
 import 'package:patient_flutter/screen/search_screen/search_screen.dart';
+import 'package:patient_flutter/utils/app_theme.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
@@ -15,136 +20,161 @@ class HomeTopArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: Get.height / 3.9,
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            ColorRes.crystalBlue,
-            ColorRes.grey,
-            // Utilisation de la même couleur pour un dégradé uniforme
-          ],
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-        ),
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(40),
-        ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.darkOverlay.copyWith(
+        systemNavigationBarColor: ColorRes.white,
+        systemNavigationBarIconBrightness: Brightness.dark,
       ),
-      child: SafeArea(
-        bottom: false,
-        child: Column(
+      child: Container(
+        width: double.infinity,
+        clipBehavior: Clip.antiAlias,
+        decoration: const BoxDecoration(
+          gradient: MyTextStyle.linearTopGradient,
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
+        ),
+        child: Stack(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${S.current.hello}, ${userData?.fullname ?? S.current.unKnown}',
-                        style: MyTextStyle.montserratExtraBold(
-                          size: 21,
-                          color: ColorRes.white,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text(
-                        S.current.howAreYouEtc,
-                        style: MyTextStyle.montserratLight(
-                          size: 15,
-                          color: ColorRes.white,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-                InkWell(
-                  onTap: () {
-                    Get.to(() => const NotificationScreen());
-                  },
-                  child: Container(
-                    height: 45,
-                    width: 45,
-                    decoration: BoxDecoration(
-                      color: ColorRes.white.withValues(alpha: 0.10),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.notifications_rounded,
-                      color: ColorRes.white,
-                    ),
-                  ),
-                )
-              ],
-            ),
-            const Spacer(),
-            InkWell(
-              onTap: () {
-                // Vérifier si la localisation est autorisée
-                Geolocator.isLocationServiceEnabled().then((isEnabled) {
-                  if (isEnabled) {
-                    // Si la localisation est autorisée, obtenir la position
-                    Geolocator.getCurrentPosition().then((Position position) {
-                      // Naviguer vers SearchScreen avec la position
-                      Get.to(() => SearchScreen(userLocation: position));
-                    });
-                  } else {
-                    // Si la localisation n'est pas autorisée, afficher un message
-                    if (!context.mounted) return;
-                    showDialog(
-                      context: context,
-                      builder: (context) => AlertDialog(
-                        title: Text(S.current.locationPermissionTitle),
-                        content: Text(S.current.locationPermissionMessage),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                            child: Text(S.current.ok),
-                          ),
-                        ],
-                      ),
-                    );
-                  }
-                });
-              },
-              child: Container(
-                height: 50,
-                padding: const EdgeInsets.symmetric(horizontal: 15),
-                decoration: BoxDecoration(
-                  color: ColorRes.white.withValues(alpha: 0.20),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: ColorRes.white.withValues(alpha: 0.30),
-                    width: 2.5,
-                  ),
-                ),
-                child: Row(
+            const Positioned.fill(child: BrandRingsBackground()),
+            SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.search_rounded,
-                      color: ColorRes.white.withValues(alpha: 0.75),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                S.current.howAreYouEtc,
+                                style: MyTextStyle.montserratMedium(
+                                  size: 13.5,
+                                  color: ColorRes.white.withValues(alpha: 0.7),
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${S.current.hello}, ${userData?.fullname ?? S.current.unKnown}',
+                                style: MyTextStyle.montserratExtraBold(
+                                  size: 22,
+                                  color: ColorRes.white,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        TopBarIconButton(
+                          icon: Icons.notifications_none_rounded,
+                          iconSize: 23,
+                          color: ColorRes.white,
+                          background: ColorRes.white.withValues(alpha: 0.12),
+                          semanticLabel: S.current.notifications,
+                          onTap: () {
+                            Get.to(() => const NotificationScreen());
+                          },
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 15),
-                    Expanded(
-                      child: Text(
-                        S.current.searchForDoctorEtc,
-                        style: MyTextStyle.montserratSemiBold(
-                          size: 15,
-                          color: ColorRes.white.withValues(alpha: 0.75),
+                    const SizedBox(height: 22),
+                    Pressable(
+                      onTap: () {
+                        // Vérifier si la localisation est autorisée
+                        Geolocator.isLocationServiceEnabled().then((isEnabled) {
+                          if (isEnabled) {
+                            // Si la localisation est autorisée, obtenir la position
+                            Geolocator.getCurrentPosition().then((
+                              Position position,
+                            ) {
+                              // Naviguer vers SearchScreen avec la position
+                              Get.to(
+                                () => SearchScreen(userLocation: position),
+                              );
+                            });
+                          } else {
+                            // Si la localisation n'est pas autorisée, afficher un message
+                            if (!context.mounted) return;
+                            showDialog(
+                              context: context,
+                              builder: (context) => AlertDialog(
+                                title: Text(S.current.locationPermissionTitle),
+                                content: Text(
+                                  S.current.locationPermissionMessage,
+                                ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+                                    child: Text(S.current.ok),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
+                        });
+                      },
+                      child: Container(
+                        height: 54,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        decoration: BoxDecoration(
+                          color: ColorRes.white,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [
+                            BoxShadow(
+                              color: ColorRes.black.withValues(alpha: 0.18),
+                              blurRadius: 20,
+                              offset: const Offset(0, 8),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            const SizedBox(width: 8),
+                            const Icon(
+                              Icons.search_rounded,
+                              color: ColorRes.crystalBlue,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                S.current.searchForDoctorEtc,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: MyTextStyle.montserratMedium(
+                                  size: 14.5,
+                                  color: ColorRes.battleshipGrey,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              height: 38,
+                              width: 38,
+                              decoration: BoxDecoration(
+                                color: ColorRes.crystalBlue,
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: const Icon(
+                                Icons.arrow_forward_rounded,
+                                color: ColorRes.white,
+                                size: 19,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
             ),
-            const Spacer(),
           ],
         ),
       ),

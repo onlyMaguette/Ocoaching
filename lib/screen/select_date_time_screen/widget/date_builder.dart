@@ -12,13 +12,14 @@ class DateBuilder extends StatelessWidget {
   final VoidCallback onTap;
   final double elevation;
 
-  const DateBuilder(
-      {super.key,
-      required this.controller,
-      required this.day,
-      this.containerColor = ColorRes.softPeach,
-      this.elevation = 0,
-      required this.onTap});
+  const DateBuilder({
+    super.key,
+    required this.controller,
+    required this.day,
+    this.containerColor = ColorRes.softPeach,
+    this.elevation = 0,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +30,13 @@ class DateBuilder extends StatelessWidget {
       child: Card(
         margin: const EdgeInsets.symmetric(horizontal: 1, vertical: 3),
         elevation: elevation,
-        shadowColor: ColorRes.black.withValues(alpha: 0.50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        shadowColor: ColorRes.crystalBlue.withValues(alpha: 0.4),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         child: Container(
           decoration: BoxDecoration(
-              color: containerColor, borderRadius: BorderRadius.circular(10)),
+            color: containerColor,
+            borderRadius: BorderRadius.circular(14),
+          ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -47,9 +50,10 @@ class DateBuilder extends StatelessWidget {
                   fontFamily: FontRes.medium,
                   color: containerColor == ColorRes.whiteSmoke
                       ? ColorRes.nobel
-                      : containerColor == ColorRes.havelockBlue
-                          ? ColorRes.white
-                          : ColorRes.charcoalGrey,
+                      : (containerColor == ColorRes.havelockBlue ||
+                            containerColor == ColorRes.crystalBlue)
+                      ? ColorRes.white
+                      : ColorRes.charcoalGrey,
                 ),
               ),
               Text(
@@ -59,9 +63,10 @@ class DateBuilder extends StatelessWidget {
                   fontFamily: FontRes.semiBold,
                   color: containerColor == ColorRes.whiteSmoke
                       ? ColorRes.nobel
-                      : containerColor == ColorRes.havelockBlue
-                          ? ColorRes.white
-                          : ColorRes.charcoalGrey,
+                      : (containerColor == ColorRes.havelockBlue ||
+                            containerColor == ColorRes.crystalBlue)
+                      ? ColorRes.white
+                      : ColorRes.charcoalGrey,
                 ),
               ),
             ],

@@ -20,27 +20,27 @@ class AppointmentBillCard extends StatelessWidget {
   final Function(bool value) onExpandTap;
   final bool isExpand;
 
-  const AppointmentBillCard(
-      {super.key,
-      required this.appointmentData,
-      required this.isExpand,
-      required this.onExpandTap});
+  const AppointmentBillCard({
+    super.key,
+    required this.appointmentData,
+    required this.isExpand,
+    required this.onExpandTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    OrderSummary orderSummary =
-        OrderSummary.fromJson(jsonDecode('${appointmentData?.orderSummary}'));
+    OrderSummary orderSummary = OrderSummary.fromJson(
+      jsonDecode('${appointmentData?.orderSummary}'),
+    );
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
         color: ColorRes.snowDrift,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
         children: [
-          const SizedBox(
-            height: 15,
-          ),
+          const SizedBox(height: 15),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
@@ -50,8 +50,9 @@ class AppointmentBillCard extends StatelessWidget {
               ),
               BookingTopCard(
                 title: S.current.time,
-                value:
-                    CustomUi.convert24HoursInto12Hours(appointmentData?.time),
+                value: CustomUi.convert24HoursInto12Hours(
+                  appointmentData?.time,
+                ),
               ),
               BookingTopCard(
                 title: S.current.type,
@@ -61,39 +62,34 @@ class AppointmentBillCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(
-            height: 20,
-          ),
+          const SizedBox(height: 20),
           AnimatedExpansion(
             expand: appointmentData?.status == 2 ? (isExpand) : true,
             child: Column(
               children: [
                 AppointmentPaymentFiled(
-                    onCancelCoupon: () {},
-                    title: S.current.consultationCharge,
-                    amount: orderSummary.serviceAmount ?? 0),
-                const SizedBox(
-                  height: 3,
+                  onCancelCoupon: () {},
+                  title: S.current.consultationCharge,
+                  amount: orderSummary.serviceAmount ?? 0,
                 ),
+                const SizedBox(height: 3),
                 Visibility(
                   visible: orderSummary.couponApply == 1,
                   child: AppointmentPaymentFiled(
-                      onCancelCoupon: () {},
-                      title: S.current.couponDiscount,
-                      amount: orderSummary.discountAmount ?? 0,
-                      isCouponCodeVisible: true,
-                      couponCode: orderSummary.coupon?.coupon),
-                ),
-                const SizedBox(
-                  height: 3,
-                ),
-                AppointmentPaymentFiled(
                     onCancelCoupon: () {},
-                    title: S.current.subTotal,
-                    amount: orderSummary.subtotal ?? 0),
-                const SizedBox(
-                  height: 3,
+                    title: S.current.couponDiscount,
+                    amount: orderSummary.discountAmount ?? 0,
+                    isCouponCodeVisible: true,
+                    couponCode: orderSummary.coupon?.coupon,
+                  ),
                 ),
+                const SizedBox(height: 3),
+                AppointmentPaymentFiled(
+                  onCancelCoupon: () {},
+                  title: S.current.subTotal,
+                  amount: orderSummary.subtotal ?? 0,
+                ),
+                const SizedBox(height: 3),
                 Visibility(
                   visible: orderSummary.taxes != null,
                   child: ListView.builder(
@@ -107,7 +103,9 @@ class AppointmentBillCard extends StatelessWidget {
                         color: ColorRes.aquaHaze,
                         margin: const EdgeInsets.only(bottom: 5),
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 15, vertical: 15),
+                          horizontal: 15,
+                          vertical: 15,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -117,15 +115,17 @@ class AppointmentBillCard extends StatelessWidget {
                                   text: TextSpan(
                                     text: '${tax?.taxTitle} ',
                                     style: MyTextStyle.montserratMedium(
-                                        color: ColorRes.davyGrey),
+                                      color: ColorRes.davyGrey,
+                                    ),
                                     children: <TextSpan>[
                                       TextSpan(
                                         text: tax?.type == 0
                                             ? '(${tax?.value ?? ''}$percentage)'
                                             : '',
                                         style: MyTextStyle.montserratBold(
-                                            color: ColorRes.tuftsBlue,
-                                            size: 13),
+                                          color: ColorRes.tuftsBlue,
+                                          size: 13,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -134,8 +134,10 @@ class AppointmentBillCard extends StatelessWidget {
                                 Text(
                                   '$dollar${(double.parse('${tax?.taxAmount ?? '0'}')).numFormat}',
                                   style: MyTextStyle.montserratBold(
-                                      size: 17, color: ColorRes.tuftsBlue),
-                                )
+                                    size: 17,
+                                    color: ColorRes.tuftsBlue,
+                                  ),
+                                ),
                               ],
                             ),
                           ],
@@ -144,16 +146,13 @@ class AppointmentBillCard extends StatelessWidget {
                     },
                   ),
                 ),
-                const SizedBox(
-                  height: 5,
-                ),
+                const SizedBox(height: 5),
                 AppointmentPaymentFiled(
-                    onCancelCoupon: () {},
-                    title: S.current.payableAmount,
-                    amount: orderSummary.payableAmount ?? 0),
-                const SizedBox(
-                  height: 20,
+                  onCancelCoupon: () {},
+                  title: S.current.payableAmount,
+                  amount: orderSummary.payableAmount ?? 0,
                 ),
+                const SizedBox(height: 20),
               ],
             ),
           ),
@@ -167,7 +166,7 @@ class AppointmentBillCard extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: const BorderRadius.vertical(
-                  bottom: Radius.circular(15),
+                  bottom: Radius.circular(18),
                 ),
                 child: ListTileTheme(
                   dense: true,
@@ -197,7 +196,7 @@ class AppointmentBillCard extends StatelessWidget {
                 ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

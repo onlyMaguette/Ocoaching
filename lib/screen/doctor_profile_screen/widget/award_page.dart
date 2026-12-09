@@ -26,19 +26,15 @@ class AwardPage extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Image.asset(
-                AssetRes.icAward,
-                width: 15,
-                height: 20,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
+              Image.asset(AssetRes.icAward, width: 15, height: 20),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   awards?.title ?? '',
                   style: MyTextStyle.montserratRegular(
-                      size: 14, color: ColorRes.davyGrey),
+                    size: 14,
+                    color: ColorRes.davyGrey,
+                  ),
                 ),
               ),
             ],

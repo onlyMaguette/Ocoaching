@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
+import 'package:patient_flutter/common/pressable.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/appointment/fetch_appointment.dart';
 import 'package:patient_flutter/screen/appointment_screen/appointment_screen_controller.dart';
@@ -20,20 +21,19 @@ class Appointments extends StatelessWidget {
           child: controller.isLoading
               ? CustomUi.loaderWidget()
               : controller.appointmentData == null ||
-                      controller.appointmentData!.isEmpty
-                  ? CustomUi.noData(title: S.current.noAppointmentsAvailable)
-                  : ListView.builder(
-                      itemCount: controller.appointmentData?.length ?? 0,
-                      padding: EdgeInsets.zero,
-                      itemBuilder: (context, index) {
-                        AppointmentData? data =
-                            controller.appointmentData?[index];
-                        return InkWell(
-                          onTap: () => controller.onAppointmentCardTap(data),
-                          child: AppointmentCard(appointmentData: data),
-                        );
-                      },
-                    ),
+                    controller.appointmentData!.isEmpty
+              ? CustomUi.noData(title: S.current.noAppointmentsAvailable)
+              : ListView.builder(
+                  itemCount: controller.appointmentData?.length ?? 0,
+                  padding: const EdgeInsets.only(top: 4, bottom: 12),
+                  itemBuilder: (context, index) {
+                    AppointmentData? data = controller.appointmentData?[index];
+                    return Pressable(
+                      onTap: () => controller.onAppointmentCardTap(data),
+                      child: AppointmentCard(appointmentData: data),
+                    );
+                  },
+                ),
         );
       },
     );

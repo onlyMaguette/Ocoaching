@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:patient_flutter/common/custom_ui.dart';
+import 'package:patient_flutter/common/text_button_custom.dart';
 import 'package:patient_flutter/common/top_bar_area.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/appointment/fetch_appointment.dart';
@@ -37,66 +38,72 @@ class SelectDateTimeScreen extends StatelessWidget {
         children: [
           TopBarArea(title: S.current.selectDateAndTime),
           Expanded(
-              child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                DoctorProfileCard(
-                  doctor: controller.doctorData,
-                ),
-                _topBarTitle(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  DoctorProfileCard(doctor: controller.doctorData),
+                  _topBarTitle(
                     title: S.current.selectDate,
                     isDateVisible: true,
                     topPadding: 0,
-                    controller: controller),
-                GetBuilder(
-                  init: controller,
-                  id: kSelectDate,
-                  builder: (controller) {
-                    return TableCalendar(
-                      firstDay: DateTime.now(),
-                      lastDay: DateTime.utc(
+                    controller: controller,
+                  ),
+                  GetBuilder(
+                    init: controller,
+                    id: kSelectDate,
+                    builder: (controller) {
+                      return TableCalendar(
+                        firstDay: DateTime.now(),
+                        lastDay: DateTime.utc(
                           controller.year,
                           controller.month,
                           DateTimeRange(
-                                  start: DateTime(
-                                      controller.year, controller.month),
-                                  end: DateTime(
-                                      controller.year, controller.month + 1))
-                              .duration
-                              .inDays),
-                      focusedDay: DateTime.utc(
-                          controller.year, controller.month, controller.day),
-                      currentDay: DateTime.utc(
-                          controller.year, controller.month, controller.day),
-                      pageJumpingEnabled: true,
-                      pageAnimationCurve: Curves.linearToEaseOut,
-                      pageAnimationEnabled: true,
-                      pageAnimationDuration: const Duration(seconds: 1),
-                      calendarFormat: CalendarFormat.week,
-                      headerVisible: false,
-                      shouldFillViewport: false,
-                      calendarBuilders: CalendarBuilders(
-                        defaultBuilder: (context, day, focusedDay) {
-                          return DateBuilder(
-                            controller: controller,
-                            day: day,
-                            onTap: () {
-                              controller.onSelectedDateClick(day);
-                            },
-                          );
-                        },
-                        todayBuilder: (context, day, focusedDay) {
-                          return DateBuilder(
-                            controller: controller,
-                            day: day,
-                            containerColor: ColorRes.havelockBlue,
-                            elevation: 3,
-                            onTap: () {},
-                          );
-                        },
-                        disabledBuilder: (context, day, focusedDay) {
-                          return DateBuilder(
+                            start: DateTime(controller.year, controller.month),
+                            end: DateTime(
+                              controller.year,
+                              controller.month + 1,
+                            ),
+                          ).duration.inDays,
+                        ),
+                        focusedDay: DateTime.utc(
+                          controller.year,
+                          controller.month,
+                          controller.day,
+                        ),
+                        currentDay: DateTime.utc(
+                          controller.year,
+                          controller.month,
+                          controller.day,
+                        ),
+                        pageJumpingEnabled: true,
+                        pageAnimationCurve: Curves.linearToEaseOut,
+                        pageAnimationEnabled: true,
+                        pageAnimationDuration: const Duration(seconds: 1),
+                        calendarFormat: CalendarFormat.week,
+                        headerVisible: false,
+                        shouldFillViewport: false,
+                        calendarBuilders: CalendarBuilders(
+                          defaultBuilder: (context, day, focusedDay) {
+                            return DateBuilder(
+                              controller: controller,
+                              day: day,
+                              onTap: () {
+                                controller.onSelectedDateClick(day);
+                              },
+                            );
+                          },
+                          todayBuilder: (context, day, focusedDay) {
+                            return DateBuilder(
+                              controller: controller,
+                              day: day,
+                              containerColor: ColorRes.crystalBlue,
+                              elevation: 4,
+                              onTap: () {},
+                            );
+                          },
+                          disabledBuilder: (context, day, focusedDay) {
+                            return DateBuilder(
                               controller: controller,
                               day: day,
                               onTap: () {
@@ -104,10 +111,11 @@ class SelectDateTimeScreen extends StatelessWidget {
                                   controller.onSelectedDateClick(day);
                                 } else {}
                               },
-                              containerColor: ColorRes.whiteSmoke);
-                        },
-                        selectedBuilder: (context, day, focusedDay) {
-                          return DateBuilder(
+                              containerColor: ColorRes.whiteSmoke,
+                            );
+                          },
+                          selectedBuilder: (context, day, focusedDay) {
+                            return DateBuilder(
                               controller: controller,
                               day: day,
                               onTap: () {
@@ -115,10 +123,11 @@ class SelectDateTimeScreen extends StatelessWidget {
                                   controller.onSelectedDateClick(day);
                                 } else {}
                               },
-                              containerColor: ColorRes.whiteSmoke);
-                        },
-                        outsideBuilder: (context, day, focusedDay) {
-                          return DateBuilder(
+                              containerColor: ColorRes.whiteSmoke,
+                            );
+                          },
+                          outsideBuilder: (context, day, focusedDay) {
+                            return DateBuilder(
                               controller: controller,
                               day: day,
                               onTap: () {
@@ -129,10 +138,11 @@ class SelectDateTimeScreen extends StatelessWidget {
                                   controller.onSelectedDateClick(day);
                                 }
                               },
-                              containerColor: ColorRes.whiteSmoke);
-                        },
-                        rangeEndBuilder: (context, day, focusedDay) {
-                          return DateBuilder(
+                              containerColor: ColorRes.whiteSmoke,
+                            );
+                          },
+                          rangeEndBuilder: (context, day, focusedDay) {
+                            return DateBuilder(
                               controller: controller,
                               day: day,
                               onTap: () {
@@ -140,457 +150,473 @@ class SelectDateTimeScreen extends StatelessWidget {
                                   controller.onSelectedDateClick(day);
                                 } else {}
                               },
-                              containerColor: ColorRes.whiteSmoke);
-                        },
-                      ),
-                      daysOfWeekVisible: false,
-                    );
-                  },
-                ),
-                _topBarTitle(
-                  controller: controller,
-                  title: S.current.selectTime,
-                ),
-                GetBuilder(
-                  init: controller,
-                  id: kSelectTime,
-                  builder: (controller) {
-                    return controller.slotTime.isEmpty
-                        ? Center(
-                            child: Text(
-                              S.current.noSlotAvailable,
-                              style: MyTextStyle.montserratBold(
-                                  color: ColorRes.grey, size: 12),
-                            ),
-                          )
-                        : controller.isLoadAppointment
-                            ? CustomUi.loaderWidget()
-                            : controller.slotTime.first.id == 0
-                                ? Center(
-                                    child: Text(
-                                      controller.slotTime.first.time ?? '',
-                                      style: MyTextStyle.montserratBold(
-                                          color: ColorRes.grey, size: 12),
-                                    ),
-                                  )
-                                : SizedBox(
-                                    height: 75,
-                                    child: ListView.builder(
-                                      itemCount: controller.slotTime.length,
-                                      scrollDirection: Axis.horizontal,
-                                      itemBuilder: (context, index) {
-                                        controller.slotTime.sort(
-                                          (a, b) {
-                                            return a.time!.compareTo(b.time!);
-                                          },
-                                        );
-                                        Slots? slots =
-                                            controller.slotTime[index];
+                              containerColor: ColorRes.whiteSmoke,
+                            );
+                          },
+                        ),
+                        daysOfWeekVisible: false,
+                      );
+                    },
+                  ),
+                  _topBarTitle(
+                    controller: controller,
+                    title: S.current.selectTime,
+                  ),
+                  GetBuilder(
+                    init: controller,
+                    id: kSelectTime,
+                    builder: (controller) {
+                      return controller.slotTime.isEmpty
+                          ? Center(
+                              child: Text(
+                                S.current.noSlotAvailable,
+                                style: MyTextStyle.montserratBold(
+                                  color: ColorRes.grey,
+                                  size: 12,
+                                ),
+                              ),
+                            )
+                          : controller.isLoadAppointment
+                          ? CustomUi.loaderWidget()
+                          : controller.slotTime.first.id == 0
+                          ? Center(
+                              child: Text(
+                                controller.slotTime.first.time ?? '',
+                                style: MyTextStyle.montserratBold(
+                                  color: ColorRes.grey,
+                                  size: 12,
+                                ),
+                              ),
+                            )
+                          : SizedBox(
+                              height: 75,
+                              child: ListView.builder(
+                                itemCount: controller.slotTime.length,
+                                scrollDirection: Axis.horizontal,
+                                itemBuilder: (context, index) {
+                                  controller.slotTime.sort((a, b) {
+                                    return a.time!.compareTo(b.time!);
+                                  });
+                                  Slots? slots = controller.slotTime[index];
 
-                                        var bookedSlots = controller
-                                            .acceptPendingData
-                                            .where((element) =>
-                                                element.time == slots.time)
-                                            .toList();
+                                  var bookedSlots = controller.acceptPendingData
+                                      .where(
+                                        (element) => element.time == slots.time,
+                                      )
+                                      .toList();
 
-                                        var bookedSlotCount =
-                                            bookedSlots.length;
-                                        var availableSlot =
-                                            (slots.bookingLimit ?? 0) -
-                                                bookedSlotCount;
-                                        return InkWell(
-                                          onTap: () {
-                                            HapticFeedback.mediumImpact();
-                                            if (bookedSlots.indexWhere(
-                                                    (element) =>
-                                                        element.userId ==
-                                                        PrefService.userId) ==
-                                                -1) {
-                                              (availableSlot) <= 0
-                                                  ? CustomUi.snackBar(
-                                                      iconData: Icons
-                                                          .calendar_month_rounded,
-                                                      message: S
-                                                          .of(context)
-                                                          .slotNotAvailable)
-                                                  : controller.onTimeTap(
-                                                      controller
-                                                          .slotTime[index]);
-                                            } else {
-                                              (availableSlot) <= 0
-                                                  ? () {}
-                                                  : CustomUi.snackBar(
-                                                      iconData: Icons
-                                                          .calendar_month_rounded,
-                                                      message: S
-                                                          .of(context)
-                                                          .youHaveAlreadyBookedThisSlot);
-                                            }
-                                          },
-                                          child: Card(
-                                            elevation:
-                                                controller.selectedSlot == slots
-                                                    ? 0
-                                                    : 0,
-                                            child: Column(
-                                              children: [
-                                                Container(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 20,
-                                                      vertical: 10),
-                                                  alignment: Alignment.center,
-                                                  decoration: BoxDecoration(
-                                                    color: controller
-                                                                .selectedSlot ==
-                                                            slots
-                                                        ? ColorRes.havelockBlue
-                                                        : ColorRes.softPeach,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            5),
-                                                  ),
-                                                  child: Text(
-                                                    CustomUi
-                                                        .convert24HoursInto12Hours(
-                                                            slots.time),
-                                                    style: MyTextStyle.montserratSemiBold(
-                                                        color: (availableSlot) <=
-                                                                0
-                                                            ? ColorRes.nobel
-                                                            : (controller
-                                                                        .selectedSlot ==
-                                                                    slots
-                                                                ? ColorRes.white
-                                                                : ColorRes
-                                                                    .charcoalGrey),
-                                                        size: 16),
-                                                  ),
-                                                ),
-                                                const SizedBox(
-                                                  height: 3,
-                                                ),
-                                                Text(
-                                                  availableSlot <= 0
-                                                      ? S
-                                                          .of(context)
-                                                          .notAvailable
-                                                      : '$availableSlot ${S.of(context).slotsAvailable}',
-                                                  style: TextStyle(
-                                                      color:
-                                                          (availableSlot) <= 0
-                                                              ? ColorRes.nobel
-                                                              : ColorRes
-                                                                  .mediumGreen,
-                                                      fontFamily:
-                                                          FontRes.medium,
-                                                      fontSize: 12),
-                                                )
-                                              ],
+                                  var bookedSlotCount = bookedSlots.length;
+                                  var availableSlot =
+                                      (slots.bookingLimit ?? 0) -
+                                      bookedSlotCount;
+                                  return InkWell(
+                                    onTap: () {
+                                      HapticFeedback.mediumImpact();
+                                      if (bookedSlots.indexWhere(
+                                            (element) =>
+                                                element.userId ==
+                                                PrefService.userId,
+                                          ) ==
+                                          -1) {
+                                        (availableSlot) <= 0
+                                            ? CustomUi.snackBar(
+                                                iconData: Icons
+                                                    .calendar_month_rounded,
+                                                message: S
+                                                    .of(context)
+                                                    .slotNotAvailable,
+                                              )
+                                            : controller.onTimeTap(
+                                                controller.slotTime[index],
+                                              );
+                                      } else {
+                                        (availableSlot) <= 0
+                                            ? () {}
+                                            : CustomUi.snackBar(
+                                                iconData: Icons
+                                                    .calendar_month_rounded,
+                                                message: S
+                                                    .of(context)
+                                                    .youHaveAlreadyBookedThisSlot,
+                                              );
+                                      }
+                                    },
+                                    child: Card(
+                                      elevation:
+                                          controller.selectedSlot == slots
+                                          ? 0
+                                          : 0,
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 20,
+                                              vertical: 10,
+                                            ),
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                              color:
+                                                  controller.selectedSlot ==
+                                                      slots
+                                                  ? ColorRes.crystalBlue
+                                                  : ColorRes.whiteSmoke,
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                            child: Text(
+                                              CustomUi.convert24HoursInto12Hours(
+                                                slots.time,
+                                              ),
+                                              style: MyTextStyle.montserratSemiBold(
+                                                color: (availableSlot) <= 0
+                                                    ? ColorRes.nobel
+                                                    : (controller.selectedSlot ==
+                                                              slots
+                                                          ? ColorRes.white
+                                                          : ColorRes
+                                                                .charcoalGrey),
+                                                size: 16,
+                                              ),
                                             ),
                                           ),
-                                        );
-                                      },
+                                          const SizedBox(height: 3),
+                                          Text(
+                                            availableSlot <= 0
+                                                ? S.of(context).notAvailable
+                                                : '$availableSlot ${S.of(context).slotsAvailable}',
+                                            style: TextStyle(
+                                              color: (availableSlot) <= 0
+                                                  ? ColorRes.nobel
+                                                  : ColorRes.mediumGreen,
+                                              fontFamily: FontRes.medium,
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   );
-                  },
-                ),
-                _topBarTitle(
-                  controller: controller,
-                  title: S.current.appointmentType,
-                ),
-                GetBuilder(
-                  init: controller,
-                  id: kAppointmentType,
-                  builder: (controller) {
-                    return Row(
-                      children: [
-                        _appointmentTypeCard(
+                                },
+                              ),
+                            );
+                    },
+                  ),
+                  _topBarTitle(
+                    controller: controller,
+                    title: S.current.appointmentType,
+                  ),
+                  GetBuilder(
+                    init: controller,
+                    id: kAppointmentType,
+                    builder: (controller) {
+                      return Row(
+                        children: [
+                          _appointmentTypeCard(
                             controller: controller,
                             index: 0,
                             title: S.current.online,
                             isVisible:
                                 controller.doctorData?.onlineConsultation == 1
-                                    ? true
-                                    : false),
-                        _appointmentTypeCard(
+                                ? true
+                                : false,
+                          ),
+                          _appointmentTypeCard(
                             controller: controller,
                             index: 1,
                             title: S.current.clinic,
                             isVisible:
                                 controller.doctorData?.clinicConsultation == 1
-                                    ? true
-                                    : false)
-                      ],
-                    );
-                  },
-                ),
-                _topBarTitle(title: S.current.patient, controller: controller),
-                GetBuilder(
-                  init: controller,
-                  builder: (controller) {
-                    return Container(
-                      width: double.infinity,
-                      height: 50,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                      ),
-                      alignment: addAppointment == 1
-                          ? Alignment.centerLeft
-                          : Alignment.center,
-                      decoration:
-                          const BoxDecoration(color: ColorRes.whiteSmoke),
-                      child: addAppointment == 1
-                          ? Text(
-                              controller.selectedPatient?.fullname ?? '',
-                              style: MyTextStyle.montserratMedium(
-                                  size: 15, color: ColorRes.battleshipGrey),
-                            )
-                          : DropdownButton<Patient>(
-                              isDense: true,
-                              value: controller.selectedPatient,
-                              isExpanded: true,
-                              alignment: Alignment.centerLeft,
-                              onChanged: (value) {
-                                addAppointment == 0
-                                    ? controller.onPatientChange(value)
-                                    : () {};
-                              },
-                              iconSize: 30,
-                              hint: Text(
-                                mySelf,
+                                ? true
+                                : false,
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                  _topBarTitle(
+                    title: S.current.patient,
+                    controller: controller,
+                  ),
+                  GetBuilder(
+                    init: controller,
+                    builder: (controller) {
+                      return Container(
+                        width: double.infinity,
+                        height: 50,
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        alignment: addAppointment == 1
+                            ? Alignment.centerLeft
+                            : Alignment.center,
+                        decoration: const BoxDecoration(
+                          color: ColorRes.whiteSmoke,
+                        ),
+                        child: addAppointment == 1
+                            ? Text(
+                                controller.selectedPatient?.fullname ?? '',
                                 style: MyTextStyle.montserratMedium(
-                                    size: 15, color: ColorRes.battleshipGrey),
-                              ),
-                              items: controller.patientList
-                                  .map<DropdownMenuItem<Patient>>((Patient?
-                                          value) =>
-                                      DropdownMenuItem<Patient>(
+                                  size: 15,
+                                  color: ColorRes.battleshipGrey,
+                                ),
+                              )
+                            : DropdownButton<Patient>(
+                                isDense: true,
+                                value: controller.selectedPatient,
+                                isExpanded: true,
+                                alignment: Alignment.centerLeft,
+                                onChanged: (value) {
+                                  addAppointment == 0
+                                      ? controller.onPatientChange(value)
+                                      : () {};
+                                },
+                                iconSize: 30,
+                                hint: Text(
+                                  mySelf,
+                                  style: MyTextStyle.montserratMedium(
+                                    size: 15,
+                                    color: ColorRes.battleshipGrey,
+                                  ),
+                                ),
+                                items: controller.patientList
+                                    .map<DropdownMenuItem<Patient>>(
+                                      (
+                                        Patient? value,
+                                      ) => DropdownMenuItem<Patient>(
                                         value: value,
                                         child: Text(
                                           value?.fullname ?? '',
                                           style: MyTextStyle.montserratMedium(
-                                              size: 15,
-                                              color: ColorRes.battleshipGrey),
+                                            size: 15,
+                                            color: ColorRes.battleshipGrey,
+                                          ),
                                         ),
-                                      ))
-                                  .toList(),
-                              underline: const SizedBox(),
-                            ),
-                    );
-                  },
-                ),
-                _topBarTitle(
+                                      ),
+                                    )
+                                    .toList(),
+                                underline: const SizedBox(),
+                              ),
+                      );
+                    },
+                  ),
+                  _topBarTitle(
                     title: S.current.explainYourProblemBriefly,
-                    controller: controller),
-                GetBuilder(
-                  init: controller,
-                  builder: (context) {
-                    return Container(
-                      height: 150,
-                      width: double.infinity,
-                      color: ColorRes.whiteSmoke,
-                      child: addAppointment == 1
-                          ? Padding(
-                              padding: const EdgeInsets.all(15),
-                              child: Text(
-                                controller.problemController.text,
+                    controller: controller,
+                  ),
+                  GetBuilder(
+                    init: controller,
+                    builder: (context) {
+                      return Container(
+                        height: 150,
+                        width: double.infinity,
+                        color: ColorRes.whiteSmoke,
+                        child: addAppointment == 1
+                            ? Padding(
+                                padding: const EdgeInsets.all(15),
+                                child: Text(
+                                  controller.problemController.text,
+                                  style: MyTextStyle.montserratMedium(
+                                    size: 15,
+                                    color: ColorRes.battleshipGrey,
+                                  ),
+                                ),
+                              )
+                            : TextField(
+                                controller: controller.problemController,
+                                expands: true,
+                                minLines: null,
+                                maxLines: null,
+                                decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  contentPadding: const EdgeInsets.all(15),
+                                  hintText: S.current.enterHere,
+                                  hintStyle: MyTextStyle.montserratMedium(
+                                    size: 15,
+                                    color: ColorRes.grey.withValues(alpha: 0.7),
+                                  ),
+                                ),
+                                cursorColor: ColorRes.battleshipGrey,
+                                cursorHeight: 15,
                                 style: MyTextStyle.montserratMedium(
                                   size: 15,
                                   color: ColorRes.battleshipGrey,
                                 ),
                               ),
-                            )
-                          : TextField(
-                              controller: controller.problemController,
-                              expands: true,
-                              minLines: null,
-                              maxLines: null,
-                              decoration: InputDecoration(
-                                border: InputBorder.none,
-                                contentPadding: const EdgeInsets.all(15),
-                                hintText: S.current.enterHere,
-                                hintStyle: MyTextStyle.montserratMedium(
-                                  size: 15,
-                                  color: ColorRes.grey.withValues(alpha: 0.7),
-                                ),
+                      );
+                    },
+                  ),
+                  Visibility(
+                    visible:
+                        addAppointment == 1 &&
+                        controller.appointmentData?.documents?.length.toInt() !=
+                            0,
+                    child: _topBarTitle(
+                      title: S.current.attachPhoto,
+                      controller: controller,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 120,
+                    child: Row(
+                      children: [
+                        Visibility(
+                          visible: addAppointment == 0,
+                          child: InkWell(
+                            onTap: controller.onAttachDocument,
+                            child: Container(
+                              height: 100,
+                              width: 100,
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: 10,
                               ),
-                              cursorColor: ColorRes.battleshipGrey,
-                              cursorHeight: 15,
-                              style: MyTextStyle.montserratMedium(
-                                size: 15,
-                                color: ColorRes.battleshipGrey,
+                              padding: const EdgeInsets.all(40),
+                              decoration: BoxDecoration(
+                                color: ColorRes.whiteSmoke,
+                                borderRadius: BorderRadius.circular(14),
                               ),
-                            ),
-                    );
-                  },
-                ),
-                Visibility(
-                  visible: addAppointment == 1 &&
-                      controller.appointmentData?.documents?.length.toInt() !=
-                          0,
-                  child: _topBarTitle(
-                      title: S.current.attachPhoto, controller: controller),
-                ),
-                SizedBox(
-                  height: 120,
-                  child: Row(
-                    children: [
-                      Visibility(
-                        visible: addAppointment == 0,
-                        child: InkWell(
-                          onTap: controller.onAttachDocument,
-                          child: Container(
-                            height: 100,
-                            width: 100,
-                            margin: const EdgeInsets.symmetric(horizontal: 10),
-                            padding: const EdgeInsets.all(40),
-                            decoration: BoxDecoration(
-                              color: ColorRes.whiteSmoke,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Image.asset(
-                              AssetRes.messageAddBox,
-                              color: ColorRes.darkJungleGreen,
+                              child: Image.asset(
+                                AssetRes.messageAddBox,
+                                color: ColorRes.darkJungleGreen,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      Expanded(
-                        child: SizedBox(
-                          height: 100,
-                          child: GetBuilder(
-                            id: kAttachDocument,
-                            init: controller,
-                            builder: (context) {
-                              return addAppointment == 1
-                                  ? ListView.builder(
-                                      scrollDirection: Axis.horizontal,
-                                      itemCount: controller.appointmentData
-                                              ?.documents?.length ??
-                                          0,
-                                      itemBuilder: (context, index) {
-                                        return Container(
-                                          margin: const EdgeInsets.symmetric(
-                                              horizontal: 2),
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                            child: CachedNetworkImage(
-                                              imageUrl:
-                                                  '${ConstRes.itemBaseURL}${controller.appointmentData?.documents?[index].image}',
-                                              fit: BoxFit.cover,
-                                              width: 100,
-                                              height: 100,
-                                              errorWidget:
-                                                  (context, url, error) {
-                                                return Container();
-                                              },
+                        Expanded(
+                          child: SizedBox(
+                            height: 100,
+                            child: GetBuilder(
+                              id: kAttachDocument,
+                              init: controller,
+                              builder: (context) {
+                                return addAppointment == 1
+                                    ? ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount:
+                                            controller
+                                                .appointmentData
+                                                ?.documents
+                                                ?.length ??
+                                            0,
+                                        itemBuilder: (context, index) {
+                                          return Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              horizontal: 2,
                                             ),
-                                          ),
-                                        );
-                                      },
-                                    )
-                                  : controller.imageFileList == null ||
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              child: CachedNetworkImage(
+                                                imageUrl:
+                                                    '${ConstRes.itemBaseURL}${controller.appointmentData?.documents?[index].image}',
+                                                fit: BoxFit.cover,
+                                                width: 100,
+                                                height: 100,
+                                                errorWidget:
+                                                    (context, url, error) {
+                                                      return Container();
+                                                    },
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      )
+                                    : controller.imageFileList == null ||
                                           controller.imageFileList!.isEmpty
-                                      ? const SizedBox()
-                                      : ListView.builder(
-                                          scrollDirection: Axis.horizontal,
-                                          itemCount: controller
-                                                  .imageFileList?.length ??
-                                              0,
-                                          itemBuilder: (context, index) {
-                                            return InkWell(
-                                              onTap: () => controller
-                                                  .onImageDelete(controller
-                                                      .imageFileList?[index]),
-                                              child: Stack(
-                                                alignment: Alignment.center,
-                                                children: [
-                                                  Container(
-                                                    margin: const EdgeInsets
-                                                        .symmetric(
-                                                        horizontal: 2),
-                                                    child: ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10),
-                                                      child: Image.file(
-                                                        controller.imageFileList?[
-                                                                index] ??
-                                                            File(''),
-                                                        fit: BoxFit.cover,
-                                                        width: 100,
-                                                        height: 100,
+                                    ? const SizedBox()
+                                    : ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount:
+                                            controller.imageFileList?.length ??
+                                            0,
+                                        itemBuilder: (context, index) {
+                                          return InkWell(
+                                            onTap: () =>
+                                                controller.onImageDelete(
+                                                  controller
+                                                      .imageFileList?[index],
+                                                ),
+                                            child: Stack(
+                                              alignment: Alignment.center,
+                                              children: [
+                                                Container(
+                                                  margin:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 2,
                                                       ),
+                                                  child: ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          10,
+                                                        ),
+                                                    child: Image.file(
+                                                      controller
+                                                              .imageFileList?[index] ??
+                                                          File(''),
+                                                      fit: BoxFit.cover,
+                                                      width: 100,
+                                                      height: 100,
                                                     ),
                                                   ),
-                                                  const Icon(
-                                                    Icons.delete_rounded,
-                                                    color: ColorRes.whiteSmoke,
-                                                  )
-                                                ],
-                                              ),
-                                            );
-                                          },
-                                        );
-                            },
+                                                ),
+                                                const Icon(
+                                                  Icons.delete_rounded,
+                                                  color: ColorRes.whiteSmoke,
+                                                ),
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      );
+                              },
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-              ],
-            ),
-          )),
-          InkWell(
-            onTap: addAppointment == 1
-                ? controller.onRescheduleTap
-                : controller.onMakePaymentClick,
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              decoration: const BoxDecoration(
-                gradient: MyTextStyle.linearTopGradient,
-              ),
-              alignment: Alignment.center,
-              child: SafeArea(
-                top: false,
-                child: Text(
-                  addAppointment == 0
-                      ? S.current.makePayment
-                      : S.current.reschedule,
-                  style: MyTextStyle.montserratSemiBold(
-                      size: 17, color: ColorRes.white),
-                ),
+                  const SizedBox(height: 20),
+                ],
               ),
             ),
-          )
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 8, bottom: 12),
+            child: TextButtonCustom(
+              onPressed: addAppointment == 1
+                  ? controller.onRescheduleTap
+                  : controller.onMakePaymentClick,
+              title: addAppointment == 0
+                  ? S.current.makePayment
+                  : S.current.reschedule,
+              titleColor: ColorRes.white,
+              backgroundColor: ColorRes.crystalBlue,
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _topBarTitle(
-      {required String title,
-      bool isDateVisible = false,
-      double topPadding = 10,
-      double bottomPadding = 10,
-      required SelectDateTimeScreenController controller}) {
+  Widget _topBarTitle({
+    required String title,
+    bool isDateVisible = false,
+    double topPadding = 10,
+    double bottomPadding = 10,
+    required SelectDateTimeScreenController controller,
+  }) {
     return Container(
       padding: EdgeInsets.only(
-          left: 15, right: 15, top: topPadding, bottom: bottomPadding),
+        left: 20,
+        right: 20,
+        top: topPadding + 6,
+        bottom: bottomPadding,
+      ),
       child: Row(
         children: [
           Expanded(
             child: Text(
               title,
-              style: MyTextStyle.montserratRegular(
-                size: 15,
-                color: ColorRes.battleshipGrey,
+              style: MyTextStyle.montserratBold(
+                size: 16,
+                color: ColorRes.charcoalGrey,
               ),
             ),
           ),
@@ -613,8 +639,8 @@ class SelectDateTimeScreen extends StatelessWidget {
                   child: Text(
                     '${DateFormat(mmmm).format(DateTime(controller.year, controller.month))} ${controller.year}',
                     style: MyTextStyle.montserratSemiBold(
-                      size: 15,
-                      color: ColorRes.charcoalGrey,
+                      size: 14,
+                      color: ColorRes.havelockBlue,
                     ),
                   ),
                 );
@@ -626,11 +652,12 @@ class SelectDateTimeScreen extends StatelessWidget {
     );
   }
 
-  Widget _appointmentTypeCard(
-      {required SelectDateTimeScreenController controller,
-      required int index,
-      required String title,
-      required bool isVisible}) {
+  Widget _appointmentTypeCard({
+    required SelectDateTimeScreenController controller,
+    required int index,
+    required String title,
+    required bool isVisible,
+  }) {
     return Visibility(
       visible: isVisible,
       child: InkWell(
@@ -643,22 +670,23 @@ class SelectDateTimeScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(30),
           ),
           child: Container(
-            height: 35,
+            height: 42,
             padding: const EdgeInsets.symmetric(horizontal: 20),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: controller.selectedAppointmentType == index
-                  ? ColorRes.havelockBlue
-                  : ColorRes.softPeach,
+                  ? ColorRes.crystalBlue
+                  : ColorRes.whiteSmoke,
               borderRadius: BorderRadius.circular(30),
             ),
             child: Text(
               title,
               style: MyTextStyle.montserratSemiBold(
-                  color: controller.selectedAppointmentType == index
-                      ? ColorRes.white
-                      : ColorRes.charcoalGrey,
-                  size: 16),
+                color: controller.selectedAppointmentType == index
+                    ? ColorRes.white
+                    : ColorRes.charcoalGrey,
+                size: 16,
+              ),
             ),
           ),
         ),

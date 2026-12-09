@@ -13,10 +13,7 @@ import 'package:patient_flutter/utils/update_res.dart';
 class CouponSheet extends StatelessWidget {
   final Function(CouponData? coupon) onCouponTap;
 
-  const CouponSheet({
-    super.key,
-    required this.onCouponTap,
-  });
+  const CouponSheet({super.key, required this.onCouponTap});
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +22,9 @@ class CouponSheet extends StatelessWidget {
       padding: const EdgeInsets.only(left: 15, right: 15, top: 25, bottom: 10),
       margin: EdgeInsets.only(top: AppBar().preferredSize.height * 2),
       decoration: const BoxDecoration(
-          color: ColorRes.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(25))),
+        color: ColorRes.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
+      ),
       child: Column(
         children: [
           Row(
@@ -39,20 +37,22 @@ class CouponSheet extends StatelessWidget {
                     Text(
                       S.current.applyCoupon,
                       style: MyTextStyle.montserratExtraBold(
-                          size: 20, color: ColorRes.charcoalGrey),
+                        size: 20,
+                        color: ColorRes.charcoalGrey,
+                      ),
                     ),
-                    const SizedBox(
-                      height: 7,
-                    ),
+                    const SizedBox(height: 7),
                     Text(
                       S.current.tapOnACouponEtc,
                       style: MyTextStyle.montserratLight(
-                          size: 16, color: ColorRes.davyGrey),
+                        size: 16,
+                        color: ColorRes.davyGrey,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const CloseButtonCustom()
+              const CloseButtonCustom(),
             ],
           ),
           Expanded(
@@ -82,11 +82,13 @@ class CouponSheet extends StatelessWidget {
                                     child: Container(
                                       width: double.infinity,
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 30, vertical: 15),
+                                        horizontal: 30,
+                                        vertical: 15,
+                                      ),
                                       decoration: BoxDecoration(
-                                          color: ColorRes.snowDrift,
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
+                                        color: ColorRes.snowDrift,
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
                                       child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
@@ -102,11 +104,12 @@ class CouponSheet extends StatelessWidget {
                                                   maxLines: 1,
                                                   overflow:
                                                       TextOverflow.ellipsis,
-                                                  style: MyTextStyle
-                                                      .montserratBold(
-                                                          size: 17,
-                                                          color: ColorRes
-                                                              .davyGrey),
+                                                  style:
+                                                      MyTextStyle.montserratBold(
+                                                        size: 17,
+                                                        color:
+                                                            ColorRes.davyGrey,
+                                                      ),
                                                 ),
                                               ),
                                               Text(
@@ -116,10 +119,10 @@ class CouponSheet extends StatelessWidget {
                                                 overflow: TextOverflow.ellipsis,
                                                 style:
                                                     MyTextStyle.montserratBold(
-                                                        size: 19,
-                                                        color:
-                                                            ColorRes.tuftsBlue),
-                                              )
+                                                      size: 19,
+                                                      color: ColorRes.tuftsBlue,
+                                                    ),
+                                              ),
                                             ],
                                           ),
                                           Text(
@@ -128,12 +131,11 @@ class CouponSheet extends StatelessWidget {
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: MyTextStyle.montserratLight(
-                                                size: 13,
-                                                color: ColorRes.battleshipGrey),
+                                              size: 13,
+                                              color: ColorRes.battleshipGrey,
+                                            ),
                                           ),
-                                          const SizedBox(
-                                            height: 7,
-                                          ),
+                                          const SizedBox(height: 7),
                                           Text(
                                             coupons?.description ?? '',
                                             maxLines: 2,
@@ -142,7 +144,7 @@ class CouponSheet extends StatelessWidget {
                                               size: 14,
                                               color: ColorRes.battleshipGrey,
                                             ),
-                                          )
+                                          ),
                                         ],
                                       ),
                                     ),
@@ -159,8 +161,9 @@ class CouponSheet extends StatelessWidget {
                                         height: 50,
                                         width: 30,
                                         decoration: const BoxDecoration(
-                                            color: Colors.white,
-                                            shape: BoxShape.circle),
+                                          color: Colors.white,
+                                          shape: BoxShape.circle,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -176,8 +179,9 @@ class CouponSheet extends StatelessWidget {
                                         height: 50,
                                         width: 30,
                                         decoration: const BoxDecoration(
-                                            color: Colors.white,
-                                            shape: BoxShape.circle),
+                                          color: Colors.white,
+                                          shape: BoxShape.circle,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -189,7 +193,7 @@ class CouponSheet extends StatelessWidget {
                       );
               },
             ),
-          )
+          ),
         ],
       ),
     );

@@ -35,18 +35,20 @@ class ProfileScreenController extends GetxController {
     ApiService.instance
         .updateUserDetails(isNotification: isNotification ? 1 : 0)
         .then((value) {
-      if (value.status == true) {
-        // Mise à jour réussie, aucune action supplémentaire requise
-      } else {
-        // Mise à jour échouée, inverser à nouveau la valeur de la notification
-        isNotification = !isNotification;
-        update([
-          kNotificationUpdate
-        ]); // Mettre à jour l'état pour refléter le changement
-        CustomUi.snackBar(
-            iconData: Icons.error_rounded, message: value.message);
-      }
-    });
+          if (value.status == true) {
+            // Mise à jour réussie, aucune action supplémentaire requise
+          } else {
+            // Mise à jour échouée, inverser à nouveau la valeur de la notification
+            isNotification = !isNotification;
+            update([
+              kNotificationUpdate,
+            ]); // Mettre à jour l'état pour refléter le changement
+            CustomUi.snackBar(
+              iconData: Icons.error_rounded,
+              message: value.message,
+            );
+          }
+        });
   }
 
   void prefData() async {
@@ -70,13 +72,16 @@ class ProfileScreenController extends GetxController {
         PrefService.userId = -1;
         PrefService.identity = '';
         CustomUi.snackBar(
-            iconData: Icons.logout_rounded,
-            message: value.message,
-            positive: true);
+          iconData: Icons.logout_rounded,
+          message: value.message,
+          positive: true,
+        );
         Get.offAll(() => const SplashScreen());
       } else {
         CustomUi.snackBar(
-            iconData: Icons.logout_rounded, message: value.message);
+          iconData: Icons.logout_rounded,
+          message: value.message,
+        );
       }
     });
   }
@@ -95,14 +100,17 @@ class ProfileScreenController extends GetxController {
         PrefService.identity = '';
         Get.back();
         CustomUi.snackBar(
-            message: value.message ?? '',
-            iconData: Icons.delete_rounded,
-            positive: true);
+          message: value.message ?? '',
+          iconData: Icons.delete_rounded,
+          positive: true,
+        );
         Get.offAll(() => const SplashScreen());
       } else {
         Get.back();
         CustomUi.snackBar(
-            message: value.message ?? '', iconData: Icons.delete_rounded);
+          message: value.message ?? '',
+          iconData: Icons.delete_rounded,
+        );
       }
     });
   }
@@ -116,20 +124,26 @@ class ProfileScreenController extends GetxController {
         .collection(FirebaseRes.userList)
         .get()
         .then((value) {
-      for (var element in value.docs) {
-        db
-            .collection(FirebaseRes.userChatList)
-            .doc(element.id)
-            .collection(FirebaseRes.userList)
-            .doc(patientId)
-            .update({FirebaseRes.isDeleted: true, FirebaseRes.deletedId: time});
-        db
-            .collection(FirebaseRes.userChatList)
-            .doc(patientId)
-            .collection(FirebaseRes.userList)
-            .doc(element.id)
-            .update({FirebaseRes.isDeleted: true, FirebaseRes.deletedId: time});
-      }
-    });
+          for (var element in value.docs) {
+            db
+                .collection(FirebaseRes.userChatList)
+                .doc(element.id)
+                .collection(FirebaseRes.userList)
+                .doc(patientId)
+                .update({
+                  FirebaseRes.isDeleted: true,
+                  FirebaseRes.deletedId: time,
+                });
+            db
+                .collection(FirebaseRes.userChatList)
+                .doc(patientId)
+                .collection(FirebaseRes.userList)
+                .doc(element.id)
+                .update({
+                  FirebaseRes.isDeleted: true,
+                  FirebaseRes.deletedId: time,
+                });
+          }
+        });
   }
 }

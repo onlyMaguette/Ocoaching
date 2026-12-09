@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:patient_flutter/common/pressable.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
+/// En-tête des écrans secondaires : bouton retour arrondi, titre centré.
 class TopBarArea extends StatelessWidget {
   final String title;
   final Function()? onQrCodeTap;
@@ -19,72 +21,85 @@ class TopBarArea extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: ColorRes.whiteSmoke,
-      padding: const EdgeInsets.symmetric(vertical: 15),
+      decoration: const BoxDecoration(
+        color: ColorRes.white,
+        border: Border(bottom: BorderSide(color: ColorRes.mercury)),
+      ),
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
       child: SafeArea(
         bottom: false,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Align(
-              alignment: Directionality.of(context) == TextDirection.rtl
-                  ? Alignment.centerRight
-                  : Alignment.centerLeft,
-              child: InkWell(
-                onTap: () {
-                  Get.back();
-                },
-                child: Container(
-                  margin: EdgeInsets.only(
-                      right: Directionality.of(context) == TextDirection.rtl
-                          ? 10
-                          : 0,
-                      left: Directionality.of(context) == TextDirection.rtl
-                          ? 0
-                          : 10),
-                  child: const Icon(
-                    Icons.arrow_back_rounded,
+        child: SizedBox(
+          height: 44,
+          child: Row(
+            children: [
+              TopBarIconButton(
+                icon: Icons.arrow_back_ios_new_rounded,
+                iconSize: 17,
+                onTap: () => Get.back(),
+                semanticLabel: MaterialLocalizations.of(
+                  context,
+                ).backButtonTooltip,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: MyTextStyle.montserratBold(
+                    size: 17,
+                    color: ColorRes.charcoalGrey,
                   ),
                 ),
               ),
-            ),
-            Text(
-              title,
-              style: MyTextStyle.montserratBold(
-                size: 17,
-                color: ColorRes.charcoalGrey,
-              ),
-            ),
-            Visibility(
-              visible: isQrCodeVisible,
-              child: Align(
-                alignment: Directionality.of(context) == TextDirection.rtl
-                    ? Alignment.centerLeft
-                    : Alignment.centerRight,
-                child: InkWell(
-                  onTap: onQrCodeTap,
-                  child: Container(
-                    height: 36,
-                    width: 36,
-                    margin: EdgeInsets.only(
-                        right: Directionality.of(context) == TextDirection.rtl
-                            ? 0
-                            : 10,
-                        left: Directionality.of(context) == TextDirection.rtl
-                            ? 0
-                            : 10),
-                    decoration: BoxDecoration(
-                        color: ColorRes.silver.withValues(alpha: 0.21),
-                        shape: BoxShape.circle),
-                    child: const Icon(
-                      Icons.qr_code_2,
-                      color: ColorRes.charcoalGrey,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+              const SizedBox(width: 8),
+              isQrCodeVisible
+                  ? TopBarIconButton(
+                      icon: Icons.qr_code_2_rounded,
+                      onTap: onQrCodeTap,
+                    )
+                  : const SizedBox(width: 44),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bouton icône rond utilisé dans les en-têtes.
+class TopBarIconButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback? onTap;
+  final double iconSize;
+  final Color color;
+  final Color background;
+  final String? semanticLabel;
+
+  const TopBarIconButton({
+    super.key,
+    required this.icon,
+    this.onTap,
+    this.iconSize = 21,
+    this.color = ColorRes.charcoalGrey,
+    this.background = ColorRes.whiteSmoke,
+    this.semanticLabel,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      child: Pressable(
+        onTap: onTap,
+        scale: 0.9,
+        child: Container(
+          height: 44,
+          width: 44,
+          decoration: BoxDecoration(color: background, shape: BoxShape.circle),
+          child: Icon(icon, size: iconSize, color: color),
         ),
       ),
     );

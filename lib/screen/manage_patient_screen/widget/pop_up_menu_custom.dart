@@ -14,26 +14,17 @@ class PopUpMenuCustom extends StatelessWidget {
       color: ColorRes.whiteSmoke,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(15),
-            bottomLeft: Radius.circular(15),
-            bottomRight: Radius.circular(15)),
+          topLeft: Radius.circular(18),
+          bottomLeft: Radius.circular(18),
+          bottomRight: Radius.circular(18),
+        ),
       ),
       onSelected: onSelectedChange,
       itemBuilder: (context) => [
-        PopupMenuItem(
-          value: 0,
-          child: Text(S.current.edit),
-        ),
-        PopupMenuItem(
-          value: 1,
-          child: Text(S.current.delete),
-        ),
+        PopupMenuItem(value: 0, child: Text(S.current.edit)),
+        PopupMenuItem(value: 1, child: Text(S.current.delete)),
       ],
-      child: Image.asset(
-        AssetRes.icMore,
-        width: 18,
-        color: ColorRes.tuftsBlue,
-      ),
+      child: Image.asset(AssetRes.icMore, width: 18, color: ColorRes.tuftsBlue),
     );
   }
 }

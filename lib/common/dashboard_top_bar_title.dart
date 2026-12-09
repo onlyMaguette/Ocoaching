@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/common/brand_mark.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
+/// En-tête des onglets principaux : grand titre aligné à gauche et monogramme.
 class DashboardTopBarTitle extends StatelessWidget {
   final String title;
 
@@ -10,26 +12,35 @@ class DashboardTopBarTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(15),
       width: double.infinity,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Colors.white, // Bleu clair
-            ColorRes.crystalBlue, // Bleu foncé
-          ],
-        ),
-      ),
+      color: ColorRes.snowDrift,
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
       child: SafeArea(
         bottom: false,
-        child: Text(
-          title.toUpperCase(),
-          style: MyTextStyle.montserratBold(
-            size: 17,
-            color: ColorRes.charcoalGrey,
-          ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: MyTextStyle.montserratExtraBold(
+                  size: 26,
+                  color: ColorRes.charcoalGrey,
+                ),
+              ),
+            ),
+            Container(
+              height: 40,
+              width: 40,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                color: ColorRes.crystalBlue,
+                shape: BoxShape.circle,
+              ),
+              child: const BrandMark(size: 22),
+            ),
+          ],
         ),
       ),
     );

@@ -33,7 +33,8 @@ class DoctorProfileCard extends StatelessWidget {
       decoration: cardColor
           ? BoxDecoration(
               color: ColorRes.whiteSmoke,
-              borderRadius: BorderRadius.circular(10))
+              borderRadius: BorderRadius.circular(14),
+            )
           : const BoxDecoration(),
       padding: const EdgeInsets.all(10),
       child: Column(
@@ -55,9 +56,7 @@ class DoctorProfileCard extends StatelessWidget {
                   },
                 ),
               ),
-              const SizedBox(
-                width: 10,
-              ),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,12 +64,11 @@ class DoctorProfileCard extends StatelessWidget {
                     Text(
                       doctor?.name ?? S.current.unKnown,
                       style: MyTextStyle.montserratExtraBold(
-                              size: nameSize, color: ColorRes.black)
-                          .copyWith(overflow: TextOverflow.ellipsis),
+                        size: nameSize,
+                        color: ColorRes.black,
+                      ).copyWith(overflow: TextOverflow.ellipsis),
                     ),
-                    SizedBox(
-                      height: (nameSize - 11),
-                    ),
+                    SizedBox(height: (nameSize - 11)),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -79,39 +77,35 @@ class DoctorProfileCard extends StatelessWidget {
                           width: (nameSize),
                           height: (nameSize),
                         ),
-                        const SizedBox(
-                          width: 5,
-                        ),
+                        const SizedBox(width: 5),
                         Expanded(
                           child: Text(
                             doctor?.designation ?? '',
                             style: MyTextStyle.montserratRegular(
-                                size: (nameSize - 6),
-                                color: ColorRes.havelockBlue),
+                              size: (nameSize - 6),
+                              color: ColorRes.havelockBlue,
+                            ),
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: (nameSize - 11),
-                    ),
+                    SizedBox(height: (nameSize - 11)),
                     Text(
                       doctor?.degrees ?? '',
                       style: MyTextStyle.montserratRegular(
-                          size: (nameSize - 7), color: ColorRes.battleshipGrey),
+                        size: (nameSize - 7),
+                        color: ColorRes.battleshipGrey,
+                      ),
                     ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
           Visibility(
             visible: isDividerVisible,
-            child: const Divider(
-              thickness: 0.5,
-              color: ColorRes.lightGrey,
-            ),
-          )
+            child: const Divider(thickness: 0.5, color: ColorRes.lightGrey),
+          ),
         ],
       ),
     );

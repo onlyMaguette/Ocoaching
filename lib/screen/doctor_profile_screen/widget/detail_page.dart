@@ -5,6 +5,7 @@ import 'package:patient_flutter/model/doctor/fetch_doctor.dart';
 import 'package:patient_flutter/screen/doctor_profile_screen/doctor_profile_screen_controller.dart';
 import 'package:patient_flutter/screen/doctor_profile_screen/widget/languages.dart';
 import 'package:patient_flutter/screen/doctor_profile_screen/widget/service_location.dart';
+import 'package:patient_flutter/utils/app_theme.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/font_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
@@ -19,13 +20,9 @@ class DetailPage extends StatelessWidget {
     return Column(
       children: [
         AboutDr(doctorData: controller.doctorData),
-        const SizedBox(
-          height: 10,
-        ),
+        const SizedBox(height: 10),
         Languages(doctorData: controller.doctorData),
-        const SizedBox(
-          height: 10,
-        ),
+        const SizedBox(height: 10),
         Expertise(
           title: S.current.services,
           showMore: controller.isServiceShowMore,
@@ -33,9 +30,7 @@ class DetailPage extends StatelessWidget {
           services: controller.doctorData?.services,
           noData: S.current.noServiceAvailable,
         ),
-        const SizedBox(
-          height: 10,
-        ),
+        const SizedBox(height: 10),
         Expertise(
           title: S.current.expertise,
           showMore: controller.isExpertiseShowMore,
@@ -43,13 +38,9 @@ class DetailPage extends StatelessWidget {
           services: controller.doctorData?.expertise,
           noData: S.current.noExpertiseAvailable,
         ),
-        const SizedBox(
-          height: 10,
-        ),
+        const SizedBox(height: 10),
         ServiceLocation(controller: controller),
-        const SizedBox(
-          height: 10,
-        ),
+        const SizedBox(height: 10),
       ],
     );
   }
@@ -63,28 +54,29 @@ class AboutDr extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.snowDrift,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: AppDecor.card(radius: 20),
+      clipBehavior: Clip.antiAlias,
       width: double.infinity,
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(
-            height: 5,
-          ),
+          const SizedBox(height: 5),
           Text(
             S.current.aboutDr,
             style: MyTextStyle.montserratSemiBold(
-                    size: 13, color: ColorRes.charcoalGrey)
-                .copyWith(letterSpacing: 0.5),
+              size: 13,
+              color: ColorRes.charcoalGrey,
+            ).copyWith(letterSpacing: 0.5),
           ),
-          const SizedBox(
-            height: 10,
-          ),
+          const SizedBox(height: 10),
           Text(
             doctorData?.aboutYouself ?? '',
             style: MyTextStyle.montserratRegular(
-                color: ColorRes.battleshipGrey, size: 15),
+              color: ColorRes.battleshipGrey,
+              size: 15,
+            ),
           ),
         ],
       ),
@@ -111,33 +103,30 @@ class Expertise extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.snowDrift,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: AppDecor.card(radius: 20),
+      clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(
-            height: 5,
-          ),
+          const SizedBox(height: 5),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: Text(
               title,
               style: MyTextStyle.montserratSemiBold(
-                      size: 14, color: ColorRes.charcoalGrey)
-                  .copyWith(letterSpacing: 1),
+                size: 14,
+                color: ColorRes.charcoalGrey,
+              ).copyWith(letterSpacing: 1),
             ),
           ),
-          const SizedBox(
-            height: 10,
-          ),
+          const SizedBox(height: 10),
           _textCard(noData),
-          const SizedBox(
-            height: 10,
-          ),
+          const SizedBox(height: 10),
           Visibility(
             visible: (services?.length ?? 0) > 4 ? true : false,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: InkWell(
                 onTap: onTap,
                 child: Text(
@@ -145,18 +134,17 @@ class Expertise extends StatelessWidget {
                       ? S.current.less
                       : "+${(services?.length ?? 0) - 4} ${S.current.more}",
                   style: const TextStyle(
-                      fontFamily: FontRes.semiBold,
-                      fontSize: 15,
-                      color: ColorRes.havelockBlue),
+                    fontFamily: FontRes.semiBold,
+                    fontSize: 15,
+                    color: ColorRes.havelockBlue,
+                  ),
                 ),
               ),
             ),
           ),
           Visibility(
             visible: (services?.length ?? 0) > 4 ? true : false,
-            child: const SizedBox(
-              height: 10,
-            ),
+            child: const SizedBox(height: 10),
           ),
         ],
       ),
@@ -165,26 +153,28 @@ class Expertise extends StatelessWidget {
 
   Widget _textCard(String noData) {
     return services == null || services!.isEmpty
-        ? CustomUi.noData(title: noData)
+        ? CustomUi.noData(title: noData, compact: true)
         : ListView.builder(
             primary: false,
             shrinkWrap: true,
             physics: const ClampingScrollPhysics(),
             padding: EdgeInsets.zero,
-            itemCount:
-                showMore && (services?.length ?? 0) > 4 ? 4 : services?.length,
+            itemCount: showMore && (services?.length ?? 0) > 4
+                ? 4
+                : services?.length,
             itemBuilder: (context, index) {
               Services? service = services?[index];
               return Container(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 14,
+                  horizontal: 16,
+                ),
                 decoration: BoxDecoration(
-                  color:
-                      index % 2 == 0 ? ColorRes.whiteSmoke : ColorRes.snowDrift,
+                  color: index % 2 == 0
+                      ? ColorRes.whiteSmoke
+                      : ColorRes.snowDrift,
                 ),
-                child: Text(
-                  service?.title ?? '',
-                ),
+                child: Text(service?.title ?? ''),
               );
             },
           );

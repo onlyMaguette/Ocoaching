@@ -60,7 +60,7 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
             Container(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(14),
               ),
               margin: const EdgeInsets.symmetric(horizontal: 10),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -71,9 +71,10 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                       Text(
                         S.of(context).selectMonth,
                         style: const TextStyle(
-                            color: ColorRes.tuftsBlue,
-                            fontSize: 18,
-                            fontFamily: FontRes.semiBold),
+                          color: ColorRes.tuftsBlue,
+                          fontSize: 18,
+                          fontFamily: FontRes.semiBold,
+                        ),
                       ),
                       const Spacer(),
                       InkWell(
@@ -96,9 +97,7 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         child: Text(
                           year.toString(),
-                          style: const TextStyle(
-                            color: ColorRes.tuftsBlue,
-                          ),
+                          style: const TextStyle(color: ColorRes.tuftsBlue),
                         ),
                       ),
                       InkWell(
@@ -121,15 +120,13 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                       ),
                     ],
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   GridView(
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 6,
-                      childAspectRatio: 1 / .6,
-                    ),
+                          crossAxisCount: 6,
+                          childAspectRatio: 1 / .6,
+                        ),
                     shrinkWrap: true,
                     children: List.generate(
                       months.length,
@@ -163,9 +160,7 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                       ),
                     ),
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
+                  const SizedBox(height: 15),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -185,15 +180,14 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                           child: Text(
                             S.of(context).cancel,
                             style: const TextStyle(
-                                color: ColorRes.battleshipGrey,
-                                fontSize: 16,
-                                fontFamily: FontRes.semiBold),
+                              color: ColorRes.battleshipGrey,
+                              fontSize: 16,
+                              fontFamily: FontRes.semiBold,
+                            ),
                           ),
                         ),
                       ),
-                      const SizedBox(
-                        width: 10,
-                      ),
+                      const SizedBox(width: 10),
                       InkWell(
                         onTap: () {
                           if (DateTime.now().month <= selectedIndex + 1) {
@@ -201,8 +195,9 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                             Get.back();
                           } else {
                             CustomUi.snackBar(
-                                message: S.current.thisMonthNowAllow,
-                                iconData: Icons.today_rounded);
+                              message: S.current.thisMonthNowAllow,
+                              iconData: Icons.today_rounded,
+                            );
                           }
                         },
                         child: Container(
@@ -217,9 +212,10 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                           child: Text(
                             S.of(context).done,
                             style: const TextStyle(
-                                color: ColorRes.white,
-                                fontSize: 16,
-                                fontFamily: FontRes.semiBold),
+                              color: ColorRes.white,
+                              fontSize: 16,
+                              fontFamily: FontRes.semiBold,
+                            ),
                           ),
                         ),
                       ),

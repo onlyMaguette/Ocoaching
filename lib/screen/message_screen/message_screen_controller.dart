@@ -38,17 +38,18 @@ class MessageScreenController extends GetxController {
         .orderBy(FirebaseRes.time, descending: true)
         .where(FirebaseRes.isDeleted, isEqualTo: false)
         .withConverter(
-            fromFirestore: Conversation.fromFirestore,
-            toFirestore: (Conversation value, options) => value.toFirestore())
+          fromFirestore: Conversation.fromFirestore,
+          toFirestore: (Conversation value, options) => value.toFirestore(),
+        )
         .snapshots()
         .listen((element) {
-      userList = [];
-      for (int i = 0; i < element.docs.length; i++) {
-        userList.add(element.docs[i].data());
-      }
-      isLoading = false;
-      update();
-    });
+          userList = [];
+          for (int i = 0; i < element.docs.length; i++) {
+            userList.add(element.docs[i].data());
+          }
+          isLoading = false;
+          update();
+        });
   }
 
   void onLongPress(Conversation? conversation) {
@@ -66,9 +67,10 @@ class MessageScreenController extends GetxController {
               .collection(FirebaseRes.userList)
               .doc(conversation?.user?.userIdentity)
               .update({
-            FirebaseRes.isDeleted: true,
-            FirebaseRes.deletedId: '${DateTime.now().millisecondsSinceEpoch}',
-          });
+                FirebaseRes.isDeleted: true,
+                FirebaseRes.deletedId:
+                    '${DateTime.now().millisecondsSinceEpoch}',
+              });
         },
       ),
     );

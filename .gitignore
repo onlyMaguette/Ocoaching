@@ -47,9 +47,7 @@ app.*.map.json
 # Identifiants privés (Twilio, Infobip…) : ne jamais les envoyer sur GitHub
 /lib/utils/secrets.dart
 
+# Dossiers générés / SDK local
 /android/build/
 /ios/build/
 .fvm/flutter_sdk
-
-.fvm/
-.flutter-plugins

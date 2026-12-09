@@ -127,34 +127,36 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
+  # Typographie Ocoaching : Plus Jakarta Sans (SIL OFL 1.1, voir assets/fonts).
+  # Les noms de familles historiques sont conservés pour tout le code existant.
   fonts:
     - family: black
       fonts:
-        - asset: assets/fonts/Roboto-Black.ttf
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
     - family: bold
       fonts:
-        - asset: assets/fonts/Roboto-Bold.ttf
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
     - family: extraBold
       fonts:
-        - asset: assets/fonts/Roboto-Bold.ttf
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
     - family: extraLight
       fonts:
-        - asset: assets/fonts/Roboto-Light.ttf
+        - asset: assets/fonts/PlusJakartaSans-ExtraLight.ttf
     - family: light
       fonts:
-        - asset: assets/fonts/Roboto-Light.ttf
+        - asset: assets/fonts/PlusJakartaSans-Light.ttf
     - family: medium
       fonts:
-        - asset: assets/fonts/Roboto-Medium.ttf
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
     - family: regular
       fonts:
-        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
     - family: semiBold
       fonts:
-        - asset: assets/fonts/Roboto-Medium.ttf
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
     - family: thin
       fonts:
-        - asset: assets/fonts/Roboto-Thin.ttf
+        - asset: assets/fonts/PlusJakartaSans-ExtraLight.ttf
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
 flutter_intl:

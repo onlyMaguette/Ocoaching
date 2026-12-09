@@ -24,9 +24,10 @@ class AppointmentDetailList extends StatelessWidget {
           title: Text(
             S.current.appointmentDetails,
             style: const TextStyle(
-                fontFamily: FontRes.medium,
-                color: ColorRes.charcoalGrey,
-                fontSize: 14),
+              fontFamily: FontRes.medium,
+              color: ColorRes.charcoalGrey,
+              fontSize: 14,
+            ),
           ),
           collapsedBackgroundColor: ColorRes.whiteSmoke,
           iconColor: ColorRes.davyGrey,
@@ -48,8 +49,9 @@ class AppointmentDetailList extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     margin: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
-                        color: ColorRes.whiteSmoke,
-                        borderRadius: BorderRadius.circular(10)),
+                      color: ColorRes.whiteSmoke,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
@@ -60,7 +62,8 @@ class AppointmentDetailList extends StatelessWidget {
                         BookingTopCard(
                           title: S.current.time,
                           value: CustomUi.convert24HoursInto12Hours(
-                              appointmentData?.time),
+                            appointmentData?.time,
+                          ),
                         ),
                         BookingTopCard(
                           title: S.current.type,
@@ -73,7 +76,7 @@ class AppointmentDetailList extends StatelessWidget {
                   ),
                 ],
               ),
-            )
+            ),
           ],
         ),
       ),

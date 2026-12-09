@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/doctor/fetch_doctor.dart';
+import 'package:patient_flutter/utils/app_theme.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/font_res.dart';
 
@@ -12,34 +13,35 @@ class Languages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.snowDrift,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: AppDecor.card(radius: 20),
+      clipBehavior: Clip.antiAlias,
       width: double.infinity,
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(
-            height: 5,
-          ),
+          const SizedBox(height: 5),
           Text(
             S.current.languages,
             style: const TextStyle(
-                fontSize: 14,
-                fontFamily: FontRes.semiBold,
-                color: ColorRes.charcoalGrey,
-                letterSpacing: 1),
+              fontSize: 14,
+              fontFamily: FontRes.semiBold,
+              color: ColorRes.charcoalGrey,
+              letterSpacing: 1,
+            ),
           ),
-          const SizedBox(
-            height: 10,
-          ),
+          const SizedBox(height: 10),
           Wrap(
             children: List.generate(
               doctorData?.languagesSpoken?.split(',').length ?? 0,
               (index) {
                 return Container(
                   margin: const EdgeInsets.all(3),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 25, vertical: 9),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 25,
+                    vertical: 9,
+                  ),
                   decoration: BoxDecoration(
                     color: ColorRes.softPeach,
                     borderRadius: BorderRadius.circular(30),
@@ -48,13 +50,14 @@ class Languages extends StatelessWidget {
                     doctorData?.languagesSpoken?.split(',')[index].toString() ??
                         '',
                     style: const TextStyle(
-                        color: ColorRes.tuftsBlue,
-                        fontFamily: FontRes.semiBold),
+                      color: ColorRes.tuftsBlue,
+                      fontFamily: FontRes.semiBold,
+                    ),
                   ),
                 );
               },
             ),
-          )
+          ),
         ],
       ),
     );

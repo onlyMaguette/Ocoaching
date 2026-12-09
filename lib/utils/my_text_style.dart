@@ -5,44 +5,53 @@ import 'package:patient_flutter/utils/font_res.dart';
 class MyTextStyle {
   static TextStyle montserratBlack({double? size, Color? color}) {
     return TextStyle(
-        fontFamily: FontRes.black,
-        fontSize: size ?? 16,
-        color: color ?? ColorRes.black);
+      letterSpacing: -0.2,
+      fontFamily: FontRes.black,
+      fontSize: size ?? 16,
+      color: color ?? ColorRes.black,
+    );
   }
 
   static TextStyle montserratBold({double? size, Color? color}) {
     return TextStyle(
-        fontFamily: FontRes.bold,
-        fontSize: size ?? 16,
-        color: color ?? ColorRes.black);
+      letterSpacing: -0.2,
+      fontFamily: FontRes.bold,
+      fontSize: size ?? 16,
+      color: color ?? ColorRes.black,
+    );
   }
 
   static TextStyle montserratExtraBold({double? size, Color? color}) {
     return TextStyle(
-        fontFamily: FontRes.extraBold,
-        fontSize: size ?? 16,
-        color: color ?? ColorRes.black);
+      letterSpacing: -0.2,
+      fontFamily: FontRes.extraBold,
+      fontSize: size ?? 16,
+      color: color ?? ColorRes.black,
+    );
   }
 
   static TextStyle montserratLight({double? size, Color? color}) {
     return TextStyle(
-        fontFamily: FontRes.light,
-        fontSize: size ?? 16,
-        color: color ?? ColorRes.black);
+      fontFamily: FontRes.light,
+      fontSize: size ?? 16,
+      color: color ?? ColorRes.black,
+    );
   }
 
   static TextStyle montserratMedium({double? size, Color? color}) {
     return TextStyle(
-        fontFamily: FontRes.medium,
-        fontSize: size ?? 16,
-        color: color ?? ColorRes.black);
+      fontFamily: FontRes.medium,
+      fontSize: size ?? 16,
+      color: color ?? ColorRes.black,
+    );
   }
 
   static TextStyle montserratRegular({double? size, Color? color}) {
     return TextStyle(
-        fontFamily: FontRes.regular,
-        fontSize: size ?? 16,
-        color: color ?? ColorRes.black);
+      fontFamily: FontRes.regular,
+      fontSize: size ?? 16,
+      color: color ?? ColorRes.black,
+    );
   }
 
   static TextStyle montserratSemiBold({double? size, Color? color}) {
@@ -55,39 +64,33 @@ class MyTextStyle {
 
   static TextStyle montserratThin({double? size, Color? color}) {
     return TextStyle(
-        fontFamily: FontRes.thin,
-        fontSize: size ?? 16,
-        color: color ?? ColorRes.black);
+      fontFamily: FontRes.thin,
+      fontSize: size ?? 16,
+      color: color ?? ColorRes.black,
+    );
   }
 
+  /// Dégradé signature : bleu nuit du logo vers un marine plus lumineux.
   static const linearTopGradient = LinearGradient(
-    colors: [
-      ColorRes.crystalBlue,
-      ColorRes.tuftsBlue100,
-    ],
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
+    colors: [ColorRes.crystalBlue, ColorRes.tuftsBlue100],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
   );
 
   static const linearLeftGradient = LinearGradient(
-      colors: [ColorRes.crystalBlue, ColorRes.tuftsBlue100],
-      begin: Alignment.centerLeft,
-      end: Alignment.centerRight);
+    colors: [ColorRes.crystalBlue, ColorRes.tuftsBlue100],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
 
   static const linearBottomGradient = LinearGradient(
-    colors: [
-      ColorRes.tuftsBlue100,
-      ColorRes.crystalBlue,
-    ],
+    colors: [ColorRes.tuftsBlue100, ColorRes.crystalBlue],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
 
   static const linearGreyGradient = LinearGradient(
-    colors: [
-      ColorRes.whiteSmoke,
-      ColorRes.whiteSmoke,
-    ],
+    colors: [ColorRes.whiteSmoke, ColorRes.whiteSmoke],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );

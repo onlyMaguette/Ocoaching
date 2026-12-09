@@ -10,12 +10,13 @@ class CountrySheet extends StatelessWidget {
   final TextEditingController controller;
   final Function(Country countryName) onCountryTap;
 
-  const CountrySheet(
-      {super.key,
-      required this.country,
-      required this.onCountryChange,
-      required this.onCountryTap,
-      required this.controller});
+  const CountrySheet({
+    super.key,
+    required this.country,
+    required this.onCountryChange,
+    required this.onCountryTap,
+    required this.controller,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +25,9 @@ class CountrySheet extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.only(top: AppBar().preferredSize.height),
         decoration: const BoxDecoration(
-            color: ColorRes.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+          color: ColorRes.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+        ),
         padding: const EdgeInsets.all(15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,13 +39,11 @@ class CountrySheet extends StatelessWidget {
                 size: 19,
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
             Container(
               decoration: BoxDecoration(
                 color: ColorRes.whiteSmoke,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: TextField(
                 controller: controller,
@@ -53,16 +53,18 @@ class CountrySheet extends StatelessWidget {
                   contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                   hintText: S.current.selectCountry,
                   hintStyle: MyTextStyle.montserratSemiBold(
-                      size: 14, color: ColorRes.nobel),
+                    size: 14,
+                    color: ColorRes.nobel,
+                  ),
                 ),
                 style: MyTextStyle.montserratMedium(
-                    size: 14, color: ColorRes.charcoalGrey),
+                  size: 14,
+                  color: ColorRes.charcoalGrey,
+                ),
                 onChanged: onCountryChange,
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
             Expanded(
               child: ListView.builder(
                 primary: false,
@@ -75,11 +77,15 @@ class CountrySheet extends StatelessWidget {
                     onTap: () => onCountryTap(c),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8.0, vertical: 10),
+                        horizontal: 8.0,
+                        vertical: 10,
+                      ),
                       child: Text(
                         c.countryName ?? '',
                         style: MyTextStyle.montserratSemiBold(
-                            color: ColorRes.charcoalGrey, size: 14),
+                          color: ColorRes.charcoalGrey,
+                          size: 14,
+                        ),
                       ),
                     ),
                   );

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/font_res.dart';
+import 'package:patient_flutter/utils/my_text_style.dart';
 
 class CustomAnimatedBottomBar extends StatelessWidget {
   const CustomAnimatedBottomBar({
@@ -14,7 +16,7 @@ class CustomAnimatedBottomBar extends StatelessWidget {
     required this.items,
     required this.onItemSelected,
     this.curve = Curves.linear,
-  })  : assert(items.length >= 2 && items.length <= 5);
+  }) : assert(items.length >= 2 && items.length <= 5);
 
   final int selectedIndex;
   final Color? backgroundColor;
@@ -30,12 +32,14 @@ class CustomAnimatedBottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: ColorRes.white,
+        color: backgroundColor ?? ColorRes.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
         boxShadow: [
           if (showElevation)
-            const BoxShadow(
-              color: Colors.black12,
-              blurRadius: 2,
+            BoxShadow(
+              color: ColorRes.crystalBlue.withValues(alpha: 0.08),
+              blurRadius: 24,
+              offset: const Offset(0, -6),
             ),
         ],
       ),
@@ -43,24 +47,35 @@ class CustomAnimatedBottomBar extends StatelessWidget {
         top: false,
         child: Container(
           width: double.infinity,
-          height: containerHeight,
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+          height: containerHeight + 12,
+          padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.center,
-            children: items.map((item) {
-              var index = items.indexOf(item);
-              return GestureDetector(
-                onTap: () => onItemSelected(index),
-                child: _ItemWidget(
-                  item: item,
-                  isSelected: index == selectedIndex,
-                  backgroundColor: ColorRes.white,
-                  animationDuration: animationDuration,
-                  curve: curve,
+            children: [
+              for (var index = 0; index < items.length; index++)
+                Expanded(
+                  flex: index == selectedIndex ? 8 : 3,
+                  child: Semantics(
+                    button: true,
+                    selected: index == selectedIndex,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        if (index != selectedIndex) {
+                          HapticFeedback.selectionClick();
+                        }
+                        onItemSelected(index);
+                      },
+                      child: _ItemWidget(
+                        item: items[index],
+                        isSelected: index == selectedIndex,
+                        animationDuration: animationDuration,
+                        curve: curve,
+                      ),
+                    ),
+                  ),
                 ),
-              );
-            }).toList(),
+            ],
           ),
         ),
       ),
@@ -71,84 +86,79 @@ class CustomAnimatedBottomBar extends StatelessWidget {
 class _ItemWidget extends StatelessWidget {
   final bool isSelected;
   final BottomNavyBarItem item;
-  final Color backgroundColor;
   final Duration animationDuration;
   final Curve curve;
 
   const _ItemWidget({
     required this.isSelected,
     required this.item,
-    required this.backgroundColor,
     required this.animationDuration,
     this.curve = Curves.linear,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      container: true,
-      selected: isSelected,
-      child: AnimatedContainer(
-        width: isSelected ? 150 : 50,
-        height: double.maxFinite,
-        duration: animationDuration,
-        curve: curve,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(40),
-          gradient: isSelected
-              ? LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    ColorRes.greyShade300,
-                    ColorRes.crystalBlue,
-                    // Vous pouvez ajouter d'autres couleurs ici si nécessaire
-                  ],
-                )
-              : null,
-        ),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          physics: const NeverScrollableScrollPhysics(),
-          child: Container(
-            width: isSelected ? 150 : 40,
-            alignment: Alignment.center,
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-                const Spacer(flex: 2),
-                item.image,
-                const Spacer(),
-                if (isSelected)
-                  Container(
-                    child: DefaultTextStyle.merge(
-                      style: const TextStyle(
-                          color: ColorRes.white,
-                          fontFamily: FontRes.semiBold,
-                          fontSize: 14),
-                      maxLines: 1,
-                      textAlign: item.textAlign,
-                      child: item.title,
-                    ),
-                  ),
-                const Spacer(flex: 2),
-              ],
+    return AnimatedContainer(
+      height: double.maxFinite,
+      margin: const EdgeInsets.symmetric(horizontal: 3),
+      padding: EdgeInsets.symmetric(horizontal: isSelected ? 10 : 0),
+      duration: animationDuration,
+      curve: Curves.easeOutCubic,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        gradient: isSelected ? MyTextStyle.linearTopGradient : null,
+        boxShadow: isSelected
+            ? [
+                BoxShadow(
+                  color: ColorRes.crystalBlue.withValues(alpha: 0.25),
+                  blurRadius: 12,
+                  offset: const Offset(0, 5),
+                ),
+              ]
+            : null,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          AnimatedScale(
+            scale: isSelected ? 1 : 0.92,
+            duration: animationDuration,
+            child: IconTheme.merge(
+              data: const IconThemeData(size: 24),
+              child: item.image,
             ),
           ),
-        ),
+          Flexible(
+            child: AnimatedSize(
+              duration: animationDuration,
+              curve: Curves.easeOutCubic,
+              child: isSelected
+                  ? Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 7),
+                      child: DefaultTextStyle.merge(
+                        style: const TextStyle(
+                          color: ColorRes.white,
+                          fontFamily: FontRes.semiBold,
+                          fontSize: 12,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        softWrap: false,
+                        textAlign: item.textAlign,
+                        child: item.title,
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
 class BottomNavyBarItem {
-  BottomNavyBarItem({
-    required this.image,
-    required this.title,
-    this.textAlign,
-  });
+  BottomNavyBarItem({required this.image, required this.title, this.textAlign});
 
   final Widget image;
   final Widget title;

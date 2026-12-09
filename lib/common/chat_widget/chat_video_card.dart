@@ -15,15 +15,16 @@ class ChatVideoCard extends StatelessWidget {
   final Color imageCardColor;
   final Color imageTextColor;
 
-  const ChatVideoCard(
-      {super.key,
-      this.imageUrl,
-      this.time,
-      this.msg,
-      this.videoUrl,
-      required this.margin,
-      required this.imageCardColor,
-      required this.imageTextColor});
+  const ChatVideoCard({
+    super.key,
+    this.imageUrl,
+    this.time,
+    this.msg,
+    this.videoUrl,
+    required this.margin,
+    required this.imageCardColor,
+    required this.imageTextColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,7 @@ class ChatVideoCard extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: imageCardColor,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(18),
       ),
       margin: margin,
       child: Column(
@@ -50,7 +51,7 @@ class ChatVideoCard extends StatelessWidget {
                     maxHeight: Get.width / 1.6,
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.circular(18),
                     child: CachedNetworkImage(
                       imageUrl: '${ConstRes.itemBaseURL}$imageUrl',
                       fit: BoxFit.cover,
@@ -65,7 +66,7 @@ class ChatVideoCard extends StatelessWidget {
                   Icons.play_circle_rounded,
                   color: ColorRes.whiteSmoke,
                   size: 35,
-                )
+                ),
               ],
             ),
           ),
@@ -80,10 +81,12 @@ class ChatVideoCard extends StatelessWidget {
               child: Text(
                 msg ?? '',
                 style: MyTextStyle.montserratRegular(
-                    size: 14, color: imageTextColor),
+                  size: 14,
+                  color: imageTextColor,
+                ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

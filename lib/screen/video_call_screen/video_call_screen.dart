@@ -36,21 +36,33 @@ class VideoCallScreen extends StatelessWidget {
                   child: controller.remoteUserId != null
                       ? Stack(
                           children: [
-                            controller.isRemoteMutedVideo || controller.type == 1
-
+                            controller.isRemoteMutedVideo ||
+                                    controller.type == 1
                                 /// If remote user mute video and left the meeting ///
                                 ? RemotePlaceHolder(
-                                    image: '${appointmentChat.senderUser?.image}',
-                                    name: appointmentChat.videoCall?.patientImage?[0] ?? '',
-                                    widget: const SizedBox())
-
+                                    image:
+                                        '${appointmentChat.senderUser?.image}',
+                                    name:
+                                        appointmentChat
+                                            .videoCall
+                                            ?.patientImage?[0] ??
+                                        '',
+                                    widget: const SizedBox(),
+                                  )
                                 /// If Remote User enter ///
                                 : AgoraVideoView(
                                     controller: VideoViewController.remote(
                                       rtcEngine: controller.agoraEngine,
-                                      canvas: VideoCanvas(uid: controller.remoteUserId),
-                                      connection:
-                                          RtcConnection(channelId: appointmentChat.videoCall?.channelId ?? ''),
+                                      canvas: VideoCanvas(
+                                        uid: controller.remoteUserId,
+                                      ),
+                                      connection: RtcConnection(
+                                        channelId:
+                                            appointmentChat
+                                                .videoCall
+                                                ?.channelId ??
+                                            '',
+                                      ),
                                     ),
                                   ),
 
@@ -65,40 +77,49 @@ class VideoCallScreen extends StatelessWidget {
                                           '${ConstRes.itemBaseURL}${appointmentChat.senderUser?.image}',
                                           width: 100,
                                           height: 100,
-                                          errorBuilder: (context, error, stackTrace) {
-                                            return BlurImageTextCard(
-                                                name: appointmentChat.senderUser?.name
-                                                        ?.replaceAll('Dr.', '')
-                                                        .trim()[0] ??
-                                                    '');
-                                          },
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
+                                                return BlurImageTextCard(
+                                                  name:
+                                                      appointmentChat
+                                                          .senderUser
+                                                          ?.name
+                                                          ?.replaceAll(
+                                                            'Dr.',
+                                                            '',
+                                                          )
+                                                          .trim()[0] ??
+                                                      '',
+                                                );
+                                              },
                                           fit: BoxFit.cover,
                                         ),
                                       )
                                     : const SizedBox(),
-                                const SizedBox(
-                                  height: 10,
-                                ),
+                                const SizedBox(height: 10),
                                 controller.type == 1
                                     ? BlurTextCard(
                                         name:
-                                            '${appointmentChat.senderUser?.name ?? ''} ${S.of(context).leftTheMeeting}')
+                                            '${appointmentChat.senderUser?.name ?? ''} ${S.of(context).leftTheMeeting}',
+                                      )
                                     : !controller.isRemoteMutedAudio
-                                        ? const SizedBox()
-                                        : BlurTextCard(
-                                            name:
-                                                '${appointmentChat.senderUser?.name ?? ''} ${S.of(context).muteTheAudio}'),
+                                    ? const SizedBox()
+                                    : BlurTextCard(
+                                        name:
+                                            '${appointmentChat.senderUser?.name ?? ''} ${S.of(context).muteTheAudio}',
+                                      ),
                               ],
-                            )
+                            ),
                           ],
                         )
-
                       /// If remote user not enter the meeting ///
                       : RemotePlaceHolder(
                           image: '${appointmentChat.senderUser?.image}',
-                          name: appointmentChat.videoCall?.patientImage?[0] ?? '',
+                          name:
+                              appointmentChat.videoCall?.patientImage?[0] ?? '',
                           widget: BlurTextCard(
-                            name: '${S.current.waitingFor} ${appointmentChat.senderUser?.name ?? ''}',
+                            name:
+                                '${S.current.waitingFor} ${appointmentChat.senderUser?.name ?? ''}',
                           ),
                         ),
                 ),
@@ -111,17 +132,14 @@ class VideoCallScreen extends StatelessWidget {
                         child: Container(
                           width: 105,
                           height: 138,
-                          margin: const EdgeInsets.symmetric(
-                            horizontal: 15,
-                          ),
+                          margin: const EdgeInsets.symmetric(horizontal: 15),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(14),
                           ),
                           child: controller.isJoined
-
                               /// I am enter the meeting ///
                               ? ClipRRect(
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: BorderRadius.circular(14),
                                   child: controller.isVideo
                                       ? AgoraVideoView(
                                           controller: VideoViewController(
@@ -130,21 +148,32 @@ class VideoCallScreen extends StatelessWidget {
                                           ),
                                         )
                                       : LocalPlaceHolder(
-                                          image: '${appointmentChat.videoCall?.patientImage}',
-                                          name: appointmentChat.videoCall?.patientName?[0] ?? ''),
+                                          image:
+                                              '${appointmentChat.videoCall?.patientImage}',
+                                          name:
+                                              appointmentChat
+                                                  .videoCall
+                                                  ?.patientName?[0] ??
+                                              '',
+                                        ),
                                 )
-
                               /// I am not enter the meeting ///
                               : LocalPlaceHolder(
-                                  image: '${appointmentChat.videoCall?.patientImage}',
-                                  name: appointmentChat.videoCall?.patientName?[0] ?? ''),
+                                  image:
+                                      '${appointmentChat.videoCall?.patientImage}',
+                                  name:
+                                      appointmentChat
+                                          .videoCall
+                                          ?.patientName?[0] ??
+                                      '',
+                                ),
                         ),
                       ),
                       const Spacer(),
-                      BottomButtonArea(controller: controller)
+                      BottomButtonArea(controller: controller),
                     ],
                   ),
-                )
+                ),
               ],
             );
           },
@@ -164,7 +193,10 @@ class BlurImageTextCard extends StatelessWidget {
     return Container(
       height: 100,
       width: 100,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: ColorRes.grey.withValues(alpha: 0.5)),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: ColorRes.grey.withValues(alpha: 0.5),
+      ),
       alignment: Alignment.center,
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),

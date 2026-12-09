@@ -54,24 +54,23 @@ class EditProfileScreen extends StatelessWidget {
                                         fit: BoxFit.cover,
                                       )
                                     : controller.userData?.profileImage != null
-                                        ? CachedNetworkImage(
-                                            imageUrl:
-                                                '${ConstRes.itemBaseURL}${controller.userData?.profileImage}',
-                                            height: 120,
-                                            width: 120,
-                                            fit: BoxFit.cover,
-                                            errorWidget: (context, url, error) {
-                                              return CustomUi.doctorPlaceHolder(
-                                                  gender: controller
-                                                      .userData?.gender);
-                                            },
-                                          )
-                                        : CustomUi.userPlaceHolder(
-                                            height: 120,
-                                            gender:
-                                                controller.userData?.gender ??
-                                                    0,
-                                          ),
+                                    ? CachedNetworkImage(
+                                        imageUrl:
+                                            '${ConstRes.itemBaseURL}${controller.userData?.profileImage}',
+                                        height: 120,
+                                        width: 120,
+                                        fit: BoxFit.cover,
+                                        errorWidget: (context, url, error) {
+                                          return CustomUi.doctorPlaceHolder(
+                                            gender: controller.userData?.gender,
+                                          );
+                                        },
+                                      )
+                                    : CustomUi.userPlaceHolder(
+                                        height: 120,
+                                        gender:
+                                            controller.userData?.gender ?? 0,
+                                      ),
                               ),
                               Container(
                                 height: 28,
@@ -85,7 +84,9 @@ class EditProfileScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(30),
                                   child: BackdropFilter(
                                     filter: ImageFilter.blur(
-                                        sigmaX: 10, sigmaY: 10),
+                                      sigmaX: 10,
+                                      sigmaY: 10,
+                                    ),
                                     child: Container(
                                       padding: const EdgeInsets.all(7),
                                       child: Image.asset(
@@ -94,7 +95,7 @@ class EditProfileScreen extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                         ),
@@ -119,7 +120,7 @@ class EditProfileScreen extends StatelessWidget {
                         height: 50,
                         decoration: BoxDecoration(
                           color: ColorRes.silverChalice.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                         margin: const EdgeInsets.symmetric(horizontal: 15),
                         alignment: Alignment.center,
@@ -127,8 +128,9 @@ class EditProfileScreen extends StatelessWidget {
                           controller: controller.fullNameController,
                           decoration: const InputDecoration(
                             isDense: true,
-                            contentPadding:
-                                EdgeInsets.symmetric(horizontal: 15),
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 15,
+                            ),
                             border: InputBorder.none,
                             //labelText: 'Full Name', // Libellé en gras
                           ),
@@ -189,19 +191,22 @@ class EditProfileScreen extends StatelessWidget {
                               return Container(
                                 height: 50,
                                 decoration: BoxDecoration(
-                                  color:
-                                      ColorRes.silverChalice.withValues(alpha: 0.2),
-                                  borderRadius: BorderRadius.circular(10),
+                                  color: ColorRes.silverChalice.withValues(
+                                    alpha: 0.2,
+                                  ),
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 15),
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 15,
+                                ),
                                 alignment: Alignment.center,
                                 child: TextField(
                                   controller: controller.specialitiesController,
                                   decoration: const InputDecoration(
                                     isDense: true,
-                                    contentPadding:
-                                        EdgeInsets.symmetric(horizontal: 15),
+                                    contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 15,
+                                    ),
                                     border: InputBorder.none,
                                     //labelText: 'Specialities', // Libellé en gras
                                   ),
@@ -233,8 +238,9 @@ class EditProfileScreen extends StatelessWidget {
                             init: controller,
                             builder: (context) {
                               return Container(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 15),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 15,
+                                ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -248,10 +254,12 @@ class EditProfileScreen extends StatelessWidget {
                                           ),
                                         ),
                                         value: controller
-                                            .isGroupCoachingSelected.value,
+                                            .isGroupCoachingSelected
+                                            .value,
                                         onChanged: (newValue) {
                                           controller.setGroupCoaching(
-                                              newValue ?? false);
+                                            newValue ?? false,
+                                          );
                                         },
                                       ),
                                     ),
@@ -267,8 +275,9 @@ class EditProfileScreen extends StatelessWidget {
                                         value:
                                             controller.isSeminarSelected.value,
                                         onChanged: (newValue) {
-                                          controller
-                                              .setSeminar(newValue ?? false);
+                                          controller.setSeminar(
+                                            newValue ?? false,
+                                          );
                                         },
                                       ),
                                     ),
@@ -282,10 +291,12 @@ class EditProfileScreen extends StatelessWidget {
                                           ),
                                         ),
                                         value: controller
-                                            .isConferenceSelected.value,
+                                            .isConferenceSelected
+                                            .value,
                                         onChanged: (newValue) {
-                                          controller
-                                              .setConference(newValue ?? false);
+                                          controller.setConference(
+                                            newValue ?? false,
+                                          );
                                         },
                                       ),
                                     ),
@@ -349,8 +360,7 @@ class EditProfileScreen extends StatelessWidget {
                         ],
                       );
                     } else {
-                      return SizedBox
-                          .shrink(); // Return an empty widget if not a coach.
+                      return SizedBox.shrink(); // Return an empty widget if not a coach.
                     }
                   }),
                   SizedBox(height: 20), // Ajout d'un espacement fixe
@@ -363,7 +373,7 @@ class EditProfileScreen extends StatelessWidget {
                       backgroundColor: Color(0xff235689),
                       bottomMargin: 10,
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

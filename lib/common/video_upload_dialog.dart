@@ -17,7 +17,7 @@ class VideoUploadDialog extends StatelessWidget {
       filter: ImageFilter.blur(sigmaY: 2, sigmaX: 2),
       child: Dialog(
         insetPadding: const EdgeInsets.symmetric(horizontal: 65),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         child: AspectRatio(
           aspectRatio: 1,
           child: Column(
@@ -28,25 +28,30 @@ class VideoUploadDialog extends StatelessWidget {
                   style: MyTextStyle.montserratSemiBold(size: 18),
                   children: [
                     TextSpan(
-                        text: S.current.tooLarge,
-                        style: MyTextStyle.montserratRegular(
-                            color: ColorRes.davyGrey, size: 14)),
+                      text: S.current.tooLarge,
+                      style: MyTextStyle.montserratRegular(
+                        color: ColorRes.davyGrey,
+                        size: 14,
+                      ),
+                    ),
                     TextSpan(
-                        text: ' ${S.current.video}?',
-                        style: MyTextStyle.montserratRegular(
-                            color: ColorRes.davyGrey, size: 14)),
+                      text: ' ${S.current.video}?',
+                      style: MyTextStyle.montserratRegular(
+                        color: ColorRes.davyGrey,
+                        size: 14,
+                      ),
+                    ),
                   ],
                 ),
               ),
-              const Spacer(
-                flex: 2,
-              ),
+              const Spacer(flex: 2),
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
                   S.current.thisVideoIsGreaterThan15MbEtc,
                   style: MyTextStyle.montserratSemiBold(
-                      color: ColorRes.charcoalGrey),
+                    color: ColorRes.charcoalGrey,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -65,8 +70,9 @@ class VideoUploadDialog extends StatelessWidget {
                   ),
                   child: Text(
                     S.current.selectAnother,
-                    style:
-                        MyTextStyle.montserratSemiBold(color: ColorRes.white),
+                    style: MyTextStyle.montserratSemiBold(
+                      color: ColorRes.white,
+                    ),
                   ),
                 ),
               ),
@@ -87,13 +93,12 @@ class VideoUploadDialog extends StatelessWidget {
                   child: Text(
                     S.current.cancel,
                     style: MyTextStyle.montserratSemiBold(
-                        color: ColorRes.charcoalGrey),
+                      color: ColorRes.charcoalGrey,
+                    ),
                   ),
                 ),
               ),
-              const Spacer(
-                flex: 2,
-              ),
+              const Spacer(flex: 2),
             ],
           ),
         ),

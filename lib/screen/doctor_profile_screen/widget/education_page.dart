@@ -15,7 +15,9 @@ class EducationPage extends StatelessWidget {
       child: Text(
         controller.doctorData?.educationalJourney ?? '',
         style: MyTextStyle.montserratRegular(
-            size: 15, color: ColorRes.battleshipGrey),
+          size: 15,
+          color: ColorRes.battleshipGrey,
+        ),
       ),
     );
   }

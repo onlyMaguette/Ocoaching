@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:patient_flutter/common/text_button_custom.dart';
 import 'package:patient_flutter/common/top_bar_area.dart';
 import 'package:patient_flutter/generated/l10n.dart';
 import 'package:patient_flutter/model/custom/categories.dart';
@@ -8,9 +9,7 @@ import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
 class MedicalPrescriptionScreen extends StatelessWidget {
-  const MedicalPrescriptionScreen({
-    super.key,
-  });
+  const MedicalPrescriptionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,9 +20,7 @@ class MedicalPrescriptionScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TopBarArea(title: S.current.medicalPrescription),
-          const SizedBox(
-            height: 8,
-          ),
+          const SizedBox(height: 8),
           Expanded(
             child: SingleChildScrollView(
               child: Column(
@@ -32,7 +29,7 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                   ListView.builder(
                     itemCount:
                         controller.medicalPrescription?.addMedicine?.length ??
-                            0,
+                        0,
                     primary: false,
                     shrinkWrap: true,
                     padding: EdgeInsets.zero,
@@ -58,28 +55,27 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                       Text(
                                         data?.name ?? '',
                                         style: MyTextStyle.montserratSemiBold(
-                                            size: 15,
-                                            color: ColorRes.charcoalGrey),
+                                          size: 15,
+                                          color: ColorRes.charcoalGrey,
+                                        ),
                                       ),
-                                      const SizedBox(
-                                        height: 3,
-                                      ),
+                                      const SizedBox(height: 3),
                                       Text(
                                         data?.schedule?.toString() == '0'
                                             ? S.current.afterMeal
                                             : S.current.beforeMeal,
                                         style: MyTextStyle.montserratSemiBold(
-                                            size: 13,
-                                            color: ColorRes.battleshipGrey),
+                                          size: 13,
+                                          color: ColorRes.battleshipGrey,
+                                        ),
                                       ),
-                                      const SizedBox(
-                                        height: 3,
-                                      ),
+                                      const SizedBox(height: 3),
                                       Text(
                                         data?.description ?? '',
                                         style: MyTextStyle.montserratRegular(
-                                            size: 13,
-                                            color: ColorRes.battleshipGrey),
+                                          size: 13,
+                                          color: ColorRes.battleshipGrey,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -89,8 +85,8 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                             Visibility(
                               visible:
                                   (data?.notes == null || data!.notes!.isEmpty)
-                                      ? false
-                                      : true,
+                                  ? false
+                                  : true,
                               child: Container(
                                 margin: const EdgeInsets.only(top: 8),
                                 child: Text(
@@ -98,17 +94,20 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                       ? ''
                                       : '${S.current.notes} :- ${data?.notes}',
                                   style: MyTextStyle.montserratRegular(
-                                      size: 13, color: ColorRes.tuftsBlue),
+                                    size: 13,
+                                    color: ColorRes.tuftsBlue,
+                                  ),
                                 ),
                               ),
-                            )
+                            ),
                           ],
                         ),
                       );
                     },
                   ),
                   Visibility(
-                    visible: (controller.medicalPrescription?.notes == null ||
+                    visible:
+                        (controller.medicalPrescription?.notes == null ||
                             controller.medicalPrescription!.notes!.isEmpty)
                         ? false
                         : true,
@@ -120,7 +119,9 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                           child: Text(
                             S.current.notes,
                             style: MyTextStyle.montserratSemiBold(
-                                size: 15, color: ColorRes.charcoalGrey),
+                              size: 15,
+                              color: ColorRes.charcoalGrey,
+                            ),
                           ),
                         ),
                         Container(
@@ -136,33 +137,25 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
           ),
           GetBuilder(
-              init: controller,
-              builder: (context) {
-                return InkWell(
-                  onTap: controller.createPdf,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 15, horizontal: 10),
-                    decoration: const BoxDecoration(
-                        gradient: MyTextStyle.linearTopGradient),
-                    alignment: Alignment.center,
-                    child: SafeArea(
-                      top: false,
-                      child: Text(
-                        S.current.downloadPrescription,
-                        style: MyTextStyle.montserratSemiBold(
-                            size: 17, color: ColorRes.white),
-                      ),
-                    ),
-                  ),
-                );
-              })
+            init: controller,
+            builder: (context) {
+              return Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 12),
+                child: TextButtonCustom(
+                  onPressed: controller.createPdf,
+                  title: S.current.downloadPrescription,
+                  titleColor: ColorRes.white,
+                  backgroundColor: ColorRes.crystalBlue,
+                ),
+              );
+            },
+          ),
         ],
       ),
     );

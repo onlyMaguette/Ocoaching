@@ -19,11 +19,19 @@ class AppointmentScreen extends StatelessWidget {
   // Convertir TimeOfDay en DateTime
   DateTime convertTimeOfDayToDateTime(TimeOfDay timeOfDay, DateTime date) {
     return DateTime(
-        date.year, date.month, date.day, timeOfDay.hour, timeOfDay.minute);
+      date.year,
+      date.month,
+      date.day,
+      timeOfDay.hour,
+      timeOfDay.minute,
+    );
   }
 
-  Future<void> scheduleAppointmentReminder(String clientPhone,
-      DateTime appointmentDate, DateTime appointmentTime) async {
+  Future<void> scheduleAppointmentReminder(
+    String clientPhone,
+    DateTime appointmentDate,
+    DateTime appointmentTime,
+  ) async {
     try {
       // Ajouter un document de rappel à la collection "reminders"
       await FirebaseFirestore.instance.collection('reminders').add({
@@ -161,28 +169,41 @@ class AppointmentScreen extends StatelessWidget {
     // Configuration des services
     // Configuration des services
     // Les clés sont dans lib/utils/secrets.dart (fichier exclu de git).
-    final emailService =
-        EmailService(Secrets.infobipApiKey, Secrets.infobipBaseUrl);
-    final smsService = SMSService(TwilioFlutter(
-      accountSid: Secrets.twilioAccountSid,
-      authToken: Secrets.twilioAuthToken,
-      twilioNumber: Secrets.twilioPhoneNumber,
-    ));
+    final emailService = EmailService(
+      Secrets.infobipApiKey,
+      Secrets.infobipBaseUrl,
+    );
+    final smsService = SMSService(
+      TwilioFlutter(
+        accountSid: Secrets.twilioAccountSid,
+        authToken: Secrets.twilioAuthToken,
+        twilioNumber: Secrets.twilioPhoneNumber,
+      ),
+    );
 
     // Function to send confirmation email
     Future<void> sendConfirmationEmail(
-        String email, String date, String time) async {
+      String email,
+      String date,
+      String time,
+    ) async {
       await emailService.sendConfirmationEmail(email, date, time);
     }
 
     // Function to send confirmation SMS
     Future<void> sendConfirmationSMS(
-        String phone, String date, String time) async {
+      String phone,
+      String date,
+      String time,
+    ) async {
       await smsService.sendConfirmationSMS(phone, date, time);
     }
 
     Future<bool> checkAppointmentConflict(
-        Coach coach, String date, String time) async {
+      Coach coach,
+      String date,
+      String time,
+    ) async {
       try {
         // Query Firestore to check for existing appointments for the coach at the specified date and time
         QuerySnapshot appointmentsSnapshot = await FirebaseFirestore.instance
@@ -212,7 +233,10 @@ class AppointmentScreen extends StatelessWidget {
       try {
         // Check if appointment slot is available
         bool isConflict = await checkAppointmentConflict(
-            selectedCoach, formattedDate, formattedTime);
+          selectedCoach,
+          formattedDate,
+          formattedTime,
+        );
 
         if (!isConflict) {
           // Display error message if slot is not available
@@ -272,18 +296,26 @@ class AppointmentScreen extends StatelessWidget {
 
         // Send confirmation email
         sendConfirmationEmail(
-            selectedCoach.email, formattedDate, formattedTime);
+          selectedCoach.email,
+          formattedDate,
+          formattedTime,
+        );
 
         // Send confirmation SMS
         sendConfirmationSMS(selectedCoach.phone, formattedDate, formattedTime);
 
         // Convertir TimeOfDay en DateTime
-        DateTime appointmentDateTime =
-            convertTimeOfDayToDateTime(appointmentTime, appointmentDate);
+        DateTime appointmentDateTime = convertTimeOfDayToDateTime(
+          appointmentTime,
+          appointmentDate,
+        );
 
         // Schedule appointment reminder by adding a document to "reminders" collection
         await scheduleAppointmentReminder(
-            selectedCoach.phone, appointmentDateTime, appointmentDate);
+          selectedCoach.phone,
+          appointmentDateTime,
+          appointmentDate,
+        );
 
         // Show confirmation dialog
         if (!context.mounted) return;
@@ -319,68 +351,75 @@ class AppointmentScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: ColorRes.white,
+      backgroundColor: ColorRes.snowDrift,
       body: Column(
         children: [
           DashboardTopBarTitle(title: S.current.appointments),
           Appointments(controller: controller),
-          ElevatedButton(
-            onPressed: () {
-              // Obtenir la liste des coaches disponibles
-              final List<Coach> availableCoaches =
-                  controller.getAvailableCoaches();
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            child: ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(double.infinity, 54),
+              ),
+              icon: const Icon(Icons.add_circle_outline_rounded, size: 20),
+              onPressed: () {
+                // Obtenir la liste des coaches disponibles
+                final List<Coach> availableCoaches = controller
+                    .getAvailableCoaches();
 
-              // Vérifier s'il y a des coaches disponibles
-              if (availableCoaches.isNotEmpty) {
-                // Afficher une boîte de dialogue pour sélectionner un coach
-                showDialog(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return AlertDialog(
-                      title: Text(S.current.selectCoach),
-                      // Remplace 'Select Coach' par S.current.selectCoach
-                      content: SingleChildScrollView(
-                        child: Column(
-                          children: availableCoaches.map((coach) {
-                            return ListTile(
-                              title: Text(coach.name),
-                              // coach.name est déjà une variable dynamique et n'a pas besoin de modification
-                              onTap: () {
-                                // Fermer la boîte de dialogue
-                                Navigator.pop(context);
+                // Vérifier s'il y a des coaches disponibles
+                if (availableCoaches.isNotEmpty) {
+                  // Afficher une boîte de dialogue pour sélectionner un coach
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                        title: Text(S.current.selectCoach),
+                        // Remplace 'Select Coach' par S.current.selectCoach
+                        content: SingleChildScrollView(
+                          child: Column(
+                            children: availableCoaches.map((coach) {
+                              return ListTile(
+                                title: Text(coach.name),
+                                // coach.name est déjà une variable dynamique et n'a pas besoin de modification
+                                onTap: () {
+                                  // Fermer la boîte de dialogue
+                                  Navigator.pop(context);
 
-                                // Réserver un rendez-vous avec le coach sélectionné
-                                bookAppointment(context, coach);
-                              },
-                            );
-                          }).toList(),
+                                  // Réserver un rendez-vous avec le coach sélectionné
+                                  bookAppointment(context, coach);
+                                },
+                              );
+                            }).toList(),
+                          ),
                         ),
-                      ),
-                    );
-                  },
-                );
-              } else {
-                // Si aucun coach n'est disponible, afficher un message
-                showDialog(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return AlertDialog(
-                      title: Text(S.of(context).noAvailableCoaches),
-                      content: Text(S.of(context).noCoachesAvailableMessage),
-                      actions: [
-                        TextButton(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          },
-                          child: Text(S.of(context).ok),
-                        ),
-                      ],
-                    );
-                  },
-                );
-              }
-            },
-            child: Text(S.current.scheduleFreeSession),
+                      );
+                    },
+                  );
+                } else {
+                  // Si aucun coach n'est disponible, afficher un message
+                  showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return AlertDialog(
+                        title: Text(S.of(context).noAvailableCoaches),
+                        content: Text(S.of(context).noCoachesAvailableMessage),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                            child: Text(S.of(context).ok),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                }
+              },
+              label: Text(S.current.scheduleFreeSession),
+            ),
           ),
           // Ajoutez un bouton ou une icône pour accéder à l'espace dossier client
           FutureBuilder<bool>(
@@ -388,7 +427,14 @@ class AppointmentScreen extends StatelessWidget {
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 // Si la connexion est en attente, afficher un indicateur de chargement
-                return CircularProgressIndicator();
+                return const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: SizedBox(
+                    height: 22,
+                    width: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2.4),
+                  ),
+                );
               } else {
                 if (snapshot.hasError) {
                   // Si une erreur s'est produite, afficher un message d'erreur
@@ -423,12 +469,14 @@ class ClientDossierScreen extends StatelessWidget {
     // Add authentication/authorization logic here if needed
     return Scaffold(
       appBar: AppBar(
-        title: Text(S.current
-            .clientDossier), // Utilisation de la localisation pour le titre de l'AppBar
+        title: Text(
+          S.current.clientDossier,
+        ), // Utilisation de la localisation pour le titre de l'AppBar
       ),
       body: Center(
-        child: Text(S.current
-            .clientDossierScreen), // Utilisation de la localisation pour le texte du corps
+        child: Text(
+          S.current.clientDossierScreen,
+        ), // Utilisation de la localisation pour le texte du corps
       ),
     );
   }
@@ -456,8 +504,9 @@ class ClientDossierDialog extends StatelessWidget {
             SizedBox(height: 10),
             ElevatedButton(
               onPressed: () {
-                Navigator.of(context)
-                    .pop(); // Fermer la fenêtre modale lorsque le bouton est cliqué
+                Navigator.of(
+                  context,
+                ).pop(); // Fermer la fenêtre modale lorsque le bouton est cliqué
               },
               child: Text(S.current.close),
             ),
@@ -544,7 +593,8 @@ class CoachDossierScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-            '${client.firstName} ${client.lastName} - ${S.current.dossier}'),
+          '${client.firstName} ${client.lastName} - ${S.current.dossier}',
+        ),
       ),
       body: Padding(
         padding: EdgeInsets.all(16.0),
@@ -568,7 +618,8 @@ class CoachDossierScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 _ajouterNouvelleEntree(
-                    context); // Call the method to add a new entry to the client's dossier
+                  context,
+                ); // Call the method to add a new entry to the client's dossier
               },
               child: Text(S.current.addNewEntry),
             ),
@@ -614,8 +665,8 @@ class Client {
   Future<void> addClientToFirestore() async {
     try {
       // Référence à la collection "clients" dans Firestore
-      CollectionReference clientsCollection =
-          FirebaseFirestore.instance.collection('clients');
+      CollectionReference clientsCollection = FirebaseFirestore.instance
+          .collection('clients');
 
       // Utiliser l'ID de l'utilisateur actuellement authentifié comme ID du document
       User? user = FirebaseAuth.instance.currentUser;
@@ -639,8 +690,9 @@ class Client {
       User? user = FirebaseAuth.instance.currentUser;
       if (user != null) {
         // Référence au document client dans la collection "clients"
-        DocumentReference clientDoc =
-            FirebaseFirestore.instance.collection('clients').doc(user.uid);
+        DocumentReference clientDoc = FirebaseFirestore.instance
+            .collection('clients')
+            .doc(user.uid);
 
         // Mettre à jour le document avec les nouvelles données du client
         await clientDoc.update(toMap());

@@ -15,7 +15,9 @@ class AppointmentShimmer extends StatelessWidget {
       itemBuilder: (context, index) => Container(
         margin: const EdgeInsets.symmetric(vertical: 5),
         decoration: BoxDecoration(
-            color: ColorRes.whiteSmoke, borderRadius: BorderRadius.circular(0)),
+          color: ColorRes.whiteSmoke,
+          borderRadius: BorderRadius.circular(0),
+        ),
         padding: const EdgeInsets.all(7),
         child: Row(
           children: [
@@ -23,12 +25,10 @@ class AppointmentShimmer extends StatelessWidget {
               height: 80,
               width: 80,
               shapeBorder: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(14),
               ),
             ),
-            const SizedBox(
-              width: 10,
-            ),
+            const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,35 +42,36 @@ class AppointmentShimmer extends StatelessWidget {
                             height: 16,
                             width: Get.width / 2.7,
                             shapeBorder: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5)),
+                              borderRadius: BorderRadius.circular(5),
+                            ),
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
+                          const SizedBox(height: 5),
                           ShimmerScreen.rectangular(
                             height: 16,
                             width: Get.width / 2.7,
                             shapeBorder: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5)),
+                              borderRadius: BorderRadius.circular(5),
+                            ),
                           ),
                         ],
                       ),
                       const Spacer(),
                       ShimmerScreen.rectangular(
-                          height: 28,
-                          width: 70,
-                          shapeBorder: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30)))
+                        height: 28,
+                        width: 70,
+                        shapeBorder: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
                     ],
                   ),
-                  const SizedBox(
-                    height: 5,
-                  ),
+                  const SizedBox(height: 5),
                   ShimmerScreen.rectangular(
                     height: 16,
                     width: Get.width / 1.6,
                     shapeBorder: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5)),
+                      borderRadius: BorderRadius.circular(5),
+                    ),
                   ),
                 ],
               ),

@@ -13,14 +13,15 @@ class ChatImageCard extends StatelessWidget {
   final Color imageCardColor;
   final Color imageTextColor;
 
-  const ChatImageCard(
-      {super.key,
-      this.imageUrl,
-      this.time,
-      this.msg,
-      required this.margin,
-      required this.imageCardColor,
-      required this.imageTextColor});
+  const ChatImageCard({
+    super.key,
+    this.imageUrl,
+    this.time,
+    this.msg,
+    required this.margin,
+    required this.imageCardColor,
+    required this.imageTextColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +29,7 @@ class ChatImageCard extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: imageCardColor,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(18),
       ),
       margin: margin,
       child: Column(
@@ -44,7 +45,7 @@ class ChatImageCard extends StatelessWidget {
                 maxHeight: Get.width / 1.6,
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(18),
                 child: CachedNetworkImage(
                   imageUrl: '${ConstRes.itemBaseURL}$imageUrl',
                   fit: BoxFit.cover,
@@ -66,10 +67,12 @@ class ChatImageCard extends StatelessWidget {
               child: Text(
                 msg ?? '',
                 style: MyTextStyle.montserratRegular(
-                    size: 14, color: imageTextColor),
+                  size: 14,
+                  color: imageTextColor,
+                ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

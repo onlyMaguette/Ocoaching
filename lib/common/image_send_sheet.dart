@@ -11,11 +11,12 @@ class ImageSendSheet extends StatelessWidget {
   final Function(String image) onSendMediaTap;
   final TextEditingController sendMediaController;
 
-  const ImageSendSheet(
-      {super.key,
-      required this.image,
-      required this.onSendMediaTap,
-      required this.sendMediaController});
+  const ImageSendSheet({
+    super.key,
+    required this.image,
+    required this.onSendMediaTap,
+    required this.sendMediaController,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +27,7 @@ class ImageSendSheet extends StatelessWidget {
           padding: const EdgeInsets.only(top: 15, left: 10, right: 10),
           decoration: const BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(30),
-            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
           ),
           child: SafeArea(
             top: false,
@@ -42,7 +41,9 @@ class ImageSendSheet extends StatelessWidget {
                       Text(
                         S.current.sendMedia,
                         style: MyTextStyle.montserratExtraBold(
-                            size: 19, color: ColorRes.charcoalGrey),
+                          size: 19,
+                          color: ColorRes.charcoalGrey,
+                        ),
                       ),
                       Align(
                         alignment: Alignment.centerRight,
@@ -55,8 +56,9 @@ class ImageSendSheet extends StatelessWidget {
                             width: 38,
                             margin: const EdgeInsets.only(left: 10),
                             decoration: const BoxDecoration(
-                                color: ColorRes.iceberg,
-                                shape: BoxShape.circle),
+                              color: ColorRes.iceberg,
+                              shape: BoxShape.circle,
+                            ),
                             child: const Icon(
                               Icons.close_rounded,
                               color: ColorRes.charcoalGrey,
@@ -68,13 +70,11 @@ class ImageSendSheet extends StatelessWidget {
                   ),
                 ),
                 const Divider(thickness: 1),
-                const SizedBox(
-                  height: 10,
-                ),
+                const SizedBox(height: 10),
                 Row(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(18),
                       child: Image.file(
                         File(image),
                         height: Get.width / 2,
@@ -92,8 +92,9 @@ class ImageSendSheet extends StatelessWidget {
                       child: Container(
                         height: Get.width / 2,
                         decoration: BoxDecoration(
-                            color: ColorRes.snowDrift,
-                            borderRadius: BorderRadius.circular(15)),
+                          color: ColorRes.snowDrift,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         margin: const EdgeInsets.symmetric(horizontal: 5),
                         child: TextField(
@@ -104,7 +105,9 @@ class ImageSendSheet extends StatelessWidget {
                           cursorColor: ColorRes.charcoalGrey,
                           cursorHeight: 15,
                           style: MyTextStyle.montserratMedium(
-                              size: 15, color: ColorRes.charcoalGrey),
+                            size: 15,
+                            color: ColorRes.charcoalGrey,
+                          ),
                           keyboardType: TextInputType.text,
                           textInputAction: TextInputAction.done,
                           decoration: const InputDecoration(
@@ -112,12 +115,10 @@ class ImageSendSheet extends StatelessWidget {
                           ),
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
-                SizedBox(
-                  height: AppBar().preferredSize.height / 2,
-                ),
+                SizedBox(height: AppBar().preferredSize.height / 2),
                 SafeArea(
                   top: false,
                   child: InkWell(
@@ -126,23 +127,24 @@ class ImageSendSheet extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 15),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                          color: ColorRes.darkSkyBlue,
-                          borderRadius: BorderRadius.circular(10)),
+                        color: ColorRes.darkSkyBlue,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                       child: Text(
                         S.current.send,
                         style: MyTextStyle.montserratSemiBold(
-                            size: 18, color: ColorRes.white),
+                          size: 18,
+                          color: ColorRes.white,
+                        ),
                       ),
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: AppBar().preferredSize.height,
-                ),
+                SizedBox(height: AppBar().preferredSize.height),
               ],
             ),
           ),
-        )
+        ),
       ],
     );
   }

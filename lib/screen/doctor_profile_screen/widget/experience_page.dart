@@ -24,7 +24,9 @@ class ExperiencePage extends StatelessWidget {
           child: Text(
             experience?.title ?? '',
             style: MyTextStyle.montserratRegular(
-                color: ColorRes.davyGrey, size: 14),
+              color: ColorRes.davyGrey,
+              size: 14,
+            ),
           ),
         );
       },

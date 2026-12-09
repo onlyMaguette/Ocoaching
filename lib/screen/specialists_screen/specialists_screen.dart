@@ -17,19 +17,17 @@ class SpecialistsScreen extends StatelessWidget {
     final controller = Get.put(SpecialistsScreenController());
     return Column(
       children: [
-        DashboardTopBarTitle(
-          title: S.current.specialists,
-        ),
+        DashboardTopBarTitle(title: S.current.specialists),
         GetBuilder(
           init: controller,
           builder: (context) {
             return Expanded(
               child: GridView.builder(
                 itemCount: controller.categories?.length,
-                padding: const EdgeInsets.all(7),
+                padding: const EdgeInsets.fromLTRB(14, 4, 14, 24),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  childAspectRatio: 1.7,
+                  childAspectRatio: 1.45,
                 ),
                 itemBuilder: (context, index) {
                   return CategoryCard(

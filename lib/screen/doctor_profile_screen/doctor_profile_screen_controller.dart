@@ -47,36 +47,37 @@ class DoctorProfileScreenController extends GetxController {
 
   Future<void> getDoctorProfile() async {
     isLoading = true;
-    await ApiService.instance.fetchDoctorProfile(doctorId: doctorData?.id).then((value) {
-      doctorData = value.data;
-      isLoading = false;
-      update();
-    });
+    await ApiService.instance.fetchDoctorProfile(doctorId: doctorData?.id).then(
+      (value) {
+        doctorData = value.data;
+        isLoading = false;
+        update();
+      },
+    );
     fetchDoctorReviewsApiCall();
   }
 
   void fetchDoctorReviewsApiCall() {
-    ApiService.instance.fetchDoctorReviews(doctorId: doctorData?.id, start: start).then(
-      (value) {
-        if (start == 0) {
-          review = value.data;
-        } else {
-          review?.addAll(value.data!);
-        }
-        start += review!.length;
-        update();
-      },
-    );
+    ApiService.instance
+        .fetchDoctorReviews(doctorId: doctorData?.id, start: start)
+        .then((value) {
+          if (start == 0) {
+            review = value.data;
+          } else {
+            review?.addAll(value.data!);
+          }
+          start += review!.length;
+          update();
+        });
   }
 
   void fetchScrollData() {
-    scrollController.addListener(
-      () {
-        if (scrollController.offset == scrollController.position.maxScrollExtent) {
-          fetchDoctorReviewsApiCall();
-        }
-      },
-    );
+    scrollController.addListener(() {
+      if (scrollController.offset ==
+          scrollController.position.maxScrollExtent) {
+        fetchDoctorReviewsApiCall();
+      }
+    });
   }
 
   void onExpertiseShowMoreTap() {
@@ -104,7 +105,8 @@ class DoctorProfileScreenController extends GetxController {
   void prefData() async {
     await prefService.init();
     userData = prefService.getRegistrationData();
-    isFavouriteId = userData?.favouriteDoctors?.contains('${doctorData?.id}') ?? false;
+    isFavouriteId =
+        userData?.favouriteDoctors?.contains('${doctorData?.id}') ?? false;
     update();
   }
 
@@ -124,9 +126,15 @@ class DoctorProfileScreenController extends GetxController {
       savedProfile = savedId.join(',');
     }
 
-    ApiService.instance.updateUserDetails(favouriteDoctors: savedProfile).then((value) {
+    ApiService.instance.updateUserDetails(favouriteDoctors: savedProfile).then((
+      value,
+    ) {
       userData = value.data;
-      isFavouriteId = value.data?.favouriteDoctors?.contains(doctorData?.id.toString() ?? '-1') ?? false;
+      isFavouriteId =
+          value.data?.favouriteDoctors?.contains(
+            doctorData?.id.toString() ?? '-1',
+          ) ??
+          false;
       isBackFavDoc = true;
       update();
     });
@@ -134,21 +142,28 @@ class DoctorProfileScreenController extends GetxController {
 
   void onChatBtnTap() {
     ChatUser chatUser = ChatUser(
-        image: doctorData?.image,
-        designation: doctorData?.designation,
-        msgCount: 0,
-        userid: doctorData?.id,
-        userIdentity: CommonFun.setDoctorId(doctorId: doctorData?.id),
-        userMail: doctorData?.identity,
-        username: doctorData?.name);
+      image: doctorData?.image,
+      designation: doctorData?.designation,
+      msgCount: 0,
+      userid: doctorData?.id,
+      userIdentity: CommonFun.setDoctorId(doctorId: doctorData?.id),
+      userMail: doctorData?.identity,
+      username: doctorData?.name,
+    );
     Conversation conversation = Conversation(
-        time: DateTime.now().millisecondsSinceEpoch.toString(),
-        conversationId: CommonFun.getConversationId(patient: userData?.id, doctor: doctorData?.id),
-        deletedId: '',
-        isDeleted: false,
-        lastMsg: '',
-        user: chatUser);
-    Get.to(() => MessageChatScreen(conversation: conversation, userData: userData));
+      time: DateTime.now().millisecondsSinceEpoch.toString(),
+      conversationId: CommonFun.getConversationId(
+        patient: userData?.id,
+        doctor: doctorData?.id,
+      ),
+      deletedId: '',
+      isDeleted: false,
+      lastMsg: '',
+      user: chatUser,
+    );
+    Get.to(
+      () => MessageChatScreen(conversation: conversation, userData: userData),
+    );
   }
 
   void onCallBtnTap() {

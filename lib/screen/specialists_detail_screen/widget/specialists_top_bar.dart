@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:patient_flutter/common/top_bar_area.dart';
 import 'package:patient_flutter/utils/color_res.dart';
 import 'package:patient_flutter/utils/my_text_style.dart';
 
@@ -17,48 +18,46 @@ class SpecialistsTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
-      decoration:
-          const BoxDecoration(gradient: MyTextStyle.linearBottomGradient),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 22),
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(
+        gradient: MyTextStyle.linearTopGradient,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+      ),
       child: SafeArea(
         bottom: false,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            InkWell(
+            TopBarIconButton(
+              icon: Icons.arrow_back_ios_new_rounded,
+              iconSize: 17,
+              color: ColorRes.white,
+              background: ColorRes.white.withValues(alpha: 0.14),
               onTap: onCloseBtnTap,
-              child: Container(
-                height: 37,
-                width: 37,
-                decoration: BoxDecoration(
-                    color: ColorRes.white.withValues(alpha: 0.10),
-                    shape: BoxShape.circle),
-                child: const Icon(
-                  Icons.arrow_back_rounded,
+              semanticLabel: MaterialLocalizations.of(
+                context,
+              ).backButtonTooltip,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: MyTextStyle.montserratBold(
+                  size: 18,
                   color: ColorRes.white,
-                ),
+                ).copyWith(decoration: TextDecoration.none),
               ),
             ),
-            Text(
-              title,
-              style: MyTextStyle.montserratSemiBold(color: ColorRes.white)
-                  .copyWith(
-                decoration: TextDecoration.none,
-              ),
-            ),
-            InkWell(
+            const SizedBox(width: 12),
+            TopBarIconButton(
+              icon: Icons.tune_rounded,
+              iconSize: 20,
+              color: ColorRes.white,
+              background: ColorRes.white.withValues(alpha: 0.14),
               onTap: onTap,
-              child: Container(
-                height: 37,
-                width: 37,
-                decoration: BoxDecoration(
-                    color: ColorRes.white.withValues(alpha: 0.10),
-                    shape: BoxShape.circle),
-                child: const Icon(
-                  Icons.filter_list,
-                  color: ColorRes.white,
-                ),
-              ),
             ),
           ],
         ),
